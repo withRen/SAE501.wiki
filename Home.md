@@ -1,1 +1,15 @@
-Welcome to the SAE501 wiki!
+# The Last Escapor — Wiki
+
+Jeu VR (Meta Quest 3, Unity 6) de la SAÉ 5.D.01. Ce wiki **explique comment chaque fonctionnalité du jeu marche** : règles, scripts, réglages, ce qui est testé et ce qui ne l'est pas.
+
+Les documents de planning, la carte et la liste des assets sont dans le dépôt : [`docs/`](https://github.com/withRen/SAE501/tree/main/docs).
+
+## Fonctionnalités
+
+| Page | Contenu |
+|---|---|
+| [Zombies](Zombies) | Comportement, hitbox (tête / torse / jambes), niveaux, dégâts, points de départ NavMesh |
+| [Planches et clous](Planches-et-clous) | Placement automatique des planches, détection des coups de marteau, clous |
+| [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge quand le joueur est touché |
+
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet).*
