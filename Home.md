@@ -8,6 +8,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 
 | Page | Contenu |
 |---|---|
+| [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, portes verrouillées, générateur (objectif) |
 | [Zombies](Zombies) | Comportement, hitbox (tête / torse / jambes), niveaux, dégâts, points de départ NavMesh |
 | [Planches et clous](Planches-et-clous) | Placement automatique des planches, détection des coups de marteau, clous |
 | [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge quand le joueur est touché |

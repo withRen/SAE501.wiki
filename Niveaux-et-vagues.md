@@ -1,0 +1,82 @@
+# Niveaux, vagues et objectif (générateur)
+
+Le jeu se déroule en **4 niveaux = 4 vagues**. À chaque niveau, une nouvelle partie de la carte s'ouvre, les zombies sont plus costauds et frappent plus fort. **Objectif final : activer le générateur** (niveau 4).
+
+> État : testé dans l'éditeur Unity (enchaînement des niveaux, ouverture des portes, blocage du joueur, victoire). **Pas encore testé dans le casque** : équilibrage (nombre de zombies, durées) et confort du texte devant les yeux.
+
+## Les 4 niveaux
+
+| Niveau | Zone accessible au joueur | Porte qui s'ouvre | Zombies (vague) | Apparition | Zombies : PV / dégâts au joueur |
+|---|---|---|---|---|---|
+| **1** | **Bunker seul** : les couloirs sont verrouillés | — | 4, un toutes les 12 s | fenêtre Nord uniquement | 100 PV / 20 % |
+| **2** | + **couloirs** (gauche et droit) et **cuisine** | couloir gauche, couloir droit | 6, toutes les 10 s | fenêtre Nord, bouts des 2 couloirs | 130 PV / 20 % |
+| **3** | + **stockage** | stockage (au fond du couloir droit) | 8, toutes les 8 s | idem | 160 PV / 33 % |
+| **4** | + **générateur** | générateur (côté couloir gauche) | 10, toutes les 7 s, puis un renfort toutes les 15 s (6 vivants maximum) tant que le générateur n'est pas actif | idem | 200 PV / 50 % |
+
+Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un one-shot à tous les niveaux.
+
+## Déroulement d'une partie
+
+1. **Départ :** 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
+2. **Vague :** une annonce s'affiche (niveau, zone débloquée, objectif), les zombies apparaissent à l'intervalle prévu aux points autorisés (en tournant entre eux).
+3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 20 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le quota de régénération de vie du joueur est remis à zéro.
+4. **Niveau suivant :** les portes du niveau s'ouvrent, les zombies passent au niveau supérieur.
+5. **Niveau 4 :** pas de fin de vague. Le joueur doit atteindre le générateur et l'activer.
+6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », la scène redémarre après 12 s.
+7. **Défaite :** si le joueur meurt, voir [Vignettage de dégâts](Vignettage-de-degats) : écran noir puis la scène redémarre (retour au niveau 1).
+
+## Portes de zone (`ZoneGate`)
+
+Chaque zone verrouillée est fermée par un **battant de métal** avec un **panneau rouge** « VERROUILLÉ — nom de la zone — (niveau N) », lisible du côté d'où le joueur arrive. Au bon niveau, le battant **monte dans le plafond** et le passage est libre. Tant que le battant est fermé, le joueur **ne peut pas passer** (le rig a un `CharacterController`, vérifié : arrêté à la porte au niveau 0, passe au niveau 2).
+
+| Porte | Position (repère carte) | Niveau d'ouverture |
+|---|---|---|
+| Couloir gauche (et la cuisine, qui s'ouvre dessus) | x −3,9 · z −1,0 | 2 |
+| Couloir droit | x 3,9 · z 0,8 | 2 |
+| Stockage | x 5,5 · z 7,0 | 3 |
+| Générateur | x −5,5 · z 10,4 | 4 |
+
+Les portes sont **ignorées par le NavMesh** : ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1, ils ne viennent que par la fenêtre Nord).
+
+## Le générateur (`Generator`)
+
+- Salle Générateur, au bout du couloir gauche, déverrouillée au **niveau 4**.
+- Avant le niveau 4, le panneau affiche « HORS SERVICE ».
+- **Maintenir** le bouton de démarrage (le sélectionner avec la main) pendant **5 s**. Si on lâche, la jauge **redescend** (à moitié de la vitesse de montée). Le panneau affiche « DÉMARRAGE… x % » et le bouton passe du rouge à l'orange.
+- À 100 % : le bouton devient vert, la lumière de la salle se rallume en chaud, un ronronnement de moteur démarre et la victoire est déclenchée.
+- Il faut donc tenir le bouton **pendant que les zombies arrivent** : à vous de barricader avant.
+
+## Textes affichés au joueur
+
+Collés devant la tête (petits, au centre pour les annonces, en bas pour l'état) :
+- **Annonce** (6 s, avec fondu) : début de niveau, fin de vague, victoire.
+- **État** : « Niveau 2/4 · zombies : 3 » ; pendant la pause : « prochaine vague dans 12 s : réparez ! ».
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `Assets/Scripts/WaveManager.cs` | Enchaîne les niveaux, fait apparaître les zombies, pauses, victoire, textes |
+| `Assets/Scripts/ZoneGate.cs` | Porte verrouillée : blocage, panneau, ouverture selon le niveau |
+| `Assets/Scripts/Generator.cs` | Objectif : bouton à maintenir, jauge, victoire |
+| `Assets/Scripts/ZombieSpawner.cs` | Fait apparaître un zombie à un point donné, avec le niveau courant |
+| `Assets/Scripts/ZombieLevels.cs` | PV et dégâts des zombies par niveau |
+| `Assets/Editor/RoomBuilder.cs` | `BuildGatesAndGenerator` : crée les portes et le générateur ; `BuildZombieSetup` : ajoute le `WaveManager` |
+
+## Réglages (composant `WaveManager`, objet `ZombieSpawner`)
+
+| Champ | Valeur actuelle |
+|---|---|
+| `levels` (zombies, intervalle, points d'apparition, annonce) | voir tableau des niveaux |
+| `firstDelay` | 15 s |
+| `breakBetweenLevels` | 20 s |
+| `lastLevelReinforcementEvery` / `lastLevelMaxAlive` | 15 s / 6 |
+| `startLevel` | 1 (utile pour tester un niveau précis) |
+
+Le nombre de zombies, les durées et les points d'apparition sont des **propositions de l'IA** (non précisés dans la demande) : à ajuster selon le ressenti au casque.
+
+## Limites connues
+
+- Pas encore de caméra sur la cour Nord ni sur les nouvelles portes.
+- Le joueur peut avancer dans les couloirs pendant qu'une vague est en cours ; rien ne l'en empêche une fois la porte ouverte.
+- Pas de sauvegarde : mourir relance la partie au niveau 1.

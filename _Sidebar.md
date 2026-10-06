@@ -1,6 +1,7 @@
 **The Last Escapor**
 
 - [Accueil](Home)
+- [Niveaux et vagues](Niveaux-et-vagues)
 - [Zombies](Zombies)
 - [Planches et clous](Planches-et-clous)
 - [Vignettage de dégâts](Vignettage-de-degats)
