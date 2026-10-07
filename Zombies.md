@@ -2,7 +2,7 @@
 
 Les zombies arrivent par les bouts des deux couloirs et par l'extérieur, au sud du bunker (fenêtres), marchent jusqu'à une ouverture du bunker, **arrachent les planches**, entrent et **frappent le joueur**. Cette page décrit leur comportement, leur hitbox, les niveaux et leur chemin NavMesh.
 
-> État : testé dans l'éditeur Unity (marche, attaque, mort, tirs par zone, chemins). **Pas encore testé dans le casque.** Animations faites par script (le pack n'en contient pas).
+> État : testé dans l'éditeur Unity (marche, attaque, mort, tirs par zone, chemins). **Pas encore testé dans le casque.** Animations : clips Mixamo (marche, attaque, mort).
 
 ## 0. Comportement (script `Zombie`)
 
@@ -22,7 +22,17 @@ Toutes les valeurs d'équilibrage sont dans **`Assets/Scripts/ZombieLevels.cs`**
 
 **Modèle :** *Free Shirtless Zombie* (Asset Store, dossier `Assets/NewPunch/ShirtlessZombieFree`). Prefab utilisé : `ShirtlessZombie_FREE_URP`. Il fait 1,76 m de haut, a 3 niveaux de détail (LOD) et un rig **humanoïde** (squelette de type Unreal : `pelvis`, `spine_01` à `spine_03`, `clavicle`, `upperarm`, `lowerarm`, `hand` + doigts, `neck_01`, `head`, `thigh`, `calf`, `foot`, `ball`).
 
-**Le pack gratuit ne contient aucune animation** (0 clip, pas d'Animator Controller) : les animations sont donc faites **par script** (`ZombieBoneAnim`, os tournés à chaque image) : marche traînante, bras tendus devant, buste penché, bras qui s'abattent à l'attaque, chute en arrière à la mort. Ce n'est pas du vrai mocap : si le groupe trouve de vrais clips humanoïdes (marche, attaque, mort), on les met dans un Animator Controller ; `ZombieAnimationBridge` pilote déjà les paramètres `Speed`, `Attack`, `Die`.
+**Animations : vrais clips Mixamo** (apportés par la pull request withRen/SAE501#68 d'alamine01). Le pack gratuit n'en contenait aucune.
+
+| Clip | Durée | Comment il est joué |
+|---|---|---|
+| Marche | 4,03 s, en boucle | Sur place : c'est le NavMeshAgent qui avance ; la vitesse du clip suit la vitesse réelle du zombie (calée sur 0,55 m/s, réglage `WalkClipSpeed`) |
+| Attaque | 2,63 s | Jouée ×1,5 : la main frappe à 1,05 s du clip, donc **0,7 s** après le déclenchement — c'est exactement là que le joueur perd des PV ou qu'une planche est arrachée |
+| Mort | 2,97 s | Le corps tombe jusqu'au sol |
+
+Fonctionnement : `ZombieMixamo.cs` règle les 3 FBX en Humanoid et crée l'Animator Controller (`Speed`, `Attack`, `Die`) ; `ZombieAnimationBridge` envoie ces paramètres depuis le comportement du zombie. Sans les 3 fichiers, le jeu revient à l'ancienne animation par script (`ZombieBoneAnim`).
+
+À l'arrêt (zombie qui arrache des planches), la marche est figée entre deux coups : il n'y a pas de clip d'attente.
 
 Hitbox : 3 zones, posées **sur les os** (elles suivent l'animation), chacune avec un composant `ZombieHitbox` :
 
