@@ -19,7 +19,7 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 
 1. **Départ :** 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
 2. **Vague :** une annonce s'affiche (niveau, zone débloquée, objectif), les zombies apparaissent à l'intervalle prévu aux points autorisés (en tournant entre eux).
-3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 20 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le quota de régénération de vie du joueur est remis à zéro.
+3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le quota de régénération de vie du joueur est remis à zéro.
 4. **Niveau suivant :** les portes du niveau s'ouvrent, les zombies passent au niveau supérieur.
 5. **Niveau 4 :** pas de fin de vague. Le joueur doit atteindre le générateur et l'activer.
 6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », la scène redémarre après 12 s.
@@ -50,7 +50,7 @@ Les portes sont **ignorées par le NavMesh** : ce sont les points d'apparition a
 
 Collés devant la tête (petits, au centre pour les annonces, en bas pour l'état) :
 - **Annonce** (6 s, avec fondu) : début de niveau, fin de vague, victoire.
-- **État** : « Niveau 2/4 · zombies : 3 » ; pendant la pause : « prochaine vague dans 12 s : réparez ! ».
+- **État** : « Niveau 2/4 · zombies : 3 » ; pendant la pause : « prochaine vague dans 30 s : réparez ! ».
 
 ## Fichiers
 
@@ -69,7 +69,7 @@ Collés devant la tête (petits, au centre pour les annonces, en bas pour l'éta
 |---|---|
 | `levels` (zombies, intervalle, points d'apparition, annonce) | voir tableau des niveaux |
 | `firstDelay` | 15 s |
-| `breakBetweenLevels` | 20 s |
+| `breakBetweenLevels` | 35 s (20 s avant le 7 octobre) |
 | `lastLevelReinforcementEvery` / `lastLevelMaxAlive` | 15 s / 6 |
 | `startLevel` | 1 (utile pour tester un niveau précis) |
 
