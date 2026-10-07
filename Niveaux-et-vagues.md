@@ -17,7 +17,7 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 
 ## Déroulement d'une partie
 
-1. **Départ :** 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
+1. **Départ :** le **son de lancement** de la partie (`Assets/Audio/Game/Lancement_Partie.mp3`, 5,8 s, non spatialisé, volume 90 %) joue dès que la scène démarre, par-dessus la musique. Puis 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
 2. **Vague :** une annonce s'affiche (niveau, zone débloquée, objectif), les zombies apparaissent à l'intervalle prévu aux points autorisés (en tournant entre eux).
 3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le quota de régénération de vie du joueur est remis à zéro.
 4. **Niveau suivant :** les portes du niveau s'ouvrent, les zombies passent au niveau supérieur.
@@ -45,6 +45,10 @@ Les portes sont **ignorées par le NavMesh** : ce sont les points d'apparition a
 - **Maintenir** le bouton de démarrage (le sélectionner avec la main) pendant **5 s**. Si on lâche, la jauge **redescend** (à moitié de la vitesse de montée). Le panneau affiche « DÉMARRAGE… x % » et le bouton passe du rouge à l'orange.
 - À 100 % : le bouton devient vert, la lumière de la salle se rallume en chaud, un ronronnement de moteur démarre et la victoire est déclenchée.
 - Il faut donc tenir le bouton **pendant que les zombies arrivent** : à vous de barricader avant.
+
+## Son de lancement
+
+Au démarrage de la scène (donc aussi après une défaite ou une victoire, qui relancent la partie), le `WaveManager` joue `Lancement_Partie.mp3` une fois. Mesuré dans l'éditeur : il dure 5,7 s et se termine pendant le compte à rebours de 15 s. Champ `startClip` / `startVolume` du `WaveManager`. S'il faut le jouer plus tard (par exemple au clic sur un écran « Jouer »), il suffit de déplacer l'appel hors de `Start()`.
 
 ## Textes affichés au joueur
 

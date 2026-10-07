@@ -69,6 +69,21 @@ La santé du joueur passe de « 4 PV » à **100 PV (= 100 %)**, pour pouvoir re
 
 > Conséquence : au niveau 1, le joueur survit à **5** coups (et non plus 4), puisque chaque coup retire 20 %.
 
+## 3 bis. Voix des zombies
+
+Chaque zombie **crie** : un premier cri dans les 0,5 à 2,5 s après son apparition, puis un cri toutes les 5 à 12 s tant qu'il est en vie. Le son est en **3D** : on entend d'où il vient (couloir, fenêtre), et il s'estompe avec la distance.
+
+| Variante | Fichier | Durée | Rôle |
+|---|---|---|---|
+| 1 | `Assets/Audio/Zombie/Zombie_Voix_1.mp3` | 8,1 s | Long cri |
+| 2 | `Assets/Audio/Zombie/Zombie_Voix_2.mp3` | 1,4 s | Cri court |
+
+- À chaque cri, le zombie tire **une des deux variantes au hasard**, avec une **hauteur de voix légèrement différente** (±8 %) : deux zombies ne sonnent pas pareil.
+- **3 zombies maximum** crient en même temps (au-delà, ça devient un brouhaha et le casque a trop de sons à traiter).
+- **À la mort**, la voix se coupe en fondu rapide (mesuré : plus aucun son 0,6 s après un tir à la tête en plein cri).
+- Portée : plein volume à 2 m, silence à 25 m. Volume 80 %.
+- Réglages : composant `ZombieVoice` (`variants`, `volume`, `firstCryDelay`, `pauseBetweenCries`, `maxDistance`, `maxVoicesAtOnce`).
+
 ## 4. Points de départ et NavMesh
 
 Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnPoints`) regroupe les points de départ des chemins NavMesh. Le prefab **`Assets/Prefabs/Zombie.prefab`** contient le zombie complet (NavMeshAgent **rayon 0,2 m** / hauteur 1,8 m, hitbox, animation). Les deux sont reconstruits par **SAE501 → Zombie** et par « Build VR Scene ».
@@ -93,6 +108,7 @@ Test dans l'éditeur (nouvelle carte) : un zombie de l'extérieur marche jusqu'�
 | `Assets/Scripts/Zombie.cs` | Comportement, PV, dégâts reçus, attaque |
 | `Assets/Scripts/ZombieLevels.cs` | **Toutes les valeurs d'équilibrage** (PV, dégâts par niveau, part des tirs) |
 | `Assets/Scripts/ZombieHitbox.cs` | Zone touchable (tête, torse, jambes) |
+| `Assets/Scripts/ZombieVoice.cs` | Cris du zombie (variantes, 3D, maximum 3 à la fois) |
 | `Assets/Scripts/ZombieSpawner.cs` / `ZombieSpawnPoints.cs` | Apparition aux points de départ, niveau courant |
 | `Assets/Scripts/ZombieBoneAnim.cs` / `ZombieAnimationBridge.cs` | Animation des os par script / pont vers un Animator |
 | `Assets/Editor/ZombieBuilder.cs` | Construit les prefabs `Zombie` et `ZombieSpawnPoints` |
