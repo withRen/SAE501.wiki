@@ -1,6 +1,6 @@
 # Zombies
 
-Les zombies arrivent par les bouts des deux couloirs et par la fenêtre Nord, marchent jusqu'à une ouverture du bunker, **arrachent les planches**, entrent et **frappent le joueur**. Cette page décrit leur comportement, leur hitbox, les niveaux et leur chemin NavMesh.
+Les zombies arrivent par les bouts des deux couloirs et par l'extérieur, au sud du bunker (fenêtres), marchent jusqu'à une ouverture du bunker, **arrachent les planches**, entrent et **frappent le joueur**. Cette page décrit leur comportement, leur hitbox, les niveaux et leur chemin NavMesh.
 
 > État : testé dans l'éditeur Unity (marche, attaque, mort, tirs par zone, chemins). **Pas encore testé dans le casque.** Animations faites par script (le pack n'en contient pas).
 
@@ -59,19 +59,20 @@ La santé du joueur passe de « 4 PV » à **100 PV (= 100 %)**, pour pouvoir re
 
 ## 4. Points de départ et NavMesh
 
-Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnPoints`) regroupe les points de départ des chemins NavMesh. Le prefab **`Assets/Prefabs/Zombie.prefab`** contient le zombie complet (NavMeshAgent rayon 0,3 m / hauteur 1,8 m, hitbox, animation). Les deux sont reconstruits par **SAE501 → Zombie** ; les modifier à la main dans les prefabs est possible, mais « Build VR Scene » les regénère.
+Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnPoints`) regroupe les points de départ des chemins NavMesh. Le prefab **`Assets/Prefabs/Zombie.prefab`** contient le zombie complet (NavMeshAgent **rayon 0,2 m** / hauteur 1,8 m, hitbox, animation). Les deux sont reconstruits par **SAE501 → Zombie** et par « Build VR Scene ».
 
-| Point | Position (repère carte) | Chemin vers… | Longueur du chemin |
+| Point | Position (repère Blender) | Chemin vers… | Longueur du chemin (mesurée) |
 |---|---|---|---|
-| `Spawn_Couloir_Gauche` | x −4,7 · z 13,3 (bout du couloir gauche) | porte gauche | 14,9 m |
-| `Spawn_Couloir_Droit` | x 4,7 · z 13,3 (bout du couloir droit) | porte droite | 13,2 m |
-| `Spawn_Fenetre_Nord` | x −0,3 · z 7,0 (cour au nord du bunker) | fenêtre Nord | 2,8 m |
+| `Spawn_Couloir_Gauche` | (−12 ; 3,7), bout nord du couloir gauche | porte ouest du bunker | 16,3 m |
+| `Spawn_Couloir_Droit` | (7,1 ; 7), bout nord du couloir droit | porte est du bunker | 18,7 m |
+| `Spawn_Exterieur_Sud` | (−1,85 ; −17,6), terrain au sud du bunker | fenêtres sud-ouest et sud-est | 3,7 m |
 
-- La **cour Nord** (`Cour_Nord`, sol, plafond et mur nord, entre les deux couloirs) est nouvelle : sans sol à l'extérieur, aucun zombie ne pouvait atteindre une fenêtre. La fenêtre Nord est donc maintenant utilisable par les zombies ; la fenêtre Sud reste fermée (pas d'extérieur de ce côté).
-- La cour n'est reliée à aucun couloir : un zombie qui part de la fenêtre ne passe que par la fenêtre. Il n'y a pas de caméra sur la cour pour l'instant.
+- Les **fenêtres** sont franchies grâce à des **liens NavMesh** (de l'extérieur vers l'intérieur) : il n'y a pas de sol continu sous l'allège.
+- Le **rayon des zombies** est passé de 0,3 à **0,2 m** : avec la nouvelle carte, des objets posés en chicane bouchaient les couloirs. Les sacs poubelle, cartons et papiers ne bloquent pas le NavMesh (les zombies les piétinent).
 - Chaque zombie choisit l'ouverture la plus proche **par le chemin réel** à partir de son point de départ.
+- Détail de la carte : [Carte](Carte).
 
-Test dans l'éditeur : zombie niveau 3 parti de la fenêtre → marche jusqu'à la fenêtre (2,8 m), passe en état « casse » et commence à arracher les planches.
+Test dans l'éditeur (nouvelle carte) : un zombie de l'extérieur marche jusqu'à la fenêtre sud-est, arrache les 3 planches, enjambe la fenêtre et frappe le joueur ; un zombie du couloir droit parcourt les 18 m jusqu'à la porte est.
 
 ## 5. Fichiers
 

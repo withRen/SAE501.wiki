@@ -1,6 +1,7 @@
 **The Last Escapor**
 
 - [Accueil](Home)
+- [Carte](Carte)
 - [Niveaux et vagues](Niveaux-et-vagues)
 - [Pistolet](Pistolet)
 - [Zombies](Zombies)

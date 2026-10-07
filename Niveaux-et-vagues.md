@@ -8,8 +8,8 @@ Le jeu se déroule en **4 niveaux = 4 vagues**. À chaque niveau, une nouvelle p
 
 | Niveau | Zone accessible au joueur | Porte qui s'ouvre | Zombies (vague) | Apparition | Zombies : PV / dégâts au joueur |
 |---|---|---|---|---|---|
-| **1** | **Bunker seul** : les couloirs sont verrouillés | — | 4, un toutes les 12 s | fenêtre Nord uniquement | 100 PV / 20 % |
-| **2** | + **couloirs** (gauche et droit) et **cuisine** | couloir gauche, couloir droit | 6, toutes les 10 s | fenêtre Nord, bouts des 2 couloirs | 130 PV / 20 % |
+| **1** | **Bunker seul** : les couloirs sont verrouillés | — | 4, un toutes les 12 s | extérieur sud (fenêtres) uniquement | 100 PV / 20 % |
+| **2** | + **couloirs** (gauche et droit) et **cuisine** | couloir gauche, couloir droit | 6, toutes les 10 s | extérieur sud, bouts des 2 couloirs | 130 PV / 20 % |
 | **3** | + **stockage** | stockage (au fond du couloir droit) | 8, toutes les 8 s | idem | 160 PV / 33 % |
 | **4** | + **générateur** | générateur (côté couloir gauche) | 10, toutes les 7 s, puis un renfort toutes les 15 s (6 vivants maximum) tant que le générateur n'est pas actif | idem | 200 PV / 50 % |
 
@@ -29,14 +29,14 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 
 Chaque zone verrouillée est fermée par un **battant de métal** avec un **panneau rouge** « VERROUILLÉ — nom de la zone — (niveau N) », lisible du côté d'où le joueur arrive. Au bon niveau, le battant **monte dans le plafond** et le passage est libre. Tant que le battant est fermé, le joueur **ne peut pas passer** (le rig a un `CharacterController`, vérifié : arrêté à la porte au niveau 0, passe au niveau 2).
 
-| Porte | Position (repère carte) | Niveau d'ouverture |
+| Porte | Position | Niveau d'ouverture |
 |---|---|---|
-| Couloir gauche (et la cuisine, qui s'ouvre dessus) | x −3,9 · z −1,0 | 2 |
-| Couloir droit | x 3,9 · z 0,8 | 2 |
-| Stockage | x 5,5 · z 7,0 | 3 |
-| Générateur | x −5,5 · z 10,4 | 4 |
+| Porte ouest du bunker : couloir gauche (et la cuisine, qui s'ouvre dessus) | Blender x −7,43 · y −10,1 | 2 |
+| Porte est du bunker : couloir droit | Blender x 3,72 · y −10,1 | 2 |
+| Entrée du stockage | Blender x 10,58 · y 6,5 | 3 |
+| Entrée de la salle du générateur | Blender x −14,58 · y 2,5 | 4 |
 
-Les portes sont **ignorées par le NavMesh** : ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1, ils ne viennent que par la fenêtre Nord).
+Les portes sont **ignorées par le NavMesh** : ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1, ils ne viennent que de l'extérieur, par les fenêtres).
 
 ## Le générateur (`Generator`)
 
@@ -77,6 +77,6 @@ Le nombre de zombies, les durées et les points d'apparition sont des **proposit
 
 ## Limites connues
 
-- Pas encore de caméra sur la cour Nord ni sur les nouvelles portes.
+- Les 4 caméras du fichier couvrent les couloirs, la cuisine et le stockage : pas de caméra sur l'extérieur sud ni sur la salle du générateur.
 - Le joueur peut avancer dans les couloirs pendant qu'une vague est en cours ; rien ne l'en empêche une fois la porte ouverte.
 - Pas de sauvegarde : mourir relance la partie au niveau 1.
