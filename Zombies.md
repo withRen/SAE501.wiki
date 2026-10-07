@@ -32,6 +32,8 @@ Toutes les valeurs d'équilibrage sont dans **`Assets/Scripts/ZombieLevels.cs`**
 
 Fonctionnement : `ZombieMixamo.cs` règle les 3 FBX en Humanoid et crée l'Animator Controller (`Speed`, `Attack`, `Die`) ; `ZombieAnimationBridge` envoie ces paramètres depuis le comportement du zombie. Sans les 3 fichiers, le jeu revient à l'ancienne animation par script (`ZombieBoneAnim`).
 
+Les clips Mixamo **ne sont pas sur place** : la marche avance de 1,29 m en 4 s. Ce déplacement est extrait (*root motion*) puis ignoré, sinon le corps s'éloignait pendant le cycle et revenait d'un coup à chaque boucle (« la marche se recharge », corrigé le 7 octobre). Le clip avance naturellement à 0,32 m/s ; le zombie marche à 0,9 m/s, donc les pieds glissent un peu (réglage `WalkClipSpeed`).
+
 À l'arrêt (zombie qui arrache des planches), la marche est figée entre deux coups : il n'y a pas de clip d'attente.
 
 Hitbox : 3 zones, posées **sur les os** (elles suivent l'animation), chacune avec un composant `ZombieHitbox` :
