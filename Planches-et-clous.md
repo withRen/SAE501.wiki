@@ -33,7 +33,7 @@ Une planche est acceptée par un emplacement si les trois conditions sont vraies
 
 Tant qu'une planche est tenue, tous les emplacements libres affichent un **fantôme vert clignotant** pour guider le joueur. Une fois calée, la planche suit l'emplacement (et non plus la main). Si la main s'éloigne de plus de `unsnapRadius` (**0,35 m**), la planche se décale.
 
-Chaque ouverture du bunker (2 portes, 2 fenêtres) a **3 emplacements** (3 planches) et **démarre sans barricade** : au début de la partie, c'est au joueur de clouer. Les planches de jeu mesurent **1,84 m × 28 cm** (comme celles du fichier Blender) ; il y en a une pile de 6 dans le bunker, 8 dans la cuisine et 9 dans le stockage. `BarricadeSlot.Plank` mémorise la planche posée ; `Opening` s'en sert pour savoir combien de planches il reste (les zombies le lisent).
+Chaque ouverture du bunker (2 portes, 2 fenêtres) a **3 emplacements** (3 planches) et **démarre sans barricade** : au début de la partie, c'est au joueur de clouer. Les planches de jeu mesurent **1,84 m × 28 cm** (comme celles du fichier Blender) ; dans le bunker, une pile de 3 planches est posée au sol **sous chaque fenêtre** ; 8 autres dans la cuisine et 9 dans le stockage. `BarricadeSlot.Plank` mémorise la planche posée ; `Opening` s'en sert pour savoir combien de planches il reste (les zombies le lisent).
 
 ## Détection des coups de marteau (`HammerHead` + `Nail`)
 

@@ -16,11 +16,12 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 
 | Élément | Valeur |
 |---|---|
-| Sphère de détection | rayon **0,15 m**, centrée en (0 ; −0,05 ; 0,05) par rapport à la manette |
-| Point d'accroche (paume) | (0 ; −0,07 ; 0,04) par rapport à la manette |
+| Sphère de détection | rayon **0,15 m**, centrée sur la main (±0,02 ; −0,12 ; 0,03) |
+| Point d'accroche | **au centre du poing fermé** : (±0,015 ; −0,135 ; 0,025) par rapport à la manette (côté droit / gauche). La valeur de My project (−0,07) laissait la crosse flotter au-dessus du poing : notre modèle de main est 10 cm sous la manette |
 | Boutons | **grip** = attraper / lâcher, **gâchette** = utiliser (tirer, allumer la lampe) |
 | Rayon Near-Far | désactivé |
 | Rayon de téléportation | gardé (il ne peut rien attraper) |
+| Rotation (joystick droit) | **fluide** (et non par crans). ⚠️ Le document de la SAÉ recommande la rotation par crans pour le confort : réglage `SmoothTurn` dans `SetupVRScene.cs` |
 
 ## Comment chaque objet se met dans la main
 
@@ -32,7 +33,9 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 | Chargeur | **Fixe** | Tenu par son milieu |
 | Planches, piles | **Là où la main les touche** (accroche dynamique) | Pas de saut : on peut prendre une planche par un bout |
 
-Mesure dans l'éditeur : une fois saisis, le pistolet et la lampe sont à **0,5 cm** du point d'accroche de la paume et **parfaitement alignés** avec la manette (0°).
+Mesure dans l'éditeur : une fois saisis, le pistolet et la lampe sont **dans le poing** (la crosse entre les doigts et la paume) et **alignés** avec la manette (0°).
+
+**Objets lâchés** : tous les objets attrapables ont une détection de collision **continue**. Avant, la lampe torche (petite et fine) lâchée de haut pouvait traverser le sol et tomber sans fin ; vérifié : lampe, pile et chargeur lâchés de 2,6 m restent au sol.
 
 ## Conséquences pour le jeu
 
