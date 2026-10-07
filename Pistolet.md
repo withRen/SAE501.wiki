@@ -140,4 +140,4 @@ Les trois sons sortent de l'arme elle-même. Si un fichier manque, le jeu retomb
 - **Pas d'animation de rechargement** : le chargeur disparaît à l'insertion (il est consommé) au lieu de glisser dans la crosse.
 - La balle du pack n'est pas lancée : le tir est un **rayon instantané**, sans trajectoire visible.
 - À tester au casque : position de la prise en main, taille perçue de l'arme (échelle réelle), intensité de la vibration, visibilité de la fumée dans le noir.
-- Le dossier du pack n'est **pas** dans le dépôt (asset sous licence, 90 Mo) : chaque membre doit importer le pack avant d'ouvrir le projet, sinon le pistolet retombe sur les boîtes grises lors de la génération de la scène.
+- Le pack est **dans le dépôt** (`Assets/Nokobot`, 9 Mo, textures et modèles en Git LFS) : après un `git pull`, il n'y a rien à importer. Il vient de l'Asset Store : le dépôt reste **privé** (licence).
