@@ -88,12 +88,22 @@ Il attend le bouton souris (`Input.GetButtonDown("Fire1")`), lance l'animation, 
 
 | Instant | Ce qui se passe |
 |---|---|
-| 0 ms | **Plus de balle** dans le compteur · bruit de tir · lumière de flash (40 ms) · **fumée** à l'arrière · **vibration** de la manette qui tient l'arme · **flash de bouche** du pack · **rayon** depuis `Barrel_Location` (portée 60 m) qui prévient ce qu'il touche (zombie, planche…) |
+| 0 ms | **Plus de balle** dans le compteur · **son de tir** (`Pistolet_Tir.mp3`, 2 s) · lumière de flash (40 ms) · **fumée** à l'arrière · **vibration** de la manette qui tient l'arme · **flash de bouche** du pack · **rayon** depuis `Barrel_Location` (portée 60 m) qui prévient ce qu'il touche (zombie, planche…) |
 | 0 ms | L'animation du pack démarre à **42 %** du clip : on **saute** la pression de détente, donc **aucun retard** perceptible (la glissière recule tout de suite) |
 | 85 ms | Une **douille** (prefab du pack) est éjectée vers la droite et le haut, avec une légère rotation, puis **disparaît après 2,5 s** (elle ignore le collider du pistolet) |
 | ~230 ms | La glissière revient. Si le chargeur est **vide**, elle **reste en arrière** (pose ajoutée par le script) |
 
 Les dégâts sur les zombies sont décrits dans [Zombies](Zombies) (tête, torse, jambes).
+
+## Sons du pistolet
+
+| Situation | Son | Détail |
+|---|---|---|
+| Tir | `Pistolet_Tir.mp3` (2,0 s) | Joué à chaque tir, au niveau de l'arme (son 3D) ; plusieurs tirs rapprochés se superposent |
+| Chargeur inséré | `Pistolet_Rechargement.mp3` (1,0 s) | Joué quand le chargeur entre dans la crosse (au moment où le compteur repasse à 12/12) |
+| Gâchette sans balle | **clic sec** (0,09 s) | Petit « tic » métallique de culasse vide, généré par code (`ProcAudio.DryFire`) : pas de fichier fourni. Accompagné d'une toute petite vibration de la manette |
+
+Les trois sons sortent de l'arme elle-même. Si un fichier manque, le jeu retombe sur un son généré par code. Les fichiers sont dans `Assets/Audio/Gun/` ; ils sont décompressés au chargement (aucun retard au tir) et convertis en mono Vorbis pour rester légers sur le Quest.
 
 ## Fumée et vibration
 
@@ -104,7 +114,9 @@ Les dégâts sur les zombies sont décrits dans [Zombies](Zombies) (tête, torse
 
 | Fichier | Rôle |
 |---|---|
-| `Assets/Scripts/Pistol.cs` | Tir (`Fire`), compteur, fumée, haptique, douille, culasse bloquée |
+| `Assets/Scripts/Pistol.cs` | Tir (`Fire`), compteur, sons, fumée, haptique, douille, culasse bloquée |
+| `Assets/Scripts/ProcAudio.cs` | Sons générés par code (dont le clic à vide) |
+| `Assets/Audio/Gun/` | Sons du tir et du rechargement |
 | `Assets/Scripts/GunAnimationEvents.cs` | Absorbe les événements d'animation du pack |
 | `Assets/Scripts/MagWell.cs`, `Magazine.cs` | Rechargement (socket sous la crosse, chargeur) |
 | `Assets/Editor/GunBuilder.cs` | Prépare le M1911, le chargeur, la douille et le flash pour l'URP |
@@ -121,6 +133,7 @@ Les dégâts sur les zombies sont décrits dans [Zombies](Zombies) (tête, torse
 | `smokeLocalPosition` | (0 ; 0,1 ; −0,02) | Point de départ de la fumée |
 | `slideBackOffset` | (0 ; 0 ; −0,039) | Position de la culasse bloquée |
 | `range` | 60 m | Portée du rayon de tir |
+| `shotClip` / `reloadClip` / `dryFireClip` | fichiers de `Assets/Audio/Gun` / vide = clic généré | Sons du tir, du rechargement, du clic à vide |
 
 ## Limites connues
 
