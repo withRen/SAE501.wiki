@@ -10,6 +10,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 |---|---|
 | [Carte](Carte) | Carte Blender importée, zones, ouvertures, NavMesh, mise à jour de la carte |
 | [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, portes verrouillées, générateur (objectif) |
+| [Mains et prise des objets](Mains-et-prise-des-objets) | Prise à portée de main (sans rayon), position des objets dans la main |
 | [Pistolet](Pistolet) | Pack Modern Guns (analyse), tir, animation, douille, flash, fumée, vibration |
 | [Zombies](Zombies) | Comportement, hitbox (tête / torse / jambes), niveaux, dégâts, points de départ NavMesh |
 | [Planches et clous](Planches-et-clous) | Placement automatique des planches, détection des coups de marteau, clous |
