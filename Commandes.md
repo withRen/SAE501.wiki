@@ -1,6 +1,6 @@
 # Commandes (manettes Meta Quest 3)
 
-![Schéma des commandes](https://raw.githubusercontent.com/wiki/withRen/SAE501/images/commandes.png)
+![Schéma des commandes](images/commandes.png)
 
 | Bouton | Manette gauche | Manette droite |
 |---|---|---|

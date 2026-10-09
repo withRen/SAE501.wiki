@@ -6,9 +6,9 @@ La carte vient du fichier Blender de l'équipe, aujourd'hui **`map_final_final.b
 
 ## Plan
 
-![Plan vu de dessus](https://raw.githubusercontent.com/wiki/withRen/SAE501/images/plan_dessus.png)
+![Plan vu de dessus](images/plan_dessus.png)
 
-![Vue 3/4](https://raw.githubusercontent.com/wiki/withRen/SAE501/images/plan_3-4.png)
+![Vue 3/4](images/plan_3-4.png)
 
 | Zone | Contenu | Ouverte au niveau |
 |---|---|---|
@@ -21,7 +21,7 @@ La carte vient du fichier Blender de l'équipe, aujourd'hui **`map_final_final.b
 | **Jardin et cabane** | Terrain en vallons, haies hautes, arbres, cabane, portail cadenassé vers la route de fuite | décor |
 | **Extérieur** | Terrain et forêt autour du bâtiment ; les zombies arrivent par le sud et par le toit | — |
 
-Habillage complet des pièces : planche [set dress](https://raw.githubusercontent.com/wiki/withRen/SAE501/images/set_dress.png).
+Habillage complet des pièces : planche [set dress](images/set_dress.png).
 
 ## Ce que le jeu ajoute
 
