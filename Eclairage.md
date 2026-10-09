@@ -12,3 +12,7 @@ Objectif : un rendu **aussi sombre et travaillé que les rendus Blender (Cycles)
 - Ciel : sphère d'Alban (branche `features_exterieur`), brouillard léger (0,06).
 
 Fichiers : `Assets/Editor/LightBaker.cs`, `Assets/Settings/Eclairage_MainScene.lighting`, conversion des lumières dans `RoomBuilder.cs`.
+
+## Lampe torche (9 octobre)
+
+Le Quest affiche l'image en 8 bits (pas de HDR) : dans une scène aussi sombre, le dégradé du faisceau formait des marches visibles (« pixelisé »). Correctif : **tramage** (dithering) sur la caméra du joueur (il passe par le post-traitement), bord du faisceau adouci (angle intérieur 10° pour 50°), lumière toujours calculée par pixel. À vérifier au casque (rendu et coût du post-traitement).

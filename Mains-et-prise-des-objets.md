@@ -8,6 +8,8 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 - Boutons et écrans (écrans de surveillance, disjoncteur) sont relâchés aussitôt ; exceptions : l'interrupteur du générateur (tenu tant que la main est dessus) et les poignées de [porte](Portes) (tenues pendant qu'on tire).
 - **Règles de prise** (`GrabGuard`, Al Amine, PR withRen/SAE501#86) : un objet ne s'attrape qu'à **20 cm** de la paume au plus ; l'autre main ne peut pas **voler** un objet tenu ; un holster de la ceinture n'aspire plus un objet tenu quand la main passe à côté (on le range en le lâchant près du holster). La « prise ferme » du pistolet de la PR a été retirée : elle remettait la main en mode « garder enfoncé ».
 - Les objets interactifs ont un **contour** : voir [Contour des objets](Contour-des-objets).
+- **Plus de prise de loin ni de 2 objets dans une main** (9 octobre) : le script des Starter Assets `ControllerInputActionManager` réactivait le rayon Near-Far à la fin d'un geste de téléportation (joystick poussé puis relâché). Chaque main avait alors deux interacteurs. Le Near-Far est maintenant **supprimé** de la scène.
+- **Jamais sous le sol** (`ItemSafety`, 9 octobre) : la main passe facilement sous le sol virtuel quand on pose un objet par terre. Au lâcher, un objet qui se trouve sous le sol ou le terrain est remis dessus ; un objet qui tombe de la carte revient à sa dernière position sûre. Testé dans l'éditeur (objet lâché à 40 cm sous le sol : remis sur le sol ; objet tombé à −6 m : remis en place).
 
 > État : testé dans l'éditeur Unity (prise simulée du pistolet et de la lampe : position et orientation dans la main mesurées). **Pas encore testé dans le casque.**
 
@@ -53,6 +55,6 @@ Mesure dans l'éditeur : une fois saisis, le pistolet et la lampe sont **dans le
 
 | Fichier | Rôle |
 |---|---|
-| `Assets/Scripts/ClickGrab.cs` / `GrabGuard.cs` | Prise par clic / règles de prise |
+| `Assets/Scripts/ClickGrab.cs` / `GrabGuard.cs` / `ItemSafety.cs` | Prise par clic / règles de prise / objets jamais sous le sol |
 | `Assets/Editor/SetupVRScene.cs` | `UseDirectInteractor` : désactive le Near-Far, ajoute l'interacteur direct sur chaque manette |
 | `Assets/Editor/RoomBuilder.cs` | Points d'accroche des objets (`MakePistol`, `MakeFlashlight`, `BuildHammer`, `MakeMagazine`), accroche dynamique des planches et piles |
