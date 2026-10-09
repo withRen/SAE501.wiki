@@ -87,3 +87,11 @@ Un zombie arrivé à une ouverture **frappe toutes les 2 secondes** : une planch
 
 - Les valeurs de vitesse et de distance sont posées « à l'oreille » : à **ajuster au casque**.
 - Pas encore de retour haptique sur les coups de marteau.
+
+## Pose des planches (9 octobre)
+
+Avant, la planche ne se calait que si son **centre** passait à 22 cm de l'emplacement, et se décrochait dès que la **main** s'éloignait de 35 cm de ce centre. En la tenant par un bout (elle mesure 1,84 m), elle se calait puis se décrochait en boucle.
+
+- **Tenue en main** : calée dès qu'un point de la planche (sur toute sa longueur) passe à **30 cm** d'un emplacement libre, orientée à moins de 60° ; elle ne se décroche que si la main bouge de **40 cm depuis le calage**.
+- **Lâchée à moins de 50 cm** d'un emplacement libre : elle s'y **pose toute seule, alignée**, quelle que soit son orientation.
+- Testé dans l'éditeur : tenue par un bout et inclinée de 25° → posée ; lâchée à 40 cm et tournée de 70° → posée et alignée.

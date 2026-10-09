@@ -6,8 +6,8 @@
 
 ## Fonctionnement
 
-- Se lance **tout seul** au premier lancement d'une partie (rien à placer dans la scène). Pendant le tutoriel, le `WaveManager` est en pause : pas de compte à rebours, pas de zombie.
-- Un **panneau** suit doucement le regard (sous les yeux) et une **flèche** montre l'objet à utiliser. Chaque étape réussie : bip, vibration, « Bien joué ! ».
+- Se lance **tout seul** au premier lancement d'une partie (rien à placer dans la scène). Pendant le tutoriel, le `WaveManager` est en pause : pas de compte à rebours, pas de zombie (il vérifie lui-même `Tutorial.Running` depuis le 9 octobre).
+- Chaque étape s'affiche sur un **panneau posé dans la carte** (Canvas uGUI en espace monde, `TutorialBoard`) : à côté de l'objet de l'étape (râtelier de planches, fenêtre, disjoncteur, écrans, cible), tourné vers le joueur, relié à l'objet par un trait, avec une flèche au-dessus de l'objet. Pour les objets de la ceinture, le panneau se place devant le joueur. Le panneau devant les yeux ne sert plus qu'à l'accueil et à la fin. Chaque étape réussie : bip, vibration, « Bien joué ! ».
 - Une fois terminé, il est **mémorisé** (`PlayerPrefs` `sae501.tutorialDone`) : aux parties suivantes, pendant 10 s, « Maintenez A + X pour revoir le tutoriel ».
 - **Passer** : maintenir **A + X pendant 2 s** (éditeur : K ; N = étape suivante).
 
@@ -16,7 +16,7 @@
 | # | Consigne | Réussie quand |
 |---|---|---|
 | 1 | Prendre une planche (grip, un 2e appui la lâche) | une planche est en main |
-| 2 | La poser contre une fenêtre (planche fantôme) | une nouvelle planche est en place |
+| 2 | L'approcher d'une fenêtre et la lâcher : elle se pose toute seule | une nouvelle planche est en place |
 | 3 | Prendre le marteau à la ceinture (à gauche) | marteau en main (ou planche déjà clouée) |
 | 4 | Clouer : chaque clou frappé 3 fois | la planche est clouée |
 | 5 | Barricader les **deux** fenêtres | les 2 fenêtres ont au moins une planche |
@@ -38,4 +38,5 @@ Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est re
 
 | Fichier | Rôle |
 |---|---|
-| `Assets/Scripts/Tutorial.cs` | Tutoriel (étapes, panneau, flèche, cible `TutorialTarget`, chargeur de secours) |
+| `Assets/Scripts/Tutorial.cs` | Tutoriel (étapes, flèche, cible `TutorialTarget`, chargeur de secours) |
+| `Assets/Scripts/TutorialBoard.cs` | Panneau uGUI d'une étape, posé dans la carte |

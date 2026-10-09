@@ -15,4 +15,10 @@ Fichiers : `Assets/Editor/LightBaker.cs`, `Assets/Settings/Eclairage_MainScene.l
 
 ## Lampe torche (9 octobre)
 
-Le Quest affiche l'image en 8 bits (pas de HDR) : dans une scène aussi sombre, le dégradé du faisceau formait des marches visibles (« pixelisé »). Correctif : **tramage** (dithering) sur la caméra du joueur (il passe par le post-traitement), bord du faisceau adouci (angle intérieur 10° pour 50°), lumière toujours calculée par pixel. À vérifier au casque (rendu et coût du post-traitement).
+Au casque, le faisceau était « pixelisé » et grésillait. Corrigé :
+- **Rendu Forward** sur le Quest (au lieu de Forward+, dont le découpage en tuiles fait scintiller les lumières sur mobile) ; jusqu'à 8 lumières par objet.
+- Textures de la carte en filtrage **trilinéaire + anisotrope ×4** : le sol vu en biais ne scintille plus sous le faisceau.
+- Batterie faible (< 10 %) : la lumière faiblit et ondule **doucement** (avant : un tirage au hasard à chaque image).
+- Faisceau au bord adouci (angle intérieur 10° pour 50°), lumière calculée par pixel. Pas de tramage (son bruit se voyait dans le noir).
+
+À vérifier au casque.
