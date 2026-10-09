@@ -2,6 +2,13 @@
 
 Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plus de rayon qui attrape de loin. Même configuration que le projet de cours « My project ».
 
+## Prise par clic (depuis le 5 octobre)
+
+- **1 appui sur le grip = prendre, 2e appui = lâcher** : plus besoin de garder le bouton enfoncé (`ClickGrab`, mode bascule d'XRI).
+- Boutons et écrans (écrans de surveillance, disjoncteur) sont relâchés aussitôt ; exceptions : l'interrupteur du générateur (tenu tant que la main est dessus) et les poignées de [porte](Portes) (tenues pendant qu'on tire).
+- **Règles de prise** (`GrabGuard`, Al Amine, PR withRen/SAE501#86) : un objet ne s'attrape qu'à **20 cm** de la paume au plus ; l'autre main ne peut pas **voler** un objet tenu ; un holster de la ceinture n'aspire plus un objet tenu quand la main passe à côté (on le range en le lâchant près du holster). La « prise ferme » du pistolet de la PR a été retirée : elle remettait la main en mode « garder enfoncé ».
+- Les objets interactifs ont un **contour** : voir [Contour des objets](Contour-des-objets).
+
 > État : testé dans l'éditeur Unity (prise simulée du pistolet et de la lampe : position et orientation dans la main mesurées). **Pas encore testé dans le casque.**
 
 ## Ce qui a changé
@@ -18,10 +25,10 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 |---|---|
 | Sphère de détection | rayon **0,15 m**, centrée sur la main (±0,02 ; −0,12 ; 0,03) |
 | Point d'accroche | **au centre du poing fermé** : (±0,015 ; −0,135 ; 0,025) par rapport à la manette (côté droit / gauche). La valeur de My project (−0,07) laissait la crosse flotter au-dessus du poing : notre modèle de main est 10 cm sous la manette |
-| Boutons | **grip** = attraper / lâcher, **gâchette** = utiliser (tirer, allumer la lampe) |
+| Boutons | **grip** = attraper / lâcher (prise par clic), **gâchette** = utiliser (tirer, allumer la lampe) |
 | Rayon Near-Far | désactivé |
 | Rayon de téléportation | gardé (il ne peut rien attraper) |
-| Rotation (joystick droit) | **fluide** (et non par crans). ⚠️ Le document de la SAÉ recommande la rotation par crans pour le confort : réglage `SmoothTurn` dans `SetupVRScene.cs` |
+| Rotation (joystick droit) | **fluide** par défaut ; « par à-coups » au choix dans les [paramètres](Menus) |
 
 ## Comment chaque objet se met dans la main
 
@@ -46,5 +53,6 @@ Mesure dans l'éditeur : une fois saisis, le pistolet et la lampe sont **dans le
 
 | Fichier | Rôle |
 |---|---|
+| `Assets/Scripts/ClickGrab.cs` / `GrabGuard.cs` | Prise par clic / règles de prise |
 | `Assets/Editor/SetupVRScene.cs` | `UseDirectInteractor` : désactive le Near-Far, ajoute l'interacteur direct sur chaque manette |
 | `Assets/Editor/RoomBuilder.cs` | Points d'accroche des objets (`MakePistol`, `MakeFlashlight`, `BuildHammer`, `MakeMagazine`), accroche dynamique des planches et piles |

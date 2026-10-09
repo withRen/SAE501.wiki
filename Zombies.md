@@ -1,6 +1,6 @@
 # Zombies
 
-Les zombies arrivent par les bouts des deux couloirs et par l'extérieur, au sud du bunker (fenêtres), marchent jusqu'à une ouverture du bunker, **arrachent les planches**, entrent et **frappent le joueur**. Cette page décrit leur comportement, leur hitbox, les niveaux et leur chemin NavMesh.
+Les zombies arrivent par les bouts des deux couloirs, par l'extérieur au sud du bunker (fenêtres) et **par le toit** (2 trous), marchent jusqu'à une ouverture du bunker, **arrachent les planches**, entrent et **frappent le joueur**. Cette page décrit leur comportement, leur hitbox, les niveaux et leur chemin NavMesh.
 
 > État : testé dans l'éditeur Unity (marche, attaque, mort, tirs par zone, chemins). **Pas encore testé dans le casque.** Animations : clips Mixamo (marche, attaque, mort).
 
@@ -8,11 +8,11 @@ Les zombies arrivent par les bouts des deux couloirs et par l'extérieur, au sud
 
 | État | Ce qu'il fait |
 |---|---|
-| **Marche** | Choisit l'ouverture accessible la plus proche (longueur du **chemin réel**), s'y rend par le NavMesh |
-| **Casse** | Arrivé devant l'ouverture, **arrache une planche toutes les 3 s** (la plus haute d'abord) tant qu'il en reste. Voir [Planches et clous](Planches-et-clous) |
-| **Entre** | Plus de planche : il entre et se dirige vers la tête du joueur |
+| **Marche** | Choisit **au hasard** une ouverture parmi celles à moins de 6 m de plus que la plus proche (chemin réel) : les deux fenêtres et le toit sont utilisés ; s'y rend par le NavMesh |
+| **Casse** | Arrivé devant l'ouverture, frappe **toutes les 2 s** : planche posée sans clou = 1 coup, planche clouée = 3 coups. Devant une [porte](Portes) fermée : elle cède au 3e coup. Voir [Planches et clous](Planches-et-clous) |
+| **Entre** | Plus de planche : il enjambe la fenêtre (ou se laisse tomber du toit) et se dirige vers le joueur, sans ressortir par une autre ouverture |
 | **Attaque** | À moins de 1,15 m : un coup toutes les 1,5 s. Le joueur perd un **pourcentage de sa vie max** selon le niveau (voir plus bas), avec un effet de [vignettage](Vignettage-de-degats) |
-| **Mort** | Tir à la tête, ou PV à 0 : il tombe en arrière, ses hitbox sont coupées, il disparaît après 6 s |
+| **Mort** | Tir à la tête, coup de hache à la tête, ou PV à 0 : il tombe en arrière, ses hitbox sont coupées, il disparaît après 6 s |
 
 Si le joueur recule de plus de 1,4 × la portée, le zombie le poursuit de nouveau.
 
@@ -48,6 +48,22 @@ Hitbox : 3 zones, posées **sur les os** (elles suivent l'animation), chacune av
 - Un tir qui ne tue pas **ralentit** le zombie (1,8 s au torse, 2,7 s aux jambes).
 - Le zombie provisoire en boîtes reste disponible (menu *SAE501 → Zombie → Reconstruire le prefab provisoire*) et sert de secours si le pack n'est pas importé.
 
+## 1 bis. Types de zombie (Cogneur, Coureur)
+
+Ajoutés par **Al Amine** (pull request withRen/SAE501#89), intégrés le 9 octobre avec **leurs propres modèles**.
+
+| Type | Modèle | Animations (Mixamo) | Vitesse | PV | Apparaît dès | Poids du tirage |
+|---|---|---|---|---|---|---|
+| **Normal** | Shirtless Zombie | marche, attaque, mort | ×1 | ×1 | vague 1 | 1 |
+| **Cogneur** | **FREE Zombie Male AAB** (chemise, 1,9 m) | marche lourde, **coups de poing** (dégât à 0,33 s) | ×0,9 | **×1,5** | vague 2 | 0,35 |
+| **Coureur** | pack **Zombie** (Asset Store 30232, `Zombie3`) | **course**, **coup de pied** (joué ×2,3, dégât à 0,53 s) | **×1,6** | ×0,7 | vague 3 | 0,3 |
+
+- La tête tue toujours d'un coup, quel que soit le type.
+- Le spawner tire le type au hasard selon le poids, parmi les types autorisés à la vague en cours (mesuré : vague 1 = 0 type spécial sur 20 ; vague 3 = 20 normaux, 9 cogneurs, 1 coureur sur 30).
+- Les os des hitbox sont trouvés par le **squelette humanoïde** (les deux packs n'ont pas les mêmes noms d'os) ; les matériaux « Standard » des packs sont convertis en URP/Lit (`Assets/Generated`). Sans les packs, le type est construit avec le modèle normal teinté (version de la PR).
+- Réglages : `ZombieBuilder.BuildShirtless` (modèle, taille, vitesse, PV, vague, poids) et `ZombieMixamo.Cogneur / Coureur` (clips, vitesse de lecture, instant du coup).
+- Testé dans l'éditeur : les 3 prefabs, le tirage, des cogneurs qui entrent et frappent. Coup de pied du coureur et rendu des packs **à vérifier au casque**.
+
 ## 2. Niveaux (une vague = un niveau)
 
 Les PV d'un zombie valent `100 × facteur du niveau`. Chaque tir au torse ou aux jambes retire toujours la même part des **100 PV de base** : plus le zombie a de PV, plus il faut de tirs. La tête reste un one-shot à tous les niveaux.
@@ -81,7 +97,7 @@ Chaque zombie **crie** : un premier cri dans les 0,5 à 2,5 s après son apparit
 - À chaque cri, le zombie tire **une des deux variantes au hasard**, avec une **hauteur de voix légèrement différente** (±8 %) : deux zombies ne sonnent pas pareil.
 - **3 zombies maximum** crient en même temps (au-delà, ça devient un brouhaha et le casque a trop de sons à traiter).
 - **À la mort**, la voix se coupe en fondu rapide (mesuré : plus aucun son 0,6 s après un tir à la tête en plein cri).
-- Portée : plein volume à 2 m, silence à 25 m. Volume 80 %.
+- Portée : plein volume à 2 m, silence à 25 m. Volume et portée réglables par le curseur **Zombies** des [paramètres](Menus).
 - Réglages : composant `ZombieVoice` (`variants`, `volume`, `firstCryDelay`, `pauseBetweenCries`, `maxDistance`, `maxVoicesAtOnce`).
 
 ## 4. Points de départ et NavMesh
@@ -92,7 +108,8 @@ Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnP
 |---|---|---|---|
 | `Spawn_Couloir_Gauche` | (−12 ; 3,7), bout nord du couloir gauche | porte ouest du bunker | 16,3 m |
 | `Spawn_Couloir_Droit` | (7,1 ; 7), bout nord du couloir droit | porte est du bunker | 18,7 m |
-| `Spawn_Exterieur_Sud` | (−1,85 ; −17,6), terrain au sud du bunker | fenêtres sud-ouest et sud-est | 3,7 m |
+| `Spawn_Exterieur_Sud` | (−1,9 ; −17,6), terrain au sud du bunker | fenêtres sud-ouest et sud-est | ≈ 4 m |
+| `Spawn_Toit` | (−1,5 ; −10), sur le toit du bunker | trous du toit (au-dessus des lits et de l'établi) | ≈ 3 m |
 
 - Les **fenêtres** sont franchies grâce à des **liens NavMesh** (de l'extérieur vers l'intérieur) : il n'y a pas de sol continu sous l'allège.
 - Le **rayon des zombies** est passé de 0,3 à **0,2 m** : avec la nouvelle carte, des objets posés en chicane bouchaient les couloirs. Les sacs poubelle, cartons et papiers ne bloquent pas le NavMesh (les zombies les piétinent).
@@ -111,5 +128,6 @@ Test dans l'éditeur (nouvelle carte) : un zombie de l'extérieur marche jusqu'�
 | `Assets/Scripts/ZombieVoice.cs` | Cris du zombie (variantes, 3D, maximum 3 à la fois) |
 | `Assets/Scripts/ZombieSpawner.cs` / `ZombieSpawnPoints.cs` | Apparition aux points de départ, niveau courant |
 | `Assets/Scripts/ZombieBoneAnim.cs` / `ZombieAnimationBridge.cs` | Animation des os par script / pont vers un Animator |
-| `Assets/Editor/ZombieBuilder.cs` | Construit les prefabs `Zombie` et `ZombieSpawnPoints` |
+| `Assets/Scripts/ZombieVariants.cs` | Liste des types (Cogneur, Coureur) posée sur le prefab principal |
+| `Assets/Editor/ZombieBuilder.cs` / `ZombieMixamo.cs` | Construisent les prefabs `Zombie`, `Zombie_Cogneur`, `Zombie_Coureur`, `ZombieSpawnPoints` et leurs Animator Controllers |
 | `Assets/Editor/NavBuilder.cs` | Calcule le NavMesh de la scène |

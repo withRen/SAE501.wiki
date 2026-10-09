@@ -110,6 +110,14 @@ Les trois sons sortent de l'arme elle-même. Si un fichier manque, le jeu retomb
 - **Fumée** : petite bouffée grise (14 particules, qui monte doucement) qui sort de l'**arrière** de la culasse. Elle est créée par le script, avec une texture ronde et douce générée au lancement.
 - **Vibration** : impulsion de **0,7 pendant 0,08 s** sur la manette qui tient l'arme (identifiée par son nom : *left* ou *right*), et un petit tic de **0,15 pendant 0,03 s** quand le chargeur est vide. Utilise `InputDevice.SendHapticImpulse`, sans réglage de scène.
 
+## Chargeurs à ramasser
+
+12 emplacements de chargeurs dans la carte : 2 dans le bunker, 2 dans la cuisine, 3 dans la salle du générateur, 5 dans le stockage. À chaque partie, **chaque emplacement a 1 chance sur 2** d'avoir son chargeur (`RandomSpawn`, réglage `chance`). Un chargeur de départ est toujours à la ceinture.
+
+## Se suicider
+
+Pointer le canon **sur sa propre tête** (à moins de 35 cm, à moins de 35° de la tête) et tirer : le joueur meurt (écran de mort habituel). Vérifié dans l'éditeur ; à tester au casque.
+
 ## Fichiers
 
 | Fichier | Rôle |

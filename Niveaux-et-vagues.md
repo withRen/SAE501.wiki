@@ -6,17 +6,20 @@ Le jeu se déroule en **4 niveaux = 4 vagues**. À chaque niveau, une nouvelle p
 
 ## Les 4 niveaux
 
-| Niveau | Zone accessible au joueur | Porte qui s'ouvre | Zombies (vague) | Apparition | Zombies : PV / dégâts au joueur |
-|---|---|---|---|---|---|
-| **1** | **Bunker seul** : les couloirs sont verrouillés | — | 4, un toutes les 12 s | extérieur sud (fenêtres) uniquement | 100 PV / 20 % |
-| **2** | + **couloirs** (gauche et droit) et **cuisine** | couloir gauche, couloir droit | 6, toutes les 10 s | extérieur sud, bouts des 2 couloirs | 130 PV / 20 % |
-| **3** | + **stockage** | stockage (au fond du couloir droit) | 8, toutes les 8 s | idem | 160 PV / 33 % |
-| **4** | + **générateur** | générateur (côté couloir gauche) | 10, toutes les 7 s, puis un renfort toutes les 15 s (6 vivants maximum) tant que le générateur n'est pas actif | idem | 200 PV / 50 % |
+| Niveau | Zone accessible au joueur | Porte qui s'ouvre | Zombies (vague) | Vitesse | En même temps (max) | Apparition | Types en plus du normal |
+|---|---|---|---|---|---|---|---|
+| **1** | **Bunker seul** | — | 6, un toutes les 10 s | ×0,8 | 3 | extérieur sud (fenêtres), toit | — |
+| **2** | + **couloirs** et **cuisine** | bunker ouest, bunker est | 9, toutes les 8 s | ×0,95 | 4 | extérieur, bouts des 2 couloirs, toit | Cogneur |
+| **3** | + **stockage** | stockage | 12, toutes les 6,5 s | ×1,05 | 5 | idem | Cogneur, Coureur |
+| **4** | + **générateur** | générateur | 15, toutes les 5,5 s, puis un renfort toutes les 15 s (9 vivants max) tant que le générateur n'est pas actif | ×1,2 | 7 | idem | Cogneur, Coureur |
+
+Vitesse : multiplie la vitesse tirée au hasard pour chaque zombie (×0,75 à ×1,4) et celle de son type. « En même temps » : tant que ce nombre de zombies est en vie, le suivant attend (courbe de difficulté 6.3 d'Al Amine, PR withRen/SAE501#86). Types de zombie : voir [Zombies](Zombies). La [difficulté du menu](Menus) s'applique par-dessus.
 
 Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un one-shot à tous les niveaux.
 
 ## Déroulement d'une partie
 
+0. **Tutoriel** (première partie seulement) : les vagues attendent qu'il soit fini, voir [Tutoriel](Tutoriel).
 1. **Départ :** le **son de lancement** de la partie (`Assets/Audio/Game/Lancement_Partie.mp3`, 5,8 s, non spatialisé, volume 90 %) joue dès que la scène démarre, par-dessus la musique. Puis 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
 2. **Vague :** une annonce s'affiche (niveau, zone débloquée, objectif), les zombies apparaissent à l'intervalle prévu aux points autorisés (en tournant entre eux).
 3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le quota de régénération de vie du joueur est remis à zéro.
@@ -25,18 +28,18 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », la scène redémarre après 12 s.
 7. **Défaite :** si le joueur meurt, voir [Vignettage de dégâts](Vignettage-de-degats) : écran noir puis la scène redémarre (retour au niveau 1).
 
-## Portes de zone (`ZoneGate`)
+## Portes de zone
 
-Chaque zone verrouillée est fermée par un **battant de métal** avec un **panneau rouge** « VERROUILLÉ — nom de la zone — (niveau N) », lisible du côté d'où le joueur arrive. Au bon niveau, le battant **monte dans le plafond** et le passage est libre. Tant que le battant est fermé, le joueur **ne peut pas passer** (le rig a un `CharacterController`, vérifié : arrêté à la porte au niveau 0, passe au niveau 2).
+Chaque zone verrouillée est fermée par une [porte sur charnière](Portes) avec un **panneau rouge** « VERROUILLÉ — nom de la zone — (niveau N) ». Au bon niveau, la porte se **déverrouille** : le joueur l'ouvre en tirant la poignée. Tant qu'elle est fermée, le joueur **ne peut pas passer**.
 
-| Porte | Position | Niveau d'ouverture |
-|---|---|---|
-| Porte ouest du bunker : couloir gauche (et la cuisine, qui s'ouvre dessus) | Blender x −7,43 · y −10,1 | 2 |
-| Porte est du bunker : couloir droit | Blender x 3,72 · y −10,1 | 2 |
-| Entrée du stockage | Blender x 10,58 · y 6,5 | 3 |
-| Entrée de la salle du générateur | Blender x −14,58 · y 2,5 | 4 |
+| Porte | Niveau d'ouverture |
+|---|---|
+| Porte ouest du bunker : couloir gauche (et la cuisine) | 2 |
+| Porte est du bunker : couloir droit | 2 |
+| Entrée du stockage | 3 |
+| Entrée de la salle du générateur | 4 |
 
-Les portes sont **ignorées par le NavMesh** : ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1, ils ne viennent que de l'extérieur, par les fenêtres).
+Ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1 : extérieur et toit seulement).
 
 ## Le générateur (`Generator`)
 
@@ -71,10 +74,10 @@ Collés devant la tête (petits, au centre pour les annonces, en bas pour l'éta
 
 | Champ | Valeur actuelle |
 |---|---|
-| `levels` (zombies, intervalle, points d'apparition, annonce) | voir tableau des niveaux |
+| `levels` (zombies, intervalle, vitesse, maximum en même temps, points d'apparition, annonce) | voir tableau des niveaux |
 | `firstDelay` | 15 s |
 | `breakBetweenLevels` | 35 s (20 s avant le 7 octobre) |
-| `lastLevelReinforcementEvery` / `lastLevelMaxAlive` | 15 s / 6 |
+| `lastLevelReinforcementEvery` / `lastLevelMaxAlive` | 15 s / 9 |
 | `startLevel` | 1 (utile pour tester un niveau précis) |
 
 Le nombre de zombies, les durées et les points d'apparition sont des **propositions de l'IA** (non précisés dans la demande) : à ajuster selon le ressenti au casque.

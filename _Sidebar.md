@@ -1,11 +1,23 @@
 **The Last Escapor**
 
 - [Accueil](Home)
+
+**Prise en main**
+- [Commandes](Commandes)
+- [Tutoriel](Tutoriel)
+- [Menus](Menus)
+
+**Le jeu**
 - [Carte](Carte)
 - [Niveaux et vagues](Niveaux-et-vagues)
-- [Mains et prise des objets](Mains-et-prise-des-objets)
-- [Musique](Musique)
-- [Pistolet](Pistolet)
 - [Zombies](Zombies)
+- [Portes](Portes)
 - [Planches et clous](Planches-et-clous)
+- [Pistolet](Pistolet)
+- [Armes de mêlée](Armes-de-melee)
+- [Caméras et disjoncteur](Cameras-et-disjoncteur)
+- [Mains et prise des objets](Mains-et-prise-des-objets)
+- [Contour des objets](Contour-des-objets)
+- [Éclairage](Eclairage)
+- [Musique](Musique)
 - [Vignettage de dégâts](Vignettage-de-degats)

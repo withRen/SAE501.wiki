@@ -1,0 +1,41 @@
+# Tutoriel
+
+Écrit par **Al Amine** (pull request withRen/SAE501#86), intégré et adapté le 9 octobre. Il apprend les gestes de base avant la première vague.
+
+> État : testé dans l'éditeur Unity (lancement automatique, vagues en attente, enchaînement des 10 étapes, reprise normale de la partie à la fin). Les gestes eux-mêmes (prendre, clouer, tirer) **restent à tester au casque**.
+
+## Fonctionnement
+
+- Se lance **tout seul** au premier lancement d'une partie (rien à placer dans la scène). Pendant le tutoriel, le `WaveManager` est en pause : pas de compte à rebours, pas de zombie.
+- Un **panneau** suit doucement le regard (sous les yeux) et une **flèche** montre l'objet à utiliser. Chaque étape réussie : bip, vibration, « Bien joué ! ».
+- Une fois terminé, il est **mémorisé** (`PlayerPrefs` `sae501.tutorialDone`) : aux parties suivantes, pendant 10 s, « Maintenez A + X pour revoir le tutoriel ».
+- **Passer** : maintenir **A + X pendant 2 s** (éditeur : K ; N = étape suivante).
+
+## Les 10 étapes
+
+| # | Consigne | Réussie quand |
+|---|---|---|
+| 1 | Prendre une planche (grip, un 2e appui la lâche) | une planche est en main |
+| 2 | La poser contre une fenêtre (planche fantôme) | une nouvelle planche est en place |
+| 3 | Prendre le marteau à la ceinture (à gauche) | marteau en main (ou planche déjà clouée) |
+| 4 | Clouer : chaque clou frappé 3 fois | la planche est clouée |
+| 5 | Barricader les **deux** fenêtres | les 2 fenêtres ont au moins une planche |
+| 6 | Prendre le pistolet à la ceinture (à droite) | pistolet en main |
+| 7 | Tirer 3 fois sur une **cible** posée devant le joueur | 3 touches |
+| 8 | Recharger : chargeur à la ceinture (devant), sous la poignée | munitions remontées |
+| 9 | **Allumer les caméras** : levier du disjoncteur | `Breaker.On` (étape sautée si déjà allumé) |
+| 10 | Ouvrir une caméra en plein écran, puis la fermer | vue plein écran affichée |
+
+Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est rechargé.
+
+## Adaptations faites à l'intégration
+
+- 4 erreurs de compilation corrigées (la PR ne compilait pas, même sur `main`) : `Plank.Placed` → `Plank.InSlot`, `Plank.State.Fixed` supprimé, `IsSelectedBy` (absent d'XRI 3.6), `CommonUsages` ambigu.
+- Textes adaptés à la **prise par clic** (« appuyez une fois sur le grip ») au lieu de « serrez la poignée ».
+- Étape **disjoncteur** ajoutée : sans elle, les écrans restent noirs à l'étape caméras.
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `Assets/Scripts/Tutorial.cs` | Tutoriel (étapes, panneau, flèche, cible `TutorialTarget`, chargeur de secours) |

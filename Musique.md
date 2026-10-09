@@ -8,8 +8,12 @@ Deux musiques accompagnent la partie et **s'enchaînent l'une après l'autre, en
 
 - La musique démarre dès le lancement de la scène, et **continue tout au long de la partie**, sans coupure entre les vagues.
 - À la fin d'une piste, la suivante commence **sans blanc** ; après la piste 2, retour à la piste 1.
-- Elle reste à un volume modéré (35 %) pour ne pas couvrir les tirs, les pas des zombies et les bruits de planches.
+- Volume réglé par le curseur **Musique** des [paramètres](Menus) (6/10 par défaut = volume 0,96). Depuis le 8 octobre, elle **ne dépend plus** du volume des effets : elle est nettement plus forte qu'avant (≈ ×2,7).
 - Elle n'est **pas spatialisée** : elle vient de partout, comme une ambiance.
+
+## Menu d'accueil
+
+Le menu d'accueil a sa propre musique, `Musique_Menu.mp3`, jouée **en boucle** tant que la scène du menu est active (voir [Menus](Menus)).
 
 ## Les pistes
 
@@ -22,11 +26,11 @@ Ajouter une troisième piste : la glisser dans `Assets/Audio/Music/` et l'ajoute
 
 ## Comment ça marche (`MusicPlayer`)
 
-1. Le script crée **deux lecteurs audio** qui se relaient.
-2. Après 0,5 s, il lance la piste 1 avec un `Play()` normal.
-3. Dès que la piste joue, il calcule l'instant exact où elle se terminera (horloge audio de Unity).
-4. **Une seconde avant la fin** de la piste en cours, il programme la suivante sur l'autre lecteur avec `PlayScheduled`, pile à la fin de la précédente : ni blanc ni chevauchement, et on ne dépend pas du nombre d'images par seconde.
-5. L'ordre se répète : piste suivante = (numéro + 1) modulo le nombre de pistes.
+Réécrit le 8 octobre (l'ancienne version programmait les pistes sur l'horloge audio, qui continuait pendant le menu pause : la musique se décalait ou s'arrêtait).
+
+1. **Un seul lecteur audio**. Après 0,5 s, il lance la piste 1.
+2. Quand la piste se termine, il lance la suivante (1, 2, 1, 2…, sans fin). Une seule piste (menu d'accueil) : lecture en boucle.
+3. Pendant le **menu pause** (son en pause), il attend sans passer à la piste suivante.
 
 ### Piège rencontré : la sortie audio qui s'endort
 
@@ -54,7 +58,7 @@ Les enchaînements tombent à la seconde près de la durée des pistes (132 s + 
 
 | Champ | Valeur |
 |---|---|
-| `volume` | 0,35 |
+| `volume` | réglé par `GameSettings.Music` (curseur Musique × 1,6) |
 | `startDelay` | 0,5 s |
 | `tracks` | les deux pistes ci-dessus |
 
@@ -69,5 +73,4 @@ Les enchaînements tombent à la seconde près de la durée des pistes (132 s + 
 ## Limites connues
 
 - La musique ne change pas selon le niveau ni quand le joueur est en danger.
-- Pas de réglage du volume dans le jeu (à ajouter si besoin).
 - Pas de fondu à l'enchaînement : la transition est nette, de piste à piste.

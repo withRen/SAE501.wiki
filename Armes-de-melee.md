@@ -1,0 +1,18 @@
+# Armes de mêlée
+
+Le **pied-de-biche** et la **hache** frappent les zombies quand on les balance.
+
+> État : testé dans l'éditeur Unity (coups simulés, dégâts par zone). **Pas encore testé au casque** (sensation du coup, vitesse minimale).
+
+| Arme | Où | Tête | Torse | Jambes |
+|---|---|---|---|---|
+| Pied-de-biche | bunker, salle du générateur | 50 % | 25 % | 15 % |
+| Hache | stockage, sous la table du bunker | 100 % (tue) | 50 % | 33 % |
+
+(Pourcentage des PV de base retirés par coup ; voir [Zombies](Zombies).)
+
+- Un coup compte si la tête de l'arme bouge à plus de **1,6 m/s** (poser l'arme contre un zombie ne fait rien).
+- **0,45 s** avant de pouvoir retoucher le même zombie.
+- Arme en main pendant la pause : aucun effet.
+
+Fichiers : `Assets/Scripts/MeleeWeapon.cs` ; armes créées par `RoomBuilder.BuildMelee`.

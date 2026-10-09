@@ -61,7 +61,7 @@ Avec **un seul clou**, la planche pivote autour de ce clou (modèle ressort amor
 
 ## Les zombies
 
-Un zombie arrivé à une ouverture **arrache une planche toutes les 3 secondes** (la plus haute d'abord) : `Plank.Break` la détache, elle tombe et peut être ramassée puis reposée. Voir [Zombies](Zombies).
+Un zombie arrivé à une ouverture **frappe toutes les 2 secondes** : une planche posée sans clou part au 1er coup, une planche clouée au 3e coup (la plus haute d'abord) : `Plank.Break` la détache, elle tombe et peut être ramassée puis reposée. Voir [Zombies](Zombies).
 
 ## Fichiers
 

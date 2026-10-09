@@ -2,19 +2,32 @@
 
 Jeu VR (Meta Quest 3, Unity 6) de la SAÉ 5.D.01. Ce wiki **explique comment chaque fonctionnalité du jeu marche** : règles, scripts, réglages, ce qui est testé et ce qui ne l'est pas.
 
-Les documents de planning, la carte et la liste des assets sont dans le dépôt : [`docs/`](https://github.com/withRen/SAE501/tree/main/docs).
+Les documents de planning, la carte et la liste des assets sont dans le dépôt : [`docs/`](https://github.com/withRen/SAE501/tree/main/docs). Le journal des demandes faites à l'IA : [`docs/PROMPTS.md`](https://github.com/withRen/SAE501/blob/main/docs/PROMPTS.md).
 
-## Fonctionnalités
+## Prise en main
 
 | Page | Contenu |
 |---|---|
-| [Carte](Carte) | Carte Blender importée, zones, ouvertures, NavMesh, mise à jour de la carte |
-| [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, portes verrouillées, générateur (objectif) |
-| [Mains et prise des objets](Mains-et-prise-des-objets) | Prise à portée de main (sans rayon), position des objets dans la main |
-| [Musique](Musique) | Les deux musiques de fond qui s'alternent |
-| [Pistolet](Pistolet) | Pack Modern Guns (analyse), tir, sons (tir, rechargement, clic à vide), animation, douille, flash, fumée, vibration |
-| [Zombies](Zombies) | Comportement, hitbox (tête / torse / jambes), niveaux, dégâts, points de départ NavMesh |
-| [Planches et clous](Planches-et-clous) | Placement automatique des planches, détection des coups de marteau, clous |
+| [Commandes](Commandes) | Schéma des manettes Quest 3, rôle de chaque bouton |
+| [Tutoriel](Tutoriel) | Les 10 étapes d'apprentissage au début de la première partie |
+| [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, confort, difficulté) |
+
+## Le jeu
+
+| Page | Contenu |
+|---|---|
+| [Carte](Carte) | Carte `map_final_final`, plans (dessus, 3/4), zones, ouvertures, NavMesh, mise à jour |
+| [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, courbe de difficulté, générateur (objectif) |
+| [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |
+| [Portes](Portes) | Portes sur charnière : tirer pour ouvrir, verrous, barricade, porte forcée |
+| [Planches et clous](Planches-et-clous) | Placement des planches, coups de marteau, clous |
+| [Pistolet](Pistolet) | Tir, sons, rechargement, chargeurs à ramasser, suicide |
+| [Armes de mêlée](Armes-de-melee) | Pied-de-biche et hache |
+| [Caméras et disjoncteur](Cameras-et-disjoncteur) | Écrans de surveillance, vision nocturne, disjoncteur |
+| [Mains et prise des objets](Mains-et-prise-des-objets) | Prise à portée de main, prise par clic, règles de prise |
+| [Contour des objets](Contour-des-objets) | Liseré des objets interactifs |
+| [Éclairage](Eclairage) | Éclairage précalculé, calage sur les rendus Blender |
+| [Musique](Musique) | Musique d'accueil et musiques de partie |
 | [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge quand le joueur est touché |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet).*
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 9 octobre 2026 (carte finale, tutoriel, types de zombie).*
