@@ -4,9 +4,9 @@
 
 | Bouton | Manette gauche | Manette droite |
 |---|---|---|
-| **Gâchette** (index) | **Maintenue : s'accroupir** (vue 55 cm plus bas). Si la main gauche tient le pistolet ou la lampe : tirer, allumer | Tirer, allumer la lampe, valider dans les menus |
+| **Gâchette** (index) | Tirer, allumer la lampe, valider dans les menus | idem |
 | **Grip** (bouton latéral) | Attraper / lâcher : **1 appui = prendre, 2e appui = lâcher** (prise par clic) | idem |
-| **Joystick** | Se déplacer | Tourner (fluide ou par à-coups, voir [Menus](Menus)) |
+| **Joystick** | Se déplacer ; **enfoncé (maintenu) : s'accroupir** (vue 55 cm plus bas) | Tourner (fluide ou par à-coups, voir [Menus](Menus)) |
 | **Bouton menu ☰** | [Menu pause](Menus) | — (bouton Meta : menu du casque) |
 | **X / Y**, **A / B** | Non utilisés en jeu. Pendant le [Tutoriel](Tutoriel) : **A + X maintenus 2 s** = passer le tutoriel | |
 
