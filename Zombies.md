@@ -1,6 +1,6 @@
 # Zombies
 
-Les zombies arrivent par les bouts des deux couloirs, par l'extérieur au sud du bunker (fenêtres) et **par le toit** (2 trous), marchent jusqu'à une ouverture du bunker, **arrachent les planches**, entrent et **frappent le joueur**. Cette page décrit leur comportement, leur hitbox, les niveaux et leur chemin NavMesh.
+Les zombies arrivent par les deux couloirs (le gauche depuis le fond de la cuisine), par l'extérieur au sud du bunker (fenêtres) et, à partir du niveau 3, **par le toit** (2 trous), marchent jusqu'à une ouverture du bunker, **arrachent les planches**, entrent et **frappent le joueur**. Cette page décrit leur comportement, leur hitbox, les niveaux et leur chemin NavMesh.
 
 > État : testé dans l'éditeur Unity (marche, attaque, mort, tirs par zone, chemins). **Pas encore testé dans le casque.** Animations : clips Mixamo (marche, attaque, mort).
 
@@ -10,11 +10,16 @@ Les zombies arrivent par les bouts des deux couloirs, par l'extérieur au sud du
 |---|---|
 | **Marche** | Choisit **au hasard** une ouverture parmi celles à moins de 6 m de plus que la plus proche (chemin réel) : les deux fenêtres et le toit sont utilisés ; s'y rend par le NavMesh |
 | **Casse** | Arrivé devant l'ouverture, frappe **toutes les 2 s** : planche posée sans clou = 1 coup, planche clouée = 3 coups. Devant une [porte](Portes) fermée : elle cède au 3e coup. Voir [Planches et clous](Planches-et-clous) |
+| **Poursuit** | Hors du bunker : s'il **voit le joueur à moins de 3,5 m** (en marchant ou en cassant ses planches), il le poursuit et le frappe. Il le lâche si le joueur rentre dans le bunker, s'éloigne à plus de 7 m ou reste caché 2 s, puis repart vers une ouverture |
 | **Entre** | Plus de planche : il enjambe la fenêtre (ou se laisse tomber du toit) et se dirige vers le joueur, sans ressortir par une autre ouverture |
 | **Attaque** | À moins de 1,15 m : un coup toutes les 1,5 s. Le joueur perd un **pourcentage de sa vie max** selon le niveau (voir plus bas), avec un effet de [vignettage](Vignettage-de-degats) |
 | **Mort** | Tir à la tête, coup de hache à la tête, ou PV à 0 : il tombe en arrière, ses hitbox sont coupées, il disparaît après 6 s |
 
 Si le joueur recule de plus de 1,4 × la portée, le zombie le poursuit de nouveau.
+
+**Zombie coincé :** un zombie qui devrait se déplacer (marche, entrée, poursuite) mais n'a pas parcouru 0,5 m en **20 s** meurt seul (message dans la console), pour qu'une vague se termine toujours. Casser des planches ou frapper ne compte pas. Réglage : `stuckTimeout`.
+
+Pendant la poursuite, le zombie reste sur les zones de marche : il ne passe ni par une fenêtre ni par un trou du toit. « Dans le bunker » = la pièce du bunker (Blender x −7,5..3,8 · y −14,1..−6,1), réglage `Zombie.BunkerArea`. Réglages : `chaseRange` (3,5 m), `chaseLoseRange` (7 m).
 
 Toutes les valeurs d'équilibrage sont dans **`Assets/Scripts/ZombieLevels.cs`** (un seul endroit à modifier). Les valeurs « niveau » 2 à 4 pour les PV des zombies (×1,3 / ×1,6 / ×2) sont **proposées par l'IA** : à valider ou à changer par le groupe.
 
@@ -106,10 +111,13 @@ Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnP
 
 | Point | Position (repère Blender) | Chemin vers… | Longueur du chemin (mesurée) |
 |---|---|---|---|
-| `Spawn_Couloir_Gauche` | (−12 ; 3,7), bout nord du couloir gauche | porte ouest du bunker | 16,3 m |
-| `Spawn_Couloir_Droit` | (7,1 ; 7), bout nord du couloir droit | porte est du bunker | 18,7 m |
+| `Spawn_Couloir_Gauche` | (−21,5 ; −6,8), fond de la cuisine | porte ouest du bunker | 17,6 m |
+| `Spawn_Couloir_Droit` | (7,1 ; 7), bout nord du couloir droit | porte est du bunker | 18 m |
 | `Spawn_Exterieur_Sud` | (−1,9 ; −17,6), terrain au sud du bunker | fenêtres sud-ouest et sud-est | ≈ 4 m |
 | `Spawn_Toit` | (−1,5 ; −10), sur le toit du bunker | trous du toit (au-dessus des lits et de l'établi) | ≈ 3 m |
+
+- `Spawn_Couloir_Gauche` était au bout nord du couloir (−12 ; 3,7), à 4,8 m de l'interrupteur du générateur : les zombies apparaissaient sous les yeux du joueur pendant l'objectif final. Il est maintenant au fond de la cuisine, à **11,1 m** de l'interrupteur et **hors de sa vue** (vérifié par lancer de rayon depuis l'interrupteur).
+- Le départ est posé sur le NavMesh le plus proche **dans un rayon de 1 m d'abord**, puis 4 m. Avec 4 m d'emblée, Unity choisissait le toit du couloir droit (2,8 m au-dessus du point) et les zombies du couloir droit arrivaient en fait par le toit.
 
 - Les **fenêtres** sont franchies grâce à des **liens NavMesh** (de l'extérieur vers l'intérieur) : il n'y a pas de sol continu sous l'allège.
 - Le **rayon des zombies** est passé de 0,3 à **0,2 m** : avec la nouvelle carte, des objets posés en chicane bouchaient les couloirs. Les sacs poubelle, cartons et papiers ne bloquent pas le NavMesh (les zombies les piétinent).
@@ -117,6 +125,8 @@ Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnP
 - Détail de la carte : [Carte](Carte).
 
 Test dans l'éditeur (nouvelle carte) : un zombie de l'extérieur marche jusqu'à la fenêtre sud-est, arrache les 3 planches, enjambe la fenêtre et frappe le joueur ; un zombie du couloir droit parcourt les 18 m jusqu'à la porte est.
+
+Test dans l'éditeur (19 octobre 2026, mode Play simulé) : joueur placé à 3 m d'un zombie dans le couloir droit → poursuite puis coups (100 → 40 PV) ; joueur ramené dans le bunker → le zombie le lâche et repart vers la porte est ; zombie bloqué volontairement → mort au bout du délai ; zombie de la cuisine → porte ouest. **Pas testé au casque.**
 
 ## 5. Fichiers
 

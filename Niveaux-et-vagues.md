@@ -8,9 +8,9 @@ Le jeu se déroule en **4 niveaux = 4 vagues**. À chaque niveau, une nouvelle p
 
 | Niveau | Zone accessible au joueur | Porte qui s'ouvre | Zombies (vague) | Vitesse | En même temps (max) | Apparition | Types en plus du normal |
 |---|---|---|---|---|---|---|---|
-| **1** | **Bunker seul** | — | 6, un toutes les 10 s | ×0,8 | 3 | extérieur sud (fenêtres), toit | — |
-| **2** | + **couloirs** et **cuisine** | bunker ouest, bunker est | 9, toutes les 8 s | ×0,95 | 4 | extérieur, bouts des 2 couloirs, toit | Cogneur |
-| **3** | + **stockage** | stockage | 12, toutes les 6,5 s | ×1,05 | 5 | idem | Cogneur, Coureur |
+| **1** | **Bunker seul** | — | 6, un toutes les 10 s | ×0,8 | 3 | extérieur sud (fenêtres) | — |
+| **2** | + **couloirs** et **cuisine** | bunker ouest, bunker est | 9, toutes les 8 s | ×0,95 | 4 | extérieur, 2 couloirs (le gauche part du fond de la cuisine) | Cogneur |
+| **3** | + **stockage** | stockage | 12, toutes les 6,5 s | ×1,05 | 5 | idem + toit | Cogneur, Coureur |
 | **4** | + **générateur** | générateur | 15, toutes les 5,5 s, puis un renfort toutes les 15 s (9 vivants max) tant que le générateur n'est pas actif | ×1,2 | 7 | idem | Cogneur, Coureur |
 
 Vitesse : multiplie la vitesse tirée au hasard pour chaque zombie (×0,75 à ×1,4) et celle de son type. « En même temps » : tant que ce nombre de zombies est en vie, le suivant attend (courbe de difficulté 6.3 d'Al Amine, PR withRen/SAE501#86). Types de zombie : voir [Zombies](Zombies). La [difficulté du menu](Menus) s'applique par-dessus.
@@ -39,7 +39,11 @@ Chaque zone verrouillée est fermée par une [porte sur charnière](Portes) avec
 | Entrée du stockage | 3 |
 | Entrée de la salle du générateur | 4 |
 
-Ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1 : extérieur et toit seulement).
+Ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1 : extérieur seulement).
+
+**Pas de toit aux niveaux 1 et 2** : les trous du toit ne se barricadent pas. Aux deux premiers niveaux, tout zombie arrive donc par une fenêtre ou une porte que le joueur peut clouer ; le toit arrive au niveau 3.
+
+**Une vague se termine toujours** : un zombie coincé (immobile 20 s alors qu'il devrait marcher) meurt seul, voir [Zombies](Zombies).
 
 ## Le générateur (`Generator`)
 
