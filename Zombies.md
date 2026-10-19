@@ -146,3 +146,8 @@ Test dans l'éditeur (19 octobre 2026, mode Play simulé) : joueur placé à 3 m
 | `Assets/Scripts/ZombieVariants.cs` | Liste des types (Cogneur, Coureur) posée sur le prefab principal |
 | `Assets/Editor/ZombieBuilder.cs` / `ZombieMixamo.cs` | Construisent les prefabs `Zombie`, `Zombie_Cogneur`, `Zombie_Coureur`, `ZombieSpawnPoints` et leurs Animator Controllers |
 | `Assets/Editor/NavBuilder.cs` | Calcule le NavMesh de la scène |
+
+## 6. Retours d'impact et yeux lumineux (19 octobre)
+
+- **Touché** (issue #113) : gouttes sombres au point d'impact, son de chair (craquement d'os à la tête), petit recul ; tir à la tête : vibration forte de la manette. Détails : [Retours de jeu](Retours-de-jeu).
+- **Yeux lumineux** (issue #117, `ZombieEyes.cs`) : deux lueurs rouges sur le visage, **invisibles à moins de 7 m, pleines au-delà de 9 m** (8 m au milieu du fondu). Un zombie au bout d'un couloir sombre ou dans le jardin se repère ; de près on voit son vrai visage. Cachées quand il est de dos ou mort. Leur taille augmente avec la distance pour traverser le brouillard. Matériau additif `Assets/Resources/Fx_Lueur.mat`. Composant ajouté par `Zombie.Awake` (rien à changer dans les prefabs). Testé par capture à 12 m dans l'éditeur ; pas au casque.

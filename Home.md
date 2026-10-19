@@ -29,5 +29,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Éclairage](Eclairage) | Éclairage précalculé, calage sur les rendus Blender |
 | [Musique](Musique) | Musique d'accueil et musiques de partie |
 | [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge quand le joueur est touché |
+| [Retours de jeu](Retours-de-jeu) | Vibrations, sons et particules (marteau, planches, impacts, coups reçus) |
+| [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 9 octobre 2026 (carte finale, tutoriel, types de zombie).*
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 19 octobre 2026 (retours de jeu, yeux des zombies, LOD et sondes, générateur au niveau 4, bilan de fin).*

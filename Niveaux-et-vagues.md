@@ -25,7 +25,7 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le quota de régénération de vie du joueur est remis à zéro.
 4. **Niveau suivant :** les portes du niveau s'ouvrent, les zombies passent au niveau supérieur.
 5. **Niveau 4 :** pas de fin de vague. L'annonce dit où aller et quoi faire : « Le GÉNÉRATEUR est ouvert : porte ouest, couloir gauche, tout au bout après la cuisine. Abaissez son levier, tenez 5 s. » (issue #107)
-6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », la scène redémarre après 12 s.
+6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », puis l'écran de fin avec le bilan ([Fin de partie](Fin-de-partie)).
 7. **Défaite :** si le joueur meurt, voir [Vignettage de dégâts](Vignettage-de-degats) : écran noir puis la scène redémarre (retour au niveau 1).
 
 ## Portes de zone
@@ -98,3 +98,18 @@ Le nombre de zombies, les durées et les points d'apparition sont des **proposit
 - Le texte de l'écran (TextMesh) est vu de 4,5 m : lisible en capture, à vérifier au casque.
 - Le joueur peut avancer dans les couloirs pendant qu'une vague est en cours ; rien ne l'en empêche une fois la porte ouverte.
 - Pas de sauvegarde : mourir relance la partie au niveau 1.
+
+## Niveau 4 : générateur bloqué au début (issue #120, 19 octobre)
+
+Avant, on gagnait le niveau 4 en courant directement au levier. Maintenant le levier reste **bloqué en haut** tant que le joueur n'a pas :
+
+- **abattu 6 zombies** pendant le niveau 4 (`WaveManager.generatorKills`), **ou**
+- **tenu 60 s** dans le niveau 4 (`WaveManager.generatorDelay`).
+
+| Où | Ce qui s'affiche |
+|---|---|
+| Panneau du générateur | « DÉMARRAGE BLOQUÉ — Éliminez 3 zombies ou tenez 42 s » (mis à jour 4 fois par seconde) |
+| Écran d'annonces (statut) | « Générateur bloqué · 3 zombies à abattre ou 42 s » |
+| Au déblocage | alarme courte + annonce « LE GÉNÉRATEUR EST PRÊT — Abaissez son levier et tenez-le 5 s » ; le panneau repasse à « ABAISSEZ LE LEVIER » |
+
+L'annonce de début du niveau 4 le dit aussi. Les zombies éliminés par la sécurité « coincé » ne comptent pas. Testé dans l'éditeur (levier bloqué, puis débloqué après 6 zombies, textes vérifiés) ; pas au casque. Le nombre 6 est un choix de l'IA, à régler au playtest.

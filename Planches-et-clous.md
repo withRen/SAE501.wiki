@@ -95,3 +95,12 @@ Avant, la planche ne se calait que si son **centre** passait à 22 cm de l'empla
 - **Tenue en main** : calée dès qu'un point de la planche (sur toute sa longueur) passe à **30 cm** d'un emplacement libre, orientée à moins de 60° ; elle ne se décroche que si la main bouge de **40 cm depuis le calage**.
 - **Lâchée à moins de 50 cm** d'un emplacement libre : elle s'y **pose toute seule, alignée**, quelle que soit son orientation.
 - Testé dans l'éditeur : tenue par un bout et inclinée de 25° → posée ; lâchée à 40 cm et tournée de 70° → posée et alignée.
+
+## Retours au calage, au clouage et à l'arrachage (19 octobre)
+
+- Coup de marteau : vibration 0,6 de la main du marteau ; clou enfoncé en entier : 1,0 (issue #112).
+- Planche qui se cale : « clac » de bois + vibration légère 0,3 (issue #114).
+- Planche arrachée par un zombie : éclats de bois et craquement (issue #116).
+- Chaque planche posée compte dans le bilan de fin ([Fin de partie](Fin-de-partie)).
+
+Tableau complet : [Retours de jeu](Retours-de-jeu).

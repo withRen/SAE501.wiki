@@ -21,3 +21,5 @@
 - [Éclairage](Eclairage)
 - [Musique](Musique)
 - [Vignettage de dégâts](Vignettage-de-degats)
+- [Retours de jeu](Retours-de-jeu)
+- [Fin de partie](Fin-de-partie)

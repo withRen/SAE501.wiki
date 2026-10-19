@@ -149,3 +149,7 @@ Pointer le canon **sur sa propre tête** (à moins de 35 cm, à moins de 35° de
 - La balle du pack n'est pas lancée : le tir est un **rayon instantané**, sans trajectoire visible.
 - À tester au casque : position de la prise en main, taille perçue de l'arme (échelle réelle), intensité de la vibration, visibilité de la fumée dans le noir.
 - Le pack est **dans le dépôt** (`Assets/Nokobot`, 9 Mo, textures et modèles en Git LFS) : après un `git pull`, il n'y a rien à importer. Il vient de l'Asset Store : le dépôt reste **privé** (licence).
+
+## Tir à la tête : retour renforcé (issue #113, 19 octobre)
+
+Si la balle touche une tête de zombie, la manette vibre une deuxième fois, juste après le recul, à fond (1,0 pendant 0,2 s : `headshotHapticAmplitude`, `headshotHapticDuration`). Chaque balle tirée et chaque tête touchée sont comptées pour le bilan ([Fin de partie](Fin-de-partie)). Voir [Retours de jeu](Retours-de-jeu).
