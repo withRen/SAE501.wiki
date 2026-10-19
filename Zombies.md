@@ -12,10 +12,15 @@ Les zombies arrivent par les deux couloirs (le gauche depuis le fond de la cuisi
 | **Casse** | Arrivé devant l'ouverture, frappe **toutes les 2 s** : planche posée sans clou = 1 coup, planche clouée = 3 coups. Devant une [porte](Portes) fermée : elle cède au 3e coup. Voir [Planches et clous](Planches-et-clous) |
 | **Poursuit** | Hors du bunker : s'il **voit le joueur à moins de 3,5 m** (en marchant ou en cassant ses planches), il le poursuit et le frappe. Il le lâche si le joueur rentre dans le bunker, s'éloigne à plus de 7 m ou reste caché 2 s, puis repart vers une ouverture |
 | **Entre** | Plus de planche : il enjambe la fenêtre (ou se laisse tomber du toit) et se dirige vers le joueur, sans ressortir par une autre ouverture |
+| **Attend** (toit) | Au bord d'un trou du toit : 3 à 4 s, pas audibles et poussière qui tombe dans le bunker, puis il saute (voir plus bas) |
 | **Attaque** | À moins de 1,15 m : un coup toutes les 1,5 s. Le joueur perd un **pourcentage de sa vie max** selon le niveau (voir plus bas), avec un effet de [vignettage](Vignettage-de-degats) |
 | **Mort** | Tir à la tête, coup de hache à la tête, ou PV à 0 : il tombe en arrière, ses hitbox sont coupées, il disparaît après 6 s |
 
 Si le joueur recule de plus de 1,4 × la portée, le zombie le poursuit de nouveau.
+
+**Toit, plus de chute surprise** (issue #104, niveaux 3 et 4) : sur le toit, les **pas** du zombie résonnent dans le bunker (coup sourd toutes les ~0,55 s, entendu jusqu'à 16 m). Arrivé au bord de son trou, il **attend 3 à 4 s** (état `Lurking`) : de la **poussière** tombe du trou dans le bunker avec un bruit de gravats (`Opening.WarnFromAbove`, particules sous le plafond), puis il saute. Le joueur a le temps de lever la tête et de viser. Testé dans l'éditeur : 5 s de marche sur le toit, 3,1 s d'attente avec poussière, puis saut ; sons **non écoutés** (pas de casque). Réglages : `dropWarning` (3 à 4 s), `roofHeight`, `roofStepInterval`.
+
+![Poussière qui tombe d'un trou du toit](images/poussiere_toit.png)
 
 **Zombie coincé :** un zombie qui devrait se déplacer (marche, entrée, poursuite) mais n'a pas parcouru 0,5 m en **20 s** meurt seul (message dans la console), pour qu'une vague se termine toujours. Casser des planches ou frapper ne compte pas. Réglage : `stuckTimeout`.
 

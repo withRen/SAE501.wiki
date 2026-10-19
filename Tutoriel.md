@@ -21,9 +21,9 @@
 | 4 | Clouer : chaque clou frappé 3 fois | la planche est clouée |
 | 5 | Barricader les **deux** fenêtres | les 2 fenêtres ont au moins une planche |
 | 6 | Prendre le pistolet à la ceinture (à droite) | pistolet en main |
-| 7 | Tirer 3 fois sur une **cible** posée devant le joueur | 3 touches |
+| 7 | Tirer 3 fois sur une **cible** posée devant le joueur. Consigne : « RÈGLE : VISEZ LA TÊTE. Un tir dans la tête tue un zombie. » Puis un écran rappelle : tête 1 tir, torse 3 tirs, jambes 5 tirs (vague 1), la tête reste mortelle à toutes les vagues (issue #105) | 3 touches |
 | 8 | Recharger : chargeur à la ceinture (devant), sous la poignée | munitions remontées |
-| 9 | **Allumer les caméras** : levier du disjoncteur | `Breaker.On` (étape sautée si déjà allumé) |
+| 9 | **Allumer les caméras** : attraper le levier du disjoncteur et l'abaisser jusqu'en bas ([levier physique](Cameras-et-disjoncteur)) | `Breaker.On` (étape sautée si déjà allumé) |
 | 10 | Ouvrir une caméra en plein écran, puis la fermer | vue plein écran affichée |
 
 Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est rechargé.
@@ -33,6 +33,7 @@ Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est re
 - 4 erreurs de compilation corrigées (la PR ne compilait pas, même sur `main`) : `Plank.Placed` → `Plank.InSlot`, `Plank.State.Fixed` supprimé, `IsSelectedBy` (absent d'XRI 3.6), `CommonUsages` ambigu.
 - Textes adaptés à la **prise par clic** (« appuyez une fois sur le grip ») au lieu de « serrez la poignée ».
 - Étape **disjoncteur** ajoutée : sans elle, les écrans restent noirs à l'étape caméras.
+- 19 octobre : règle « Visez la tête » à l'étape de la cible (avant : seulement « un tir suffit » en 2e ligne) et texte du disjoncteur adapté au levier. Nombres de tirs calculés depuis `ZombieLevels`. Textes vérifiés dans le code, étape **non rejouée** en mode Play (il faut tirer sur la cible).
 
 ## Fichiers
 
