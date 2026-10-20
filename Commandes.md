@@ -5,7 +5,7 @@
 | Bouton | Manette gauche | Manette droite |
 |---|---|---|
 | **Gâchette** (index) | Tirer, allumer la lampe, valider dans les menus | idem |
-| **Grip** (bouton latéral) | Attraper / lâcher : **1 appui = prendre, 2e appui = lâcher** (prise par clic) | idem |
+| **Grip** (bouton latéral) | Attraper / lâcher : **1 appui = prendre, 2e appui = lâcher** (prise par clic) ; ou, avec l'option **Prise : MAINTENIR**, tenir tant que le grip est enfoncé | idem |
 | **Joystick** | Se déplacer (ou, avec l'option **Téléportation** : vers l'avant = viser, relâcher = s'y rendre ; voir [Déplacement](Deplacement)) ; **enfoncé (maintenu) : s'accroupir** (vue 55 cm plus bas) | Tourner (fluide ou par à-coups, voir [Menus](Menus)) |
 | **Bouton menu ☰** | [Menu pause](Menus) | — (bouton Meta : menu du casque) |
 | **A** | — | **Sauter** (petit saut, voir [Déplacement](Deplacement)) |
