@@ -10,7 +10,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 |---|---|
 | [Commandes](Commandes) | Schéma des manettes Quest 3, rôle de chaque bouton |
 | [Tutoriel](Tutoriel) | Les 10 étapes d'apprentissage au début de la première partie |
-| [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, confort, difficulté) |
+| [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, confort, champ de vision en version PC, difficulté) |
 
 ## Le jeu
 
@@ -27,9 +27,10 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Mains et prise des objets](Mains-et-prise-des-objets) | Prise à portée de main, prise par clic, règles de prise |
 | [Contour des objets](Contour-des-objets) | Liseré des objets interactifs |
 | [Éclairage](Eclairage) | Éclairage précalculé, calage sur les rendus Blender |
+| [Brouillard](Brouillard) | Brume bleu nuit et horizon du ciel : cache la limite d'affichage |
 | [Musique](Musique) | Musique d'accueil et musiques de partie |
 | [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge quand le joueur est touché |
 | [Retours de jeu](Retours-de-jeu) | Vibrations, sons et particules (marteau, planches, impacts, coups reçus) |
 | [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer, reprise au niveau atteint |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (rééquilibrage : recharge sans perte, chargeurs, coup à la barricade, traque au niveau 4, points pondérés, soin entre les vagues, reprise au niveau atteint, mesures [Bilan]).*
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (brouillard et horizon, champ de vision en version PC).*

@@ -19,6 +19,7 @@
 - [Mains et prise des objets](Mains-et-prise-des-objets)
 - [Contour des objets](Contour-des-objets)
 - [Éclairage](Eclairage)
+- [Brouillard](Brouillard)
 - [Musique](Musique)
 - [Vignettage de dégâts](Vignettage-de-degats)
 - [Retours de jeu](Retours-de-jeu)

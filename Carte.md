@@ -31,7 +31,7 @@ Habillage complet des pièces : planche [set dress](images/set_dress.png).
 | Ouvertures | 2 fenêtres sud, 2 portes du bunker, 2 **trous du toit** (les zombies s'y laissent tomber) |
 | Portes | 4 [portes sur charnière](Portes) verrouillées par niveau |
 | Objets | Planches, marteau, pistolet, lampe, piles, [chargeurs](Pistolet) (12 emplacements, 1 chance sur 2), [armes de mêlée](Armes-de-melee), [disjoncteur](Cameras-et-disjoncteur) |
-| Ciel | Sphère de ciel d'Alban ; brouillard léger |
+| Ciel | Sphère de ciel d'Alban ; [brouillard](Brouillard) léger bleu nuit |
 | Éclairage | [Éclairage précalculé](Eclairage) |
 
 ## NavMesh (chemins des zombies)

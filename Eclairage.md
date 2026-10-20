@@ -9,7 +9,7 @@ Objectif : un rendu **aussi sombre et travaillé que les rendus Blender (Cycles)
 - **Sondes de lumière** (≈ 2 700) pour éclairer les zombies, armes et mains.
 - Lumières converties depuis Blender avec l'exposition de la carte ; couleurs désaturées comme le rendu AgX de Blender.
 - Calage : bunker 0,0127 (Cycles) / 0,0138 (Unity), extérieur 0,0015 / 0,0013 (luminosité linéaire moyenne).
-- Ciel : sphère d'Alban (branche `features_exterieur`), brouillard léger (0,06).
+- Ciel : sphère d'Alban (branche `features_exterieur`), brouillard léger bleu nuit (0,06) qui rejoint le bas du ciel : voir [Brouillard](Brouillard).
 
 Fichiers : `Assets/Editor/LightBaker.cs`, `Assets/Settings/Eclairage_MainScene.lighting`, conversion des lumières dans `RoomBuilder.cs`.
 
