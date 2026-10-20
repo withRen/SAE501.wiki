@@ -11,7 +11,7 @@ Le pistolet du joueur est le **M1911** du pack Asset Store *Modern Guns : Handgu
 | Sortir le pistolet du holster de la ceinture et l'attraper | L'arme est en main, le compteur de balles `12/12` apparaît sur la culasse |
 | Gâchette | **Un tir** : flash de bouche, bruit, fumée à l'arrière, la glissière recule, une douille est éjectée à droite, la manette vibre |
 | Chargeur vide | La gâchette fait un « clic » et une petite vibration ; la **glissière reste en arrière** ; le compteur clignote en rouge |
-| Amener un chargeur (pris à la ceinture) sous la crosse | Rechargement : 12 balles, la glissière revient en avant |
+| Amener un chargeur (pris à la ceinture) sous la crosse | Rechargement : l'arme prend 12 balles au plus, la glissière revient en avant. S'il restait des balles dans l'arme, **le chargeur ressort sous la crosse avec le reste** (voir plus bas) |
 
 ## Analyse du pack
 
@@ -112,7 +112,33 @@ Les trois sons sortent de l'arme elle-même. Si un fichier manque, le jeu retomb
 
 ## Chargeurs à ramasser
 
-12 emplacements de chargeurs dans la carte : 2 dans le bunker, 2 dans la cuisine, 3 dans la salle du générateur, 5 dans le stockage. À chaque partie, **chaque emplacement a 1 chance sur 2** d'avoir son chargeur (`RandomSpawn`, réglage `chance`). Un chargeur de départ est toujours à la ceinture.
+12 emplacements de chargeurs dans la carte : 2 dans le bunker, 2 dans la cuisine, 3 dans la salle du générateur, 5 dans le stockage.
+
+| Emplacements | Chance d'avoir son chargeur | Réglage |
+|---|---|---|
+| 2 du bunker (pupitre des caméras, établi) | **toujours** (depuis le 20 octobre ; avant : 1 chance sur 2, donc 1 chance sur 4 de n'en trouver aucun au niveau 1) | pas de `RandomSpawn` |
+| 10 autres | **75 %** en Facile, **50 %** en Normal, **35 %** en Difficile | `RandomSpawn.chance` (0,5) × `GameSettings.MagazineChanceFactor`, `scaledByDifficulty` |
+
+Un chargeur de départ est toujours à la ceinture, et la radio de ravitaillement (PR #131 d'Al Amine) peut en larguer jusqu'à 4 (48 balles).
+
+**Économie de munitions** (Normal) : 24 balles sûres (arme + chargeur de départ) + 24 du bunker + ≈ 60 en moyenne dans la carte (10 × 50 % × 12) + jusqu'à 48 par la radio. Le niveau 1 l'annonce : « Balles rares : la hache et le pied de biche ne s'usent pas » ([Armes de mêlée](Armes-de-melee)).
+
+## Recharger sans perdre de balles (20 octobre)
+
+Avant, recharger jetait les balles restantes (l'arme repassait à 12, le chargeur disparaissait). Maintenant, comme avec une vraie arme, **l'ancien chargeur ressort avec ce qu'il lui restait** :
+
+| Dans l'arme | Chargeur inséré | Après | Chargeur |
+|---|---|---|---|
+| 0 | 12 | 12 | consommé (disparaît) |
+| 5 | 12 | 12 | **ressort avec 5 balles**, tombe sous l'arme |
+| 5 | 5 (chargeur éjecté repris) | 10 | consommé |
+
+- `Pistol.Load(n)` remplit l'arme (12 au plus) et renvoie le reste ; `MagWell` remet ce reste dans le chargeur et l'éjecte 15 cm sous l'emplacement (`Magazine.Eject`).
+- Le chargeur éjecté ne peut pas être repris par l'emplacement pendant **1,5 s** (`MagWell.ejectBlockTime`), sinon il se rechargerait aussitôt.
+- Même règle dans la version PC (touche R, `DesktopPlayer`).
+- Les balles chargées sont comptées pour le bilan du log (`GameStats.RoundsLoaded`, voir [Niveaux et vagues](Niveaux-et-vagues)).
+
+Testé dans l'éditeur (mode Play, insertion par le vrai chemin XRI) : 5 balles + chargeur de 12 → 12 dans l'arme, chargeur éjecté au sol avec 5. **Pas testé au casque** (le chargeur qui tombe, le reprendre à la main).
 
 ## Se suicider
 
@@ -145,7 +171,7 @@ Pointer le canon **sur sa propre tête** (à moins de 35 cm, à moins de 35° de
 
 ## Limites connues
 
-- **Pas d'animation de rechargement** : le chargeur disparaît à l'insertion (il est consommé) au lieu de glisser dans la crosse.
+- **Pas d'animation de rechargement** : le chargeur disparaît à l'insertion (il est consommé) ou ressort tout de suite s'il lui reste des balles, au lieu de glisser dans la crosse.
 - La balle du pack n'est pas lancée : le tir est un **rayon instantané**, sans trajectoire visible.
 - À tester au casque : position de la prise en main, taille perçue de l'arme (échelle réelle), intensité de la vibration, visibilité de la fumée dans le noir.
 - Le pack est **dans le dépôt** (`Assets/Nokobot`, 9 Mo, textures et modèles en Git LFS) : après un `git pull`, il n'y a rien à importer. Il vient de l'Asset Store : le dépôt reste **privé** (licence).

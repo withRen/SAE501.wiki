@@ -24,6 +24,21 @@ Si le joueur recule de plus de 1,4 × la portée, le zombie le poursuit de nouve
 
 **Zombie coincé :** un zombie qui devrait se déplacer (marche, entrée, poursuite) mais n'a pas parcouru 0,5 m en **20 s** meurt seul (message dans la console), pour qu'une vague se termine toujours. Casser des planches ou frapper ne compte pas. Réglage : `stuckTimeout`.
 
+**Traque au niveau 4** (20 octobre) : dès que le générateur est prêt (`WaveManager` passe `Zombie.HuntPlayer` à vrai), **tous** les zombies poursuivent le joueur dès qu'il sort du bunker, **sans condition de distance ni de vue**, et ne le lâchent que s'il rentre dans le bunker. L'annonce le dit : « Dehors, ILS VOUS TRAQUENT. » Remis à faux au début de chaque niveau et à la victoire. Testé dans l'éditeur : joueur dans la cuisine, un zombie à 21,7 m passe en poursuite et se rapproche (17,7 m 13 s plus tard). Pas testé au casque.
+
+## Coup à travers la barricade (20 octobre)
+
+Avant, tuer un zombie à la barricade (hache, pistolet à bout portant) ne coûtait rien. Maintenant, un zombie qui casse des planches **passe les bras entre les planches** et frappe le joueur trop proche :
+
+| Règle | Valeur | Réglage |
+|---|---|---|
+| Portée (à plat, du zombie à la tête du joueur) | **1,6 m** : le zombie se tient ~1 m devant l'ouverture, le joueur doit rester à ~60 cm en retrait | `barricadeReach` |
+| Dégâts | **50 %** des dégâts du niveau (10 PV au niveau 1) | `barricadeDamageFactor` |
+| Alternance | après un coup au joueur, le coup suivant va **à une planche** : on ne protège pas ses planches avec son corps | `lastHitWasPlayer` |
+| Porte fermée devant les planches (ouest, est) | pas de coup au joueur tant qu'elle n'est pas enfoncée | — |
+
+Testé dans l'éditeur (mode Play) : joueur à 1,3 m d'un zombie à la fenêtre sud-est → 10 PV perdus toutes les 4 s, une planche clouée arrachée entre deux coups (3 planches tombées) ; à 2,2 m, aucun coup, le zombie casse les planches. **Pas testé au casque** (la portée ressentie, le geste du zombie).
+
 Pendant la poursuite, le zombie reste sur les zones de marche : il ne passe ni par une fenêtre ni par un trou du toit. « Dans le bunker » = la pièce du bunker (Blender x −7,5..3,8 · y −14,1..−6,1), réglage `Zombie.BunkerArea`. Réglages : `chaseRange` (3,5 m), `chaseLoseRange` (7 m).
 
 Toutes les valeurs d'équilibrage sont dans **`Assets/Scripts/ZombieLevels.cs`** (un seul endroit à modifier). Les valeurs « niveau » 2 à 4 pour les PV des zombies (×1,3 / ×1,6 / ×2) sont **proposées par l'IA** : à valider ou à changer par le groupe.
@@ -83,9 +98,11 @@ Les PV d'un zombie valent `100 × facteur du niveau`. Chaque tir au torse ou aux
 | **1** | 100 | 1 | 3 | 5 | **20 %** de sa vie max | 5 |
 | **2** | 130 | 1 | 4 | 7 | **20 %** | 5 |
 | **3** | 160 | 1 | 5 | 8 | **33 %** | 3 |
-| **4** | 200 | 1 | 6 | 10 | **50 %** | 2 |
+| **4** | 200 | 1 | 6 | 10 | **40 %** (50 % avant le 20 octobre) | 3 |
 
 Les niveaux au-delà de 4 gardent les valeurs du niveau 4. Ces nombres de tirs sont ceux **mesurés** avec le vrai code dans l'éditeur.
+
+**Difficulté du menu** : les dégâts au joueur sont multipliés par **×0,75** en Facile, ×1 en Normal, **×1,25** en Difficile (`GameSettings.DamageMultiplier`, appliqué dans `Zombie.ApplyLevel`).
 
 Le passage d'un niveau à l'autre est géré par le `WaveManager` (voir [Niveaux et vagues](Niveaux-et-vagues)) : il règle `ZombieSpawner.level`, ce qui fixe PV et dégâts des zombies créés, et remet à zéro le quota de régénération du joueur.
 

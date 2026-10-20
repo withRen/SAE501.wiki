@@ -21,12 +21,12 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 
 0. **Tutoriel** (première partie seulement) : les vagues attendent qu'il soit fini, voir [Tutoriel](Tutoriel).
 1. **Départ :** le **son de lancement** de la partie (`Assets/Audio/Game/Lancement_Partie.mp3`, 5,8 s, non spatialisé, volume 90 %) joue dès que la scène démarre, par-dessus la musique. Puis 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
-2. **Vague :** une **alarme** à deux tons retentit (2,4 s, entendue partout, même hors du bunker) et l'annonce s'affiche sur l'**écran du bunker** (niveau, zones ouvertes et ce qu'elles contiennent, objectif) ; les zombies apparaissent à l'intervalle prévu aux points autorisés (en tournant entre eux).
-3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le quota de régénération de vie du joueur est remis à zéro.
+2. **Vague :** une **alarme** à deux tons retentit (2,4 s, entendue partout, même hors du bunker) et l'annonce s'affiche sur l'**écran du bunker** (niveau, zones ouvertes et ce qu'elles contiennent, objectif) ; les zombies apparaissent à l'intervalle prévu aux points autorisés, chacun à un point **tiré au sort avec un poids** (voir plus bas, issue #123).
+3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le joueur **récupère 50 PV** (sans dépasser 100, annonce « +50 PV »). Le quota de régénération de vie du joueur est remis à zéro.
 4. **Niveau suivant :** les portes du niveau s'ouvrent, les zombies passent au niveau supérieur.
 5. **Niveau 4 :** pas de fin de vague. L'annonce dit où aller et quoi faire : « Le GÉNÉRATEUR est ouvert : porte ouest, couloir gauche, tout au bout après la cuisine. Abaissez son levier, tenez 5 s. » (issue #107)
 6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », puis l'écran de fin avec le bilan ([Fin de partie](Fin-de-partie)).
-7. **Défaite :** si le joueur meurt, voir [Vignettage de dégâts](Vignettage-de-degats) : écran noir puis la scène redémarre (retour au niveau 1).
+7. **Défaite :** si le joueur meurt, voir [Vignettage de dégâts](Vignettage-de-degats) et [Fin de partie](Fin-de-partie) : mort au niveau 1, la partie recommence ; mort au niveau 2 ou plus, elle **reprend au début du niveau atteint** (issue #121).
 
 ## Portes de zone
 
@@ -97,7 +97,7 @@ Le nombre de zombies, les durées et les points d'apparition sont des **proposit
 - Une 5e caméra couvre l'extérieur sud depuis le 19 octobre (voir [Caméras et disjoncteur](Cameras-et-disjoncteur)) ; toujours pas de caméra sur la salle du générateur.
 - Le texte de l'écran (TextMesh) est vu de 4,5 m : lisible en capture, à vérifier au casque.
 - Le joueur peut avancer dans les couloirs pendant qu'une vague est en cours ; rien ne l'en empêche une fois la porte ouverte.
-- Pas de sauvegarde : mourir relance la partie au niveau 1.
+- Pas de sauvegarde entre deux sessions : la reprise au niveau atteint ne vaut que juste après la mort (elle n'est pas gardée si on quitte le jeu).
 
 ## Niveau 4 : générateur bloqué au début (issue #120, 19 octobre)
 
@@ -113,3 +113,40 @@ Avant, on gagnait le niveau 4 en courant directement au levier. Maintenant le le
 | Au déblocage | alarme courte + annonce « LE GÉNÉRATEUR EST PRÊT — Abaissez son levier et tenez-le 5 s » ; le panneau repasse à « ABAISSEZ LE LEVIER » |
 
 L'annonce de début du niveau 4 le dit aussi. Les zombies éliminés par la sécurité « coincé » ne comptent pas. Testé dans l'éditeur (levier bloqué, puis débloqué après 6 zombies, textes vérifiés) ; pas au casque. Le nombre 6 est un choix de l'IA, à régler au playtest.
+
+## Rééquilibrage du 20 octobre (journal 088)
+
+### Points d'apparition pondérés (issue #123)
+
+Chaque zombie part d'un point tiré au sort selon un poids par niveau (`WaveManager.SpawnWeights`, dans le code : un réglage s'applique sans reconstruire la scène). Avant : un tour fixe entre les points.
+
+| Niveau | Extérieur sud | Couloir gauche | Couloir droit | Toit |
+|---|---|---|---|---|
+| 1 | 100 % | — | — | — |
+| 2 | 40 % | 30 % | 30 % | — |
+| 3 | 35 % | 25 % | 25 % | 15 % |
+| 4 | 30 % | 22,5 % | 22,5 % | 25 % |
+
+Le toit (non barricadable) pèse peu au niveau 3 et plus au niveau 4. Si les points d'un niveau sont changés dans la scène, on revient au tour fixe.
+
+### Autres changements
+
+| Réglage | Avant | Après |
+|---|---|---|
+| Soin au début de chaque pause | 0 | **+50 PV** (`breakHeal`) |
+| Dégâts des zombies au niveau 4 | 50 % (2 coups) | **40 %** (3 coups), voir [Zombies](Zombies) |
+| Générateur prêt (niveau 4) | poursuite seulement à 3,5 m si vu | **traque** : tous les zombies poursuivent le joueur hors du bunker (« Dehors, ILS VOUS TRAQUENT. ») |
+| Annonce du niveau 1 | « Restez dans le bunker » | + « Balles rares : la hache et le pied de biche ne s'usent pas. » |
+| Mort au niveau 2 ou plus | retour au niveau 1 | reprise au début du niveau atteint (`ResumeLevel`, 40 s pour se barricader, sans tutoriel, zones déjà passées ouvertes) |
+
+### Mesures pour régler le jeu (playtest, issue #124)
+
+Une ligne `[Bilan]` est écrite dans le log à chaque vague terminée, à la mort et à la victoire (au casque : `adb logcat -s Unity`). Exemple réel (éditeur) :
+
+```
+[Bilan] vague terminée · niveau 1 · temps 4 s · tués 1 (mêlée 0) · tirs 0 (tête 0) · dégâts reçus niveau 60 / total 60 · PV 40 · balles chargées 0 · dans l'arme 12 · difficulté Normal
+```
+
+Compteurs ajoutés à `GameStats` : éliminations à la mêlée, dégâts reçus (total et par niveau), balles mises dans l'arme par les chargeurs. Le bilan de l'écran de fin affiche aussi « (dont N à la mêlée) ».
+
+Testé dans l'éditeur (mode Play) : fin de vague → ligne `[Bilan]` puis 40 → 90 PV ; `SkipToLevel(4)` + générateur prêt → traque ; mort au niveau 3 → la partie repart au niveau 3 sans tutoriel. **Pas testé au casque.**

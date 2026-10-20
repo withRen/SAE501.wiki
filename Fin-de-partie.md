@@ -22,6 +22,8 @@ Gâchette : rejouer
 ```
 
 - **Rejouer** : gâchette (après 3 s, pour ne pas passer le bilan en tirant), sinon la partie se relance seule au bout de 15 s.
+- **Reprise au niveau atteint** (issue #121, 20 octobre) : après une mort au **niveau 2 ou plus**, le bas de l'écran dit « Gâchette : reprendre au niveau N — Maintenir B : recommencer au niveau 1 ». La gâchette (ou l'attente de 15 s) recharge la scène au début du niveau N : **pas de tutoriel**, les zones des niveaux déjà passés sont ouvertes, les barricades sont remises à zéro et une annonce « REPRISE AU NIVEAU N » laisse **40 s** pour se barricader (`WaveManager.resumeDelay`). Maintenir B **1 s** (`GameOverUI.restartHold`) recommence au niveau 1. Mort au niveau 1 et victoire : « Gâchette : rejouer » comme avant. Le bilan repart à zéro à la reprise.
+- Le bilan indique aussi les éliminations à la mêlée (« Zombies éliminés : 23 (dont 5 à la mêlée) »).
 
 ## Règles de comptage (`GameStats`)
 
@@ -55,6 +57,6 @@ Les compteurs repartent à zéro à chaque nouvelle partie (`WaveManager.Awake`)
 
 - Pas de meilleur score enregistré d'une partie à l'autre.
 - Le texte est attaché à la tête (comme l'ancien « Game Over ») : c'est un écran noir fixe, pas un mouvement de caméra imposé.
-- La reprise au niveau atteint après une mort (issue #121) n'est pas faite : « rejouer » repart du niveau 1.
+- La reprise n'est pas gardée si on quitte le jeu. Testée dans l'éditeur (mort au niveau 3 → rechargement, départ au niveau 3, zones du niveau 2 ouvertes, pas de tutoriel) ; **pas testée au casque** (gâchette, maintien de B).
 
 Voir aussi : [Niveaux et vagues](Niveaux-et-vagues) · [Retours de jeu](Retours-de-jeu)

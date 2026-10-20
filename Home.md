@@ -21,7 +21,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |
 | [Portes](Portes) | Portes sur charnière : tirer pour ouvrir, verrous, barricade, porte forcée |
 | [Planches et clous](Planches-et-clous) | Placement des planches, coups de marteau, clous |
-| [Pistolet](Pistolet) | Tir, sons, rechargement, chargeurs à ramasser, suicide |
+| [Pistolet](Pistolet) | Tir, sons, rechargement sans perte, chargeurs à ramasser, économie de munitions, suicide |
 | [Armes de mêlée](Armes-de-melee) | Pied-de-biche et hache |
 | [Caméras et disjoncteur](Cameras-et-disjoncteur) | Écrans de surveillance, vision nocturne, disjoncteur |
 | [Mains et prise des objets](Mains-et-prise-des-objets) | Prise à portée de main, prise par clic, règles de prise |
@@ -30,6 +30,6 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Musique](Musique) | Musique d'accueil et musiques de partie |
 | [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge quand le joueur est touché |
 | [Retours de jeu](Retours-de-jeu) | Vibrations, sons et particules (marteau, planches, impacts, coups reçus) |
-| [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer |
+| [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer, reprise au niveau atteint |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 19 octobre 2026 (retours de jeu, yeux des zombies, LOD et sondes, générateur au niveau 4, bilan de fin).*
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (rééquilibrage : recharge sans perte, chargeurs, coup à la barricade, traque au niveau 4, points pondérés, soin entre les vagues, reprise au niveau atteint, mesures [Bilan]).*
