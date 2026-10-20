@@ -25,9 +25,10 @@ Les trois menus partagent le même style (panneau ambre « BUNKER-OS », gros bo
 | SON | **Musique** | curseur | 6/10 (volume 0,96) |
 | | **Effets** | curseur (volume général des sons) | 8/10 |
 | | **Zombies** | curseur : volume et portée des cris (1 à 6 m de pleine voix) | 6/10 |
-| CONFORT VR | **Rotation** | PAR À-COUPS / FLUIDE | fluide |
+| CONFORT VR | **Déplacement** | CONTINU / TÉLÉPORTATION (voir [Déplacement](Deplacement)) | continu |
+| | **Rotation** | PAR À-COUPS / FLUIDE | fluide |
 | | **Bords sombres** (vignette de confort) | OUI / NON | oui |
-| | **Vue** | RECENTRER | — |
+| | **RECENTRER** (bouton en bas à droite, à côté de RETOUR) | — | — |
 | AFFICHAGE *(version PC seulement)* | **Champ de vision** | 50° / 60° / 70° / 80° / 90° (vertical) | 60° |
 | JEU | **Difficulté** | FACILE / NORMAL / DIFFICILE | normal |
 

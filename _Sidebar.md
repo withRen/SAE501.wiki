@@ -4,6 +4,7 @@
 
 **Prise en main**
 - [Commandes](Commandes)
+- [Déplacement](Deplacement)
 - [Tutoriel](Tutoriel)
 - [Menus](Menus)
 

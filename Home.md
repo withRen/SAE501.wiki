@@ -9,8 +9,9 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | Page | Contenu |
 |---|---|
 | [Commandes](Commandes) | Schéma des manettes Quest 3, rôle de chaque bouton |
+| [Déplacement](Deplacement) | Marche, téléportation (option), saut |
 | [Tutoriel](Tutoriel) | Les 10 étapes d'apprentissage au début de la première partie |
-| [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, confort, champ de vision en version PC, difficulté) |
+| [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, déplacement, confort, champ de vision en version PC, difficulté) |
 
 ## Le jeu
 
@@ -33,4 +34,4 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Retours de jeu](Retours-de-jeu) | Vibrations, sons et particules (marteau, planches, impacts, coups reçus) |
 | [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer, reprise au niveau atteint |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (brouillard et horizon, champ de vision en version PC).*
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (brouillard et horizon, champ de vision en version PC, téléportation et saut).*
