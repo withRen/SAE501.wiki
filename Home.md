@@ -35,4 +35,10 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Retours de jeu](Retours-de-jeu) | Vibrations, sons et particules (marteau, planches, impacts, coups reçus) |
 | [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer, reprise au niveau atteint |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (brouillard et horizon, champ de vision en version PC, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*
+## Technique
+
+| Page | Contenu |
+|---|---|
+| [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling, caméras de surveillance |
+
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (page Optimisations, brouillard et horizon, champ de vision en version PC, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*
