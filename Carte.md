@@ -33,6 +33,22 @@ Habillage complet des pièces : planche [set dress](images/set_dress.png).
 | Objets | Planches, marteau, pistolet, lampe, piles, [chargeurs](Pistolet) (12 emplacements, 1 chance sur 2), [armes de mêlée](Armes-de-melee), [disjoncteur](Cameras-et-disjoncteur) |
 | Ciel | Sphère de ciel d'Alban ; [brouillard](Brouillard) léger bleu nuit |
 | Éclairage | [Éclairage précalculé](Eclairage) |
+| Cuisine | Une seule planche sur la table (le fichier en empile 5 : on garde celle du dessous) ; les 3 planches au sol restent |
+| Cabane du jardin | Bouteilles recalées sur le buffet (elles dépassaient de 17 cm, dans le vide) ; **clé dorée prenable** (`Cle_Jardin`, objet en main comme les autres, n'ouvre rien pour l'instant) |
+
+## Corrections du décor au sol
+
+Au casque, de grandes plaques claires « en crépi » se superposaient au plancher (bunker près de l'échelle, couloirs). Causes et corrections (`RoomBuilder.FixFloorDecals`, `SinkTerrainUnderFloors`) :
+
+| Problème | Cause | Correction |
+|---|---|---|
+| Plaques blanches au sol, lianes blanches au plafond | Matériau `ApocalypseMoss` : couleur faite par des nœuds Blender que l'export ne lit pas, sorti gris clair | Mousse vert très sombre (`Assets/Generated/Mousse.mat`) |
+| Grandes plaques grises superposées, scintillement | `ApocalypsePuddle` gris opaque avec la normale du plâtre ; flaques empilées à 1-4 mm | Eau sombre, brillante et **transparente** sans écriture de profondeur (`Flaque_Eau.mat`) : plus de z-fighting |
+| Tuyaux gris uni | `ApocalypseRustPipe`, même perte de couleur | Couleur rouille (`Tuyau_Rouille.mat`) |
+| Tapis et papiers au même niveau | Couches à 1 mm d'écart ou moins | Hauteurs fixes au-dessus du sol : gravats 2 mm, tapis 7 mm, papiers 12 mm |
+| Terrain qui touche les planchers des couloirs | Le terrain vallonné passe sous la maison | Sommets descendus 10 cm sous tout plancher (copie `Assets/Generated/Terrain_SousMaison.asset`, FBX inchangé) |
+
+Testé dans l'éditeur (captures avant/après, mode Play : clé posée, prise, lâchée). **Pas vu au casque.**
 
 ## NavMesh (chemins des zombies)
 

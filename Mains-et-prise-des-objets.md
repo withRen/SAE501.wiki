@@ -44,6 +44,7 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 | Marteau | **Fixe** | Le manche dans la main, la tête vers le haut |
 | Chargeur | **Fixe** | Tenu par son milieu |
 | Planches, piles | **Là où la main les touche** (accroche dynamique) | Pas de saut : on peut prendre une planche par un bout |
+| Clé de la cabane du jardin | Par son centre | Collider grossi (clé de 1,5 cm d'épaisseur) pour l'attraper sans viser au millimètre ; voir [Carte](Carte) |
 
 Mesure dans l'éditeur : une fois saisis, le pistolet et la lampe sont **dans le poing** (la crosse entre les doigts et la paume) et **alignés** avec la manette (0°).
 
