@@ -22,6 +22,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |
 | [Portes](Portes) | Portes sur charnière : tirer pour ouvrir, verrous, barricade, porte forcée |
 | [Planches et clous](Planches-et-clous) | Placement des planches, coups de marteau, clous |
+| [Radio de ravitaillement](Radio-de-ravitaillement) | Bouton rouge au mur : 1 chargeur par vague, livré par le toit |
 | [Pistolet](Pistolet) | Tir, sons, rechargement sans perte, chargeurs à ramasser, économie de munitions, suicide |
 | [Armes de mêlée](Armes-de-melee) | Pied-de-biche et hache |
 | [Caméras et disjoncteur](Cameras-et-disjoncteur) | Écrans de surveillance, vision nocturne, disjoncteur |
@@ -34,4 +35,4 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Retours de jeu](Retours-de-jeu) | Vibrations, sons et particules (marteau, planches, impacts, coups reçus) |
 | [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer, reprise au niveau atteint |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (brouillard et horizon, champ de vision en version PC, téléportation et saut, prise par clic ou maintenue).*
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 20 octobre 2026 (brouillard et horizon, champ de vision en version PC, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*

@@ -14,6 +14,7 @@
 - [Zombies](Zombies)
 - [Portes](Portes)
 - [Planches et clous](Planches-et-clous)
+- [Radio de ravitaillement](Radio-de-ravitaillement)
 - [Pistolet](Pistolet)
 - [Armes de mêlée](Armes-de-melee)
 - [Caméras et disjoncteur](Cameras-et-disjoncteur)

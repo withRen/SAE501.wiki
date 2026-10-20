@@ -41,3 +41,7 @@ Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est re
 |---|---|
 | `Assets/Scripts/Tutorial.cs` | Tutoriel (étapes, flèche, cible `TutorialTarget`, chargeur de secours) |
 | `Assets/Scripts/TutorialBoard.cs` | Panneau uGUI d'une étape, posé dans la carte |
+
+## Panneau « ASTUCES » (PR #132, 20 octobre)
+
+Juste avant « PRÊT ? », un panneau de 8 s (passable comme les autres) explique : maintenir B pour lancer la vague sans attendre la fin de la pause, et, si la radio est dans la scène (`Radio_Ravitaillement`), le bouton rouge de la [Radio de ravitaillement](Radio-de-ravitaillement) (1 chargeur, 1 appel par vague).

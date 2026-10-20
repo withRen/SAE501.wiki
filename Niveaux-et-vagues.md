@@ -150,3 +150,11 @@ Une ligne `[Bilan]` est écrite dans le log à chaque vague terminée, à la mor
 Compteurs ajoutés à `GameStats` : éliminations à la mêlée, dégâts reçus (total et par niveau), balles mises dans l'arme par les chargeurs. Le bilan de l'écran de fin affiche aussi « (dont N à la mêlée) ».
 
 Testé dans l'éditeur (mode Play) : fin de vague → ligne `[Bilan]` puis 40 → 90 PV ; `SkipToLevel(4)` + générateur prêt → traque ; mort au niveau 3 → la partie repart au niveau 3 sans tutoriel. **Pas testé au casque.**
+
+## Passer l'attente avec B (PR #132, 20 octobre)
+
+- Pendant la préparation avant la 1re vague et pendant les pauses entre deux vagues, **maintenir B (manette droite) 1 seconde** lance la vague tout de suite. Dans l'éditeur sans casque : touche Entrée.
+- Il faut maintenir pour éviter un lancement par erreur ; après un passage, il faut relâcher B avant de pouvoir recommencer. Rien pendant le menu pause ni pendant le [Tutoriel](Tutoriel) (`WaveManager.Update` ne tourne pas tant que `Tutorial.Running`).
+- L'écran d'annonces ajoute la ligne « Maintenir B : lancer la vague » pendant l'attente.
+- Réglage : `skipHoldTime` (1 s) sur `WaveManager`. Code : `WaveManager.SkipPressed`, `VRInput.RightB`.
+- Testé : compilation dans l'éditeur. **Pas testé au casque** (bouton B réel, lecture de la ligne sur l'écran).
