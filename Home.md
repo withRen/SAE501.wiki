@@ -18,6 +18,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | Page | Contenu |
 |---|---|
 | [Carte](Carte) | Carte `map_final_final`, plans (dessus, 3/4), zones, ouvertures, NavMesh, mise à jour |
+| [Mode survie](Mode-survie) | Vagues infinies : choix dans le menu SOLO, courbe de difficulté, record |
 | [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, courbe de difficulté, générateur (objectif) |
 | [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |
 | [Portes](Portes) | Portes sur charnière : tirer pour ouvrir, verrous, barricade, porte forcée |

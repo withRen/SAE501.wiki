@@ -11,6 +11,7 @@
 **Le jeu**
 - [Carte](Carte)
 - [Niveaux et vagues](Niveaux-et-vagues)
+- [Mode survie](Mode-survie)
 - [Zombies](Zombies)
 - [Portes](Portes)
 - [Planches et clous](Planches-et-clous)
