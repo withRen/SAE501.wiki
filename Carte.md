@@ -83,7 +83,7 @@ Le joueur ne voit plus de textures qui « clignotent » ou se mélangent sur les
 
 | Problème | Cause | Correction (automatique à l'export / à la construction) |
 |---|---|---|
-| Texture qui clignote | faces de deux objets dans le même plan, tournées du même côté (défaut du `.blend`) | `export_map.py` détecte les couples (plan à 4 mm près) : encadrements épaissis de 4 mm de chaque côté, crédence et placards avancés de 3 mm, sinon le plus petit objet recule de 3 mm (41 objets) |
+| Texture qui clignote | faces de deux objets dans le même plan, tournées du même côté (défaut du `.blend`) | `export_map.py` détecte les couples (plan à 4 mm près) : encadrements gonflés de 4 mm selon leurs normales (appui de fenêtre, linteau, montants), crédence et placards avancés de 3 mm, sinon le plus petit objet recule de 3 mm (41 objets) |
 | Taches et bandes sombres sur les petits objets | lightmap à 6 texels/m : quelques pixels par objet, UV simplifiés | `RoomBuilder` : objets < 1,3 m sur les trois axes éclairés par les sondes (357 objets), lightmaps inchangées |
 
 **Non testé** au casque. **Limite** : la détection ne voit que les faces planes exactement superposées ; deux objets qui se traversent franchement doivent être corrigés dans Blender.
