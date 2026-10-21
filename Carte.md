@@ -1,6 +1,6 @@
 # Carte
 
-La carte vient du fichier Blender de l'équipe, aujourd'hui **`map_final_final.blend`** (8 octobre). Elle est importée **telle quelle** (géométrie, matériaux, lumières, caméras, terrain, jardin) et le jeu y ajoute le gameplay.
+La carte vient du fichier Blender de l'équipe, aujourd'hui **`Finalefinale.blend`** (21 octobre, même plan que `map_final_final.blend`, jardin refait). Elle est importée **telle quelle** (géométrie, matériaux, lumières, caméras, terrain, jardin) et le jeu y ajoute le gameplay.
 
 > État : testé dans l'éditeur Unity (import, NavMesh, zombies par les deux fenêtres et le toit, portes, chargeurs, comparaison avec Cycles). **Pas encore testé au casque** (performances : ≈ 828 000 triangles avant simplification, 31 lumières dont 8 en temps réel).
 
@@ -18,7 +18,7 @@ La carte vient du fichier Blender de l'équipe, aujourd'hui **`map_final_final.b
 | **Couloir est** | En L ; mène au stockage | 2 |
 | **Stockage** | Étagères, casiers, planches, hache | 3 |
 | **Salle du générateur** | Générateur (objectif final), barils, outils | 4 |
-| **Jardin et cabane** | Terrain en vallons, haies hautes, arbres, cabane, portail cadenassé vers la route de fuite | décor |
+| **Jardin et cabane** | Terrain en vallons, haies hautes, 8 arbres PolyHaven, rochers moussus, allée de pierres, cabane, portail cadenassé vers la route de fuite | décor |
 | **Extérieur** | Terrain et forêt autour du bâtiment ; les zombies arrivent par le sud et par le toit | — |
 
 Habillage complet des pièces : planche [set dress](images/set_dress.png).
@@ -56,10 +56,31 @@ Testé dans l'éditeur (captures avant/après, mode Play : clé posée, prise, l
 - **Fenêtres et trous du toit** : liens NavMesh d'une zone spéciale (« passage ») que les zombies n'empruntent **que pour entrer** : un zombie déjà dedans ne ressort plus par une fenêtre pour faire un détour (cause du bug « des zombies vont dans le bunker sans viser le joueur »).
 - Points de départ posés sur le terrain en relief (le plus proche point du NavMesh).
 
+## Jardin de Finalefinale (21 octobre)
+
+Le joueur voit un jardin plus réaliste : 8 vrais arbres feuillus, un arbre mort, un tronc couché, 18 rochers moussus et 26 pierres plates le long de l'allée. Rien ne change pour le gameplay : même plan, mêmes portes, planches, caméras, lumières et points d'apparition.
+
+| Élément | Dans le fichier | Dans le jeu | Pourquoi |
+|---|---|---|---|
+| Arbres `Garden_RealTree_*` | 248 000 triangles chacun (244 000 de feuilles) | ~15 000 : une feuille sur 20, agrandie (×4,5 en surface) | le Quest ne tient pas 1,7 million de triangles de feuilles |
+| Feuilles | alpha (Blender) | découpe alpha, opaque, double face | le transparent trie mal les feuilles et coûte cher |
+| Collision des arbres | — | capsule de 30 cm × 3 m sur le tronc | une boîte englobante ferait un cube de 4 m |
+| Pierres d'allée | 3 344 triangles | 800, sans collision | on marche dessus |
+| Rochers moussus | 2 200 triangles | 1 200, boîte | |
+| Herbe et pavés | textures `grass_*`, `cobble_*` non fournies | matériaux procéduraux de `map_final_final.blend`, cuits | aspect identique à l'ancienne carte |
+
+Total : ~990 000 triangles avant LOD (828 000 avant), dont 387 000 pour le jardin et l'extérieur.
+
+**Testé** : export, import, reconstruction de MainScene, éclairage recuit, captures dans l'éditeur ; objets de gameplay identiques à l'ancienne scène.
+**Non testé** : au casque (images par seconde dans le jardin, aspect des feuilles agrandies de près).
+
+**Limites** : 25 images n'étaient pas empaquetées dans le `.blend` ; 20 ont été fournies à part (`textures.zip`). Si l'équipe envoie `grass_*` et `cobble_*`, relancer l'export pour avoir la vraie herbe et les vrais pavés.
+
 ## Mettre à jour la carte
 
 1. Garder les **noms** des objets utilisés par le jeu (`Bunker_PlankSlot_*`, `Plank_*`, `CCTV_Screen_0X_*`, `Bunker_PowerBox_East`, `Generator_Switch`…).
 2. Exporter : `Blender -b carte.blend --python Tools/blender/export_map.py` (FBX, matériaux, textures, lumières, exposition ; les matériaux procéduraux du jardin sont cuits en textures).
+   Images non empaquetées : ajouter `SAE_TEXTURES=<dossier des images>` et `SAE_FALLBACK_BLEND=<ancien .blend>` devant la commande.
 3. Unity : **SAE501 → Salle → 1 - Importer la carte**, puis **SAE501 → Build VR Scene**, puis **SAE501 → Cuire l'éclairage (lightmaps)**.
 
 ## Fichiers
