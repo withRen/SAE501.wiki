@@ -27,6 +27,7 @@
 - [Vignettage de dégâts](Vignettage-de-degats)
 - [Retours de jeu](Retours-de-jeu)
 - [Fin de partie](Fin-de-partie)
+- [Cinématiques](Cinematiques)
 
 **Technique**
 - [Optimisations](Optimisations)

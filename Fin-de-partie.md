@@ -6,8 +6,8 @@
 
 ## Ce que voit le joueur
 
-- **Mort** : fondu au noir (1,2 s), « VOUS ÊTES MORT — Le signal n'a pas été envoyé... » en rouge.
-- **Victoire** : le générateur démarre, la salle se rallume, les zombies tombent ; **4 s plus tard**, fondu au noir et « VOUS AVEZ ÉCHAPPÉ — Le générateur est en marche. » en ambre.
+- **Mort** : le joueur s'effondre (voir [Cinématiques](Cinematiques)), puis fondu au noir (1,2 s), « VOUS ÊTES MORT — Le signal n'a pas été envoyé... » en rouge.
+- **Victoire** : le générateur démarre, la salle se rallume, les zombies tombent ; **4 s plus tard**, fondu au noir, vidéo de fin (voir [Cinématiques](Cinematiques)), puis « VOUS AVEZ ÉCHAPPÉ — Le générateur est en marche. » en ambre.
 - Sous le titre, le bilan :
 
 ```
