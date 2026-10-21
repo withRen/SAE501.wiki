@@ -67,6 +67,7 @@ Le joueur voit un jardin plus réaliste : 8 vrais arbres feuillus, un arbre mort
 | Collision des arbres | — | capsule de 30 cm × 3 m sur le tronc | une boîte englobante ferait un cube de 4 m |
 | Pierres d'allée | 3 344 triangles | 800, sans collision | on marche dessus |
 | Rochers moussus | 2 200 triangles | 1 200, boîte | |
+| Haie et sapins du fond | matériau procédural (bruit), cuit en une image pour des dizaines de mètres : flou | texture de feuillage répétée (1,5 m haie, 2,5 m sapins), UV en mètres, une image de 1024 px partagée | net de près pour le même coût ; texture faite à partir des feuilles PolyHaven (`make_hedge_texture.py`) |
 | Herbe et pavés | textures `grass_*`, `cobble_*` non fournies | matériaux procéduraux de `map_final_final.blend`, cuits | aspect identique à l'ancienne carte |
 
 Total : ~990 000 triangles avant LOD (828 000 avant), dont 387 000 pour le jardin et l'extérieur.
@@ -75,6 +76,17 @@ Total : ~990 000 triangles avant LOD (828 000 avant), dont 387 000 pour le jardi
 **Non testé** : au casque (images par seconde dans le jardin, aspect des feuilles agrandies de près).
 
 **Limites** : 25 images n'étaient pas empaquetées dans le `.blend` ; 20 ont été fournies à part (`textures.zip`). Si l'équipe envoie `grass_*` et `cobble_*`, relancer l'export pour avoir la vraie herbe et les vrais pavés.
+
+## Surfaces superposées et petits objets (21 octobre)
+
+Le joueur ne voit plus de textures qui « clignotent » ou se mélangent sur les encadrements de portes, les rebords des fenêtres du bunker, les seuils de porte, la cuisine et quelques meubles, ni de taches sombres sur les petits objets.
+
+| Problème | Cause | Correction (automatique à l'export / à la construction) |
+|---|---|---|
+| Texture qui clignote | faces de deux objets dans le même plan, tournées du même côté (défaut du `.blend`) | `export_map.py` détecte les couples (plan à 4 mm près) : encadrements épaissis de 4 mm de chaque côté, crédence et placards avancés de 3 mm, sinon le plus petit objet recule de 3 mm (41 objets) |
+| Taches et bandes sombres sur les petits objets | lightmap à 6 texels/m : quelques pixels par objet, UV simplifiés | `RoomBuilder` : objets < 1,3 m sur les trois axes éclairés par les sondes (357 objets), lightmaps inchangées |
+
+**Non testé** au casque. **Limite** : la détection ne voit que les faces planes exactement superposées ; deux objets qui se traversent franchement doivent être corrigés dans Blender.
 
 ## Mettre à jour la carte
 
@@ -88,5 +100,6 @@ Total : ~990 000 triangles avant LOD (828 000 avant), dont 387 000 pour le jardi
 | Fichier | Rôle |
 |---|---|
 | `Tools/blender/export_map.py` | Export Blender → Unity |
+| `Tools/blender/make_hedge_texture.py`, `Tools/blender/textures/` | Texture répétable de la haie et des sapins |
 | `Assets/Room/` | Carte importée (FBX, matériaux, textures, `map_meta.json`) |
 | `Assets/Editor/RoomImport.cs` / `RoomBuilder.cs` / `NavBuilder.cs` | Import, construction de la scène, NavMesh |
