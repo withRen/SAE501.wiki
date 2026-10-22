@@ -32,3 +32,4 @@
 
 **Technique**
 - [Optimisations](Optimisations)
+- [Textures et modèles](Textures-et-modeles)
