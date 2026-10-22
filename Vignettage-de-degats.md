@@ -50,8 +50,6 @@ Ajouté le 22/10/2026 (journal 122) parce que les joueurs ne comprenaient pas to
 
 **Comment** : le zombie appelle `TakeDamageFraction(fraction, sa position)`. `PlayerHealth` déclenche `DamagedFrom(dégâts, position)` et règle les vibrations. `HealthVignette` garde la position de chaque coup récent, recalcule chaque image sa direction dans le repère de la tête, et la passe au shader (`_Hits`, 4 vecteurs : direction x/y + intensité). Les sons sont générés par code (`ProcAudio.PlayerHurt`, `ClawSwipe`, `Heartbeat`) : aucun fichier audio. Le tir dans sa propre tête (`Kill`) n'a pas de direction.
 
-**Version PC** : même caméra, même shader : l'arc et le bord rouge s'affichent pareil à l'écran (pas de vibrations sans manettes).
-
 ## Fichiers
 
 | Fichier | Rôle |

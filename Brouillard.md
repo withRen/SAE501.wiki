@@ -1,6 +1,6 @@
 # Brouillard et horizon
 
-> État : réglé et vérifié dans l'éditeur Unity (captures dehors dans 4 directions, mode Play version PC et VR). **Pas encore vérifié au casque** (rendu stéréo, images par seconde).
+> État : réglé et vérifié dans l'éditeur Unity (captures dehors dans 4 directions, mode Play). **Pas encore vérifié au casque** (rendu stéréo, images par seconde).
 
 ## Ce que voit le joueur
 
@@ -38,7 +38,7 @@ Les yeux lumineux des zombies (au-delà de 8 m, voir [Zombies](Zombies)) grossis
 | Haut de la brume du ciel | même matériau, `_HazeTop` | 0,3 (≈ 17°) |
 | Distance d'affichage | `SetupVRScene.cs` (`farClipPlane`) | 60 m |
 
-Les valeurs sont écrites par **SAE501 → Build VR Scene** : elles survivent à une reconstruction. Le brouillard vaut pour la version VR et la version PC (qui charge la même scène). Le menu d'accueil garde son propre brouillard (0,006, `MenuBuilder.cs`).
+Les valeurs sont écrites par **SAE501 → Build VR Scene** : elles survivent à une reconstruction. Le menu d'accueil garde son propre brouillard (0,006, `MenuBuilder.cs`).
 
 ## Fichiers
 
@@ -53,4 +53,4 @@ Les valeurs sont écrites par **SAE501 → Build VR Scene** : elles survivent à
 - Au bord du terrain (fin de la carte, où les zombies peuvent marcher), on voit la brume sous ses pieds au lieu du sol : la carte s'arrête là. Avant, c'était un vide noir.
 - Pas testé au casque : couleur à juger dans les lentilles (l'écran du Quest est plus contrasté que celui du Mac).
 
-Voir aussi : [Éclairage](Eclairage), [Carte](Carte), [Menus](Menus) (champ de vision en version PC).
+Voir aussi : [Éclairage](Eclairage), [Carte](Carte), [Menus](Menus).

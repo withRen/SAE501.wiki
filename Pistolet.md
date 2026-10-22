@@ -149,7 +149,6 @@ Avant, recharger jetait les balles restantes (l'arme repassait à 12, le chargeu
 
 - `Pistol.Load(n)` remplit l'arme (12 au plus) et renvoie le reste ; `MagWell` remet ce reste dans le chargeur et l'éjecte 15 cm sous l'emplacement (`Magazine.Eject`).
 - Le chargeur éjecté ne peut pas être repris par l'emplacement pendant **1,5 s** (`MagWell.ejectBlockTime`), sinon il se rechargerait aussitôt.
-- Même règle dans la version PC (touche R, `DesktopPlayer`).
 - Les balles chargées sont comptées pour le bilan du log (`GameStats.RoundsLoaded`, voir [Niveaux et vagues](Niveaux-et-vagues)).
 
 Testé dans l'éditeur (mode Play, insertion par le vrai chemin XRI) : 5 balles + chargeur de 12 → 12 dans l'arme, chargeur éjecté au sol avec 5. **Pas testé au casque** (le chargeur qui tombe, le reprendre à la main).

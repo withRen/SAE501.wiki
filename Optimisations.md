@@ -33,7 +33,7 @@ Le casque affiche deux images légèrement décalées. En **Single Pass Instance
 L'œil ne voit net qu'au centre des lentilles. Au lancement, un petit script statique (sans objet dans la scène) règle le **rendu fovéal au niveau maximum** (`foveatedRenderingLevel = 1`) : les bords de l'image sont calculés en plus basse résolution. Sur un Quest Pro, il suit le regard ; sur le Quest 3, la zone nette est fixe, au centre. Gros gain sur le GPU, invisible dans le casque.
 
 ### Niveau de qualité « Quest »
-`ProjectSettings/QualitySettings.asset` a deux niveaux : **PC** (éditeur, version PC) et **Quest** (choisi par défaut sur Android). Le niveau Quest utilise `Assets/Settings/Quest_RPAsset`, une copie du pipeline PC avec les réglages coûteux en moins :
+`ProjectSettings/QualitySettings.asset` a deux niveaux : **PC** (éditeur) et **Quest** (choisi par défaut sur Android). Le niveau Quest utilise `Assets/Settings/Quest_RPAsset`, une copie du pipeline PC avec les réglages coûteux en moins :
 
 | Réglage | Quest | Pourquoi |
 |---|---|---|
@@ -81,7 +81,7 @@ Lancé à chaque **Build VR Scene**.
 
 Résultat : **134 objets** avec LOD, 764 472 triangles en LOD0 contre 189 774 en LOD1 (**25 %**).
 
-Distance de bascule : le seuil de 10 % correspond à environ 8 m pour un meuble de 1,8 m. Mais le *LOD Bias* du projet vaut **2**, ce qui double la distance : en pratique la bascule se fait vers **16 m** (environ 30 m en version PC à 60° de champ de vision). Il n'y a pas de fondu entre les deux versions : la bascule est instantanée, masquée par le brouillard.
+Distance de bascule : le seuil de 10 % correspond à environ 8 m pour un meuble de 1,8 m. Mais le *LOD Bias* du projet vaut **2**, ce qui double la distance : en pratique la bascule se fait vers **16 m**. Il n'y a pas de fondu entre les deux versions : la bascule est instantanée, masquée par le brouillard.
 
 ### Distance d'affichage et brouillard
 - La caméra du joueur s'arrête à **60 m** (avant : 1 000 m) ; la carte fait moins de 50 m de diagonale.

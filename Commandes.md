@@ -16,21 +16,17 @@
 - Les objets s'attrapent **à portée de main** (pas de rayon) : voir [Mains et prise des objets](Mains-et-prise-des-objets).
 - Écrans de surveillance, disjoncteur, poignées de porte : la main dessus + grip.
 - Dans l'éditeur sans casque : **C** = s'accroupir, **Échap** = menu pause, **espace** = gâchette et saut, **N / K** = étape suivante / passer le tutoriel.
-- Version PC (clavier et souris) : **Espace** = sauter (et valider dans les menus).
 - Le schéma ci-dessus date d'avant le retour du saut (20 octobre) : il n'indique pas encore A = sauter.
 
 Commandes relevées dans le code (`VRInput`, `ClickGrab`, `PauseMenu`, `Tutorial`, rig XRI). Schéma généré à partir de ces réglages (fichier `Commandes_Quest3_TheLastEscapor.png`).
 
 ## Page COMMANDES dans le jeu
 
-Ce que voit le joueur : un bouton **COMMANDES** dans le [menu d'accueil](Menus) et dans le [menu pause](Menus) ouvre une page avec deux onglets.
+Ce que voit le joueur : un bouton **COMMANDES** dans le [menu d'accueil](Menus) et dans le [menu pause](Menus) ouvre une page avec le schéma des manettes.
 
 - **MANETTES** : les deux manettes Quest 3 dessinées au trait, avec un trait de rappel de chaque bouton utilisé vers son action (gâchette, grip, joystick, A, B, X, menu). En bas : où sont les objets de la ceinture et comment recharger.
-- **CLAVIER + SOURIS** : les touches de la version PC (ZQSD, Espace, C, Échap, B ou Entrée, E, F, R, 1 2 3, N, F1) et les boutons de la souris.
-- L'onglet ouvert d'abord est celui de la version jouée (casque : manettes ; `MainScene_PC` : clavier).
 
 ![Page COMMANDES, onglet manettes](images/page_commandes_manettes.png)
-![Page COMMANDES, onglet clavier et souris](images/page_commandes_clavier.png)
 ![Page COMMANDES ouverte depuis le menu pause, en jeu](images/pause_commandes.png)
 
 Comment ça marche :
@@ -45,7 +41,7 @@ Comment ça marche :
 | Prise UN CLIC / MAINTENIR | Grip : « Prendre / lâcher : un appui » / « Prendre : maintenir enfoncé » |
 | Rotation PAR À-COUPS / FLUIDE | Joystick droit : « tourner (à-coups) » / « tourner (fluide) » |
 
-Testé : captures des deux onglets et de la page ouverte depuis le menu pause en mode Play (éditeur). **Pas testé au casque** (lisibilité à vérifier), ni en version PC jouée au clavier.
+Testé : captures de la page et de la page ouverte depuis le menu pause en mode Play (éditeur). **Pas testé au casque** (lisibilité à vérifier).
 
 Limite connue : un panneau du [tutoriel](Tutoriel) posé dans la carte peut passer devant le menu pause (déjà le cas avant cette page).
 

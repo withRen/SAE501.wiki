@@ -12,7 +12,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Fondu de début](Fondu-de-debut) | Fondu depuis le noir au lancement de la partie |
 | [Déplacement](Deplacement) | Marche, téléportation (option), saut |
 | [Tutoriel](Tutoriel) | Les 10 étapes d'apprentissage au début de la première partie |
-| [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, déplacement, prise, confort, champ de vision en version PC, difficulté) |
+| [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, déplacement, prise, confort, difficulté) |
 
 ## Le jeu
 
@@ -48,4 +48,6 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Textures et modèles](Textures-et-modeles) | Sources, auteurs et licences des modèles et textures (clé en fer, lampe torche, bouteilles, piles, Poly Haven) |
 | [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling, caméras de surveillance |
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 22 octobre 2026 (page Textures et modèles, clé de la cabane ; page Optimisations, brouillard et horizon, champ de vision en version PC, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*
+*La version PC (clavier et souris) a été retirée le 22 octobre 2026 ; elle est gardée sur la branche `archive/version-pc` pour être reprise plus tard.*
+
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 22 octobre 2026 (page Textures et modèles, clé de la cabane ; page Optimisations, brouillard et horizon, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*

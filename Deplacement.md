@@ -4,13 +4,13 @@
 
 ## Ce que fait le joueur
 
-| Action | Au casque | Version PC |
-|---|---|---|
-| Marcher | joystick gauche (déplacement continu, par défaut) | ZQSD |
-| Se téléporter | option **Déplacement : TÉLÉPORTATION** dans les [paramètres](Menus) : joystick vers l'avant = viser le sol (arc), relâcher = s'y rendre | — (pas d'option) |
-| Tourner | joystick droit (fluide ou par à-coups) | souris |
-| Sauter | bouton **A** (manette droite) | **Espace** |
-| S'accroupir | joystick gauche enfoncé | C |
+| Action | Au casque |
+|---|---|
+| Marcher | joystick gauche (déplacement continu, par défaut) |
+| Se téléporter | option **Déplacement : TÉLÉPORTATION** dans les [paramètres](Menus) : joystick vers l'avant = viser le sol (arc), relâcher = s'y rendre |
+| Tourner | joystick droit (fluide ou par à-coups) |
+| Sauter | bouton **A** (manette droite) |
+| S'accroupir | joystick gauche enfoncé |
 
 ## Téléportation
 
@@ -46,7 +46,7 @@ Testé en mode Play (depuis le bunker, point de départ) :
 | fenêtres ouest, est, sud-ouest du bunker | bloqué (on ne sort pas) |
 | caisse militaire du couloir (0,46 m) | on ne monte pas dessus |
 | caisse en bois 0,35 m | on monte dessus (comme un pas un peu haut) |
-| saut sur place, au clavier (Espace, version PC) | 0,33 m |
+| saut sur place (A ; Espace dans l'éditeur) | 0,33 m |
 
 ## Réglages
 

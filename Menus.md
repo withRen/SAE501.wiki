@@ -15,7 +15,7 @@ Les trois menus partagent le même style (panneau ambre « BUNKER-OS », gros bo
 ## Menu pause (en jeu)
 
 - Ouvert / fermé par le **bouton menu ☰ de la manette gauche** (éditeur : Échap).
-- Boutons : **REPRENDRE**, **PARAMÈTRES**, **COMMANDES** (schéma des manettes ou du clavier, voir [Commandes](Commandes)), **MENU** (retour au menu d'accueil).
+- Boutons : **REPRENDRE**, **PARAMÈTRES**, **COMMANDES** (schéma des manettes, voir [Commandes](Commandes)), **MENU** (retour au menu d'accueil).
 - Pendant la pause : le temps est arrêté (`Time.timeScale = 0`), tous les sons sont en pause (la musique attend), le pistolet, les armes de mêlée et le marteau ne réagissent plus. Le panneau s'affiche **par-dessus le décor** (fond opaque, rien ne passe à travers).
 
 ## Paramètres (accueil et pause)
@@ -30,10 +30,7 @@ Les trois menus partagent le même style (panneau ambre « BUNKER-OS », gros bo
 | | **Rotation** | PAR À-COUPS / FLUIDE | fluide |
 | | **Bords sombres** (vignette de confort) | OUI / NON | oui |
 | | **RECENTRER** (bouton en bas à droite, à côté de RETOUR) | — | — |
-| AFFICHAGE *(version PC seulement)* | **Champ de vision** | 50° / 60° / 70° / 80° / 90° (vertical) | 60° |
 | JEU | **Difficulté** | FACILE / NORMAL / DIFFICILE | normal |
-
-**Champ de vision** : en version PC (scène `MainScene_PC`), la section CONFORT VR (sans effet au clavier) est remplacée par AFFICHAGE, avec le champ de vision de la caméra (`GameSettings.FieldOfView`, appliqué tout de suite). **Au casque, l'option n'apparaît pas** : le champ de vision est celui des lentilles du Quest, Unity ne peut pas le changer. Testé en mode Play dans l'éditeur (clic sur 70° → caméra à 70°) ; version PC pas jouée à la main.
 
 Difficulté : Facile = ×0,75 zombies, intervalles ×1,25, vitesse ×0,85 ; Difficile = ×1,3 zombies, intervalles ×0,8, vitesse ×1,15. Tous les réglages sont **enregistrés** (`PlayerPrefs`, `GameSettings.cs`).
 

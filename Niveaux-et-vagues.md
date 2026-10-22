@@ -69,7 +69,7 @@ Au démarrage de la scène (donc aussi après une défaite ou une victoire, qui 
 | 1 à 2,5 s | Pleine voix | Bien visible (1,5 s) |
 | 2,5 à 4 s | Le son s'éteint | Fondu de disparition |
 
-- Script `WaveTitle` (créé par `WaveManager`, appelé dans `StartLevel`) : texte collé à la tête à 1,2 m, dessiné par-dessus le décor (jamais caché par un mur), même rendu en version PC. Réglages : `fadeIn`, `hold`, `fadeOut`, `distance`, `color`, `volume`.
+- Script `WaveTitle` (créé par `WaveManager`, appelé dans `StartLevel`) : texte collé à la tête à 1,2 m, dessiné par-dessus le décor (jamais caché par un mur). Réglages : `fadeIn`, `hold`, `fadeOut`, `distance`, `color`, `volume`.
 - Son : `Assets/Resources/Audio/Vague_Debut.ogg` ; police : Nosifer (OFL, usage commercial permis), rouge sang avec une ombre noire. Voir [Crédits des sons et polices](Credits-des-sons).
 - L'alarme de début de vague et l'annonce sur l'écran du bunker sont toujours là.
 - Testé dans l'éditeur (capture). **Pas testé au casque** (taille et confort du texte collé à la vue).

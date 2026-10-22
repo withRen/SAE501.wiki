@@ -28,7 +28,6 @@ Le marteau n'a plus de holster (avant : hanche gauche). Au début de la partie i
 - `BeltRig` : la ceinture suit la tête (position, et rotation en Y lissée) à 55 % de la hauteur de la tête.
 - `BeltSocket` (un `XRSocketInteractor`) : n'accepte que le type d'objet indiqué (`BeltItem.type`). Un socket XRI ne tient qu'un objet : d'où « un chargeur à la fois ».
 - La zone de rangement est une sphère (trigger) : plus le rayon est grand, plus on peut lâcher l'objet loin de la hanche. Les sphères du pistolet et de la lampe se chevauchent, mais chacune refuse l'objet de l'autre.
-- Version PC : touches 1 et 3 pour le pistolet et la lampe (sortir ou ranger) ; la touche 2 prend le marteau s'il est à portée.
 
 ## Fichiers
 
@@ -37,7 +36,6 @@ Le marteau n'a plus de holster (avant : hanche gauche). Au début de la partie i
 | `Assets/Editor/RoomBuilder.cs` | `BuildBelt` / `MakeSocket` (emplacements, rayons), `BuildHammer` (marteau posé sur l'établi) |
 | `Assets/Scripts/BeltRig.cs`, `BeltSocket.cs`, `BeltItem.cs` | Ceinture, holsters, type des objets |
 | `Assets/Scripts/GrabGuard.cs` | Pas de vol par un holster |
-| `Assets/Scripts/Desktop/DesktopPlayer.cs` | Touches 1, 2, 3 |
 | `Assets/Scripts/Tutorial.cs`, `AmberMenuControls.cs` | Textes (tutoriel, page COMMANDES) |
 
 ## Testé / pas testé

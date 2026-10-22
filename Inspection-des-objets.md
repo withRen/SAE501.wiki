@@ -28,7 +28,6 @@ Toutes les conditions en même temps :
 | Une fois affiché | seuils élargis de **25 %** (`hysteresis`) et panneau gardé **0,35 s** après la perte du geste (`linger`) : pas de clignotement à la limite |
 | Pas en pause | `PauseMenu.Paused` faux |
 
-Version PC : on ne peut pas tourner un objet de côté à la souris, le panneau est donc visible dès que l'objet est en main.
 
 ## Fichiers
 

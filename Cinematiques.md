@@ -33,7 +33,7 @@ Puis l'écran « VOUS AVEZ ÉCHAPPÉ » et le bilan. Une **gâchette** passe la 
 
 ## Confort en VR
 
-- **Mort** : la chute est seulement **verticale**, sans rotation de la tête (une rotation imposée rend malade au casque). En version PC (clavier-souris), la vue bascule aussi sur le côté, puisque le problème ne se pose pas.
+- **Mort** : la chute est seulement **verticale**, sans rotation de la tête (une rotation imposée rend malade au casque).
 - **Fin** : la vidéo est une image plate sur un écran **fixe dans le monde**, posé à 3,2 m devant la tête au lancement ; la tête reste libre. Aucune caméra n'est déplacée à la place du joueur. Le décor, les mains et les zombies sont masqués pendant la vidéo : il ne reste que l'écran dans le noir, comme au cinéma.
 
 ## Comment ça marche
@@ -50,7 +50,7 @@ Puis l'écran « VOUS AVEZ ÉCHAPPÉ » et le bilan. Une **gâchette** passe la 
 | Voile rouge | alpha 0,5 → 0,15, puis rouge très sombre à 0,7 | Quad collé à la vue (file 4101, après le [vignettage](Vignettage-de-degats)) |
 | Tunnel | dégradé radial, alpha 0 → 1 | Taillé d'après le champ de vision de la caméra pour couvrir les coins |
 
-La chute déplace l'objet « Camera Offset » du XR Origin. Les `LocomotionProvider`, `Crouch` et `DesktopPlayer` sont désactivés. Les voiles sont retirés une fois l'écran tout noir (`PlayerDeathFall.Clear`). Le battement de cœur est généré par code (`ProcAudio.Heartbeat`).
+La chute déplace l'objet « Camera Offset » du XR Origin. Les `LocomotionProvider`, et `Crouch` sont désactivés. Les voiles sont retirés une fois l'écran tout noir (`PlayerDeathFall.Clear`). Le battement de cœur est généré par code (`ProcAudio.Heartbeat`).
 
 ### Fin : `EscapeVideo`
 

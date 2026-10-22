@@ -1,6 +1,6 @@
 # Fondu de début de partie
 
-Ce que voit le joueur : au lancement d'une partie (depuis le menu, après « rejouer », ou en version PC), l'écran est noir un court instant puis l'image apparaît en douceur. Ça cache le moment où la scène se met en place.
+Ce que voit le joueur : au lancement d'une partie (depuis le menu ou après « rejouer »), l'écran est noir un court instant puis l'image apparaît en douceur. Ça cache le moment où la scène se met en place.
 
 ![Fondu à mi-chemin](images/fondu_debut.png)
 

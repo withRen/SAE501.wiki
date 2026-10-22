@@ -52,5 +52,4 @@ Les vagues 1 à 4 reprennent celles d'Évasion. Au-delà, `WaveManager.BuildEndl
 
 ## Limites connues
 
-- La version PC ne passe pas par le menu d'accueil : elle lance toujours le mode Évasion.
 - Les chargeurs de la carte ne réapparaissent pas : après la vague 4, seule la radio en apporte.
