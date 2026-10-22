@@ -123,6 +123,20 @@ Un chargeur de départ est toujours à la [ceinture](Ceinture) (hanche gauche, u
 
 **Économie de munitions** (Normal) : 24 balles sûres (arme + chargeur de départ) + 24 du bunker + ≈ 60 en moyenne dans la carte (10 × 50 % × 12) + jusqu'à 48 par la radio. Le niveau 1 l'annonce : « Balles rares : la hache et le pied de biche ne s'usent pas » ([Armes de mêlée](Armes-de-melee)).
 
+## Rechargement facilité (22 octobre, journal 120)
+
+Au casque, recharger était trop difficile : en approchant le chargeur, il **traversait** souvent l'arme sans rien faire. Le socket XRI (`MagWell`) ne voyait le chargeur que s'il restait dans sa petite sphère (5 cm) au moins une image ; un geste rapide le faisait passer entre deux images.
+
+| Règle | Valeur |
+|---|---|
+| Zone du socket sous la crosse | rayon **8 cm** (avant 5) |
+| Rechargement par proximité (nouveau) | un chargeur **tenu en main** qui passe à moins de **9 cm** du puits (`MagWell.grabRadius`) **pendant que le pistolet est en main** est inséré tout de suite, **quelle que soit son orientation** |
+| Geste rapide | le **trajet** du chargeur entre deux images est testé (pas seulement sa position) : il ne peut plus traverser l'arme sans recharger |
+| Arme pleine | rien ne se passe (le chargeur ne ressort pas pour rien) |
+| Pistolet au holster | pas de rechargement par proximité (pas de rechargement par accident en passant la main près de la hanche) |
+
+Vérifié en mode Play (mains simulées) : pistolet à 3 balles en main droite, chargeur plein en main gauche, chargeur passé **à travers l'arme en une seule image** (de 25 cm à gauche à 25 cm à droite du puits) : l'arme passe à 12 balles, le chargeur ressort avec 3 balles. **Pas testé au casque.**
+
 ## Recharger sans perdre de balles (20 octobre)
 
 Avant, recharger jetait les balles restantes (l'arme repassait à 12, le chargeur disparaissait). Maintenant, comme avec une vraie arme, **l'ancien chargeur ressort avec ce qu'il lui restait** :
@@ -152,7 +166,7 @@ Pointer le canon **sur sa propre tête** (à moins de 35 cm, à moins de 35° de
 | `Assets/Scripts/ProcAudio.cs` | Sons générés par code (dont le clic à vide) |
 | `Assets/Audio/Gun/` | Sons du tir et du rechargement |
 | `Assets/Scripts/GunAnimationEvents.cs` | Absorbe les événements d'animation du pack |
-| `Assets/Scripts/MagWell.cs`, `Magazine.cs` | Rechargement (socket sous la crosse, chargeur) |
+| `Assets/Scripts/MagWell.cs`, `Magazine.cs` | Rechargement (socket sous la crosse, rechargement par proximité, chargeur) |
 | `Assets/Editor/GunBuilder.cs` | Prépare le M1911, le chargeur, la douille et le flash pour l'URP |
 | `Assets/Editor/RoomBuilder.cs` | `MakePistol` / `MakeMagazine` assemblent les objets de la ceinture |
 | `Assets/Prefabs/Gun/` | Douille et flash adaptés (générés) |
