@@ -35,7 +35,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Éclairage](Eclairage) | Éclairage précalculé, calage sur les rendus Blender |
 | [Brouillard](Brouillard) | Brume bleu nuit et horizon du ciel : cache la limite d'affichage |
 | [Musique](Musique) | Musique d'accueil et musiques de partie |
-| [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge quand le joueur est touché |
+| [Vignettage de dégâts](Vignettage-de-degats) | Effet rouge, son, vibrations et direction du coup quand le joueur est touché |
 | [Retours de jeu](Retours-de-jeu) | Vibrations, sons et particules (marteau, planches, impacts, coups reçus) |
 | [Fin de partie](Fin-de-partie) | Bilan (éliminations, % tête, planches, niveau, temps), victoire, rejouer, reprise au niveau atteint |
 | [Cinématiques](Cinematiques) | Mort du joueur (chute, voile rouge, tunnel) et vidéo de fin d'évasion rendue dans Blender (fuite, zombies contre la grille) |
