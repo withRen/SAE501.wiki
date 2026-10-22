@@ -44,7 +44,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 
 | Page | Contenu |
 |---|---|
-| [Crédits des sons](Credits-des-sons) | Sources et licences des sons (chuchotement de début de vague) |
+| [Crédits des sons et polices](Credits-des-sons) | Sources et licences des sons (chuchotement de début de vague) et polices (Nosifer) |
 | [Textures et modèles](Textures-et-modeles) | Sources, auteurs et licences des modèles et textures (clé en fer, lampe torche, bouteilles, piles, Poly Haven) |
 | [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling, caméras de surveillance |
 
