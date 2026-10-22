@@ -21,23 +21,30 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 
 0. **Tutoriel** (première partie seulement) : les vagues attendent qu'il soit fini, voir [Tutoriel](Tutoriel).
 1. **Départ :** le **son de lancement** de la partie (`Assets/Audio/Game/Lancement_Partie.mp3`, 5,8 s, non spatialisé, volume 90 %) joue dès que la scène démarre, par-dessus la musique. Puis 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
-2. **Vague :** une **alarme** à deux tons retentit (2,4 s, entendue partout, même hors du bunker) et l'annonce s'affiche sur l'**écran du bunker** (niveau, zones ouvertes et ce qu'elles contiennent, objectif) ; les zombies apparaissent à l'intervalle prévu aux points autorisés, chacun à un point **tiré au sort avec un poids** (voir plus bas, issue #123).
-3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le joueur **récupère 50 PV** (sans dépasser 100, annonce « +50 PV »). Le quota de régénération de vie du joueur est remis à zéro.
-4. **Niveau suivant :** les portes du niveau s'ouvrent, les zombies passent au niveau supérieur.
+2. **Vague :** une **alarme** à deux tons retentit (2,4 s, entendue partout, même hors du bunker) et l'annonce s'affiche sur l'**écran du bunker** (niveau, objectif) ; les zombies apparaissent à l'intervalle prévu aux points autorisés, chacun à un point **tiré au sort avec un poids** (voir plus bas, issue #123).
+3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le joueur **récupère 50 PV** (sans dépasser 100, annonce « +50 PV »). Le quota de régénération de vie du joueur est remis à zéro. **Au même instant, les portes du niveau suivant se déverrouillent** avec un son de porte (voir [Portes de zone](#portes-de-zone)) : le joueur a toute la pause pour aller chercher ce qu'il y a dedans.
+4. **Niveau suivant :** les zombies passent au niveau supérieur.
 5. **Niveau 4 :** pas de fin de vague. L'annonce dit où aller et quoi faire : « Le GÉNÉRATEUR est ouvert : porte ouest, couloir gauche, tout au bout après la cuisine. Abaissez son levier, tenez 5 s. » (issue #107)
 6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », puis l'écran de fin avec le bilan ([Fin de partie](Fin-de-partie)).
 7. **Défaite :** si le joueur meurt, voir [Vignettage de dégâts](Vignettage-de-degats) et [Fin de partie](Fin-de-partie) : mort au niveau 1, la partie recommence ; mort au niveau 2 ou plus, elle **reprend au début du niveau atteint** (issue #121).
 
 ## Portes de zone
 
-Chaque zone verrouillée est fermée par une [porte sur charnière](Portes) avec un **panneau rouge** « VERROUILLÉ — nom de la zone — contenu — (niveau N) ». Le contenu dit ce que le joueur gagne à y aller (issue #106) ; il est repris dans l'annonce du niveau qui ouvre la zone (« OUVERT : Stockage · Planches, chargeurs, hache · »). Au bon niveau, la porte se **déverrouille** : le joueur l'ouvre en tirant la poignée. Tant qu'elle est fermée, le joueur **ne peut pas passer**.
+Chaque zone verrouillée est fermée par une [porte sur charnière](Portes) avec un **panneau rouge** « VERROUILLÉ — nom de la zone — contenu — (ouverte après la vague N) ». Le contenu dit ce que le joueur gagne à y aller (issue #106).
 
-| Porte | Niveau d'ouverture | Contenu affiché |
+**Déverrouillage en fin de vague** (journal 131) : une zone du niveau N s'ouvre **dès la fin de la vague N-1**, au début de la pause, et non plus au début de la vague N. Au même moment :
+- le son `Porte_Deverrouillee` (`door-open.mp3`, 2 s, non spatialisé : entendu partout, volume 90 %) joue **une fois**, même si deux portes s'ouvrent ensemble ;
+- l'annonce de fin de vague ajoute les zones ouvertes : « VAGUE 1 TERMINÉE · Réparez les barricades. · +50 PV · OUVERT : Couloir droit · Passage vers le stockage · … » (affichée 8 s au lieu de 5) ;
+- le panneau rouge disparaît et la poignée répond : le joueur ouvre la porte en la tirant. Tant qu'elle est fermée, le joueur **ne peut pas passer**.
+
+Il n'y a que 4 portes : après la vague 3 (et au-delà en [mode survie](Mode-survie)), plus rien ne s'ouvre, donc ni son ni ligne « OUVERT ». En cas de reprise au niveau N après une mort, les portes jusqu'au niveau N sont déjà ouvertes.
+
+| Porte | Se déverrouille à la fin de la | Contenu affiché |
 |---|---|---|
-| Porte ouest du bunker : couloir gauche (et la cuisine) | 2 | Planches, chargeurs, batterie |
-| Porte est du bunker : couloir droit | 2 | Passage vers le stockage |
-| Entrée du stockage | 3 | Planches, chargeurs, hache |
-| Entrée de la salle du générateur | 4 | Le générateur : votre sortie |
+| Porte ouest du bunker : couloir gauche (et la cuisine) | vague 1 | Planches, chargeurs, batterie |
+| Porte est du bunker : couloir droit | vague 1 | Passage vers le stockage |
+| Entrée du stockage | vague 2 | Planches, chargeurs, hache |
+| Entrée de la salle du générateur | vague 3 | Le générateur : votre sortie |
 
 Ce sont les points d'apparition autorisés par niveau qui empêchent les zombies d'arriver par une zone fermée (au niveau 1 : extérieur seulement).
 
@@ -47,7 +54,7 @@ Ce sont les points d'apparition autorisés par niveau qui empêchent les zombies
 
 ## Le générateur (`Generator`)
 
-- Salle Générateur, au bout du couloir gauche, déverrouillée au **niveau 4**.
+- Salle Générateur, au bout du couloir gauche, déverrouillée à la **fin de la vague 3** (le levier, lui, reste bloqué jusqu'au niveau 4).
 - Avant le niveau 4, le panneau affiche « HORS SERVICE ».
 - **Levier physique à ressort** (issue #111, `Lever`) : attraper la boule rouge (grip) et **abaisser la main** : le levier suit. Il faut le **tenir en bas 5 s**. Lâché, il remonte tout seul et la jauge **redescend** (à moitié de la vitesse de montée). Avant le niveau 4, il est bloqué en haut. Le panneau affiche « ABAISSEZ LE LEVIER et tenez-le en bas 5 s », puis « DÉMARRAGE… x % », et la boule passe du rouge à l'orange.
 - À 100 % : le levier reste en bas, la boule devient verte, la lumière de la salle se rallume en chaud, un ronronnement de moteur démarre et la victoire est déclenchée.
@@ -77,7 +84,7 @@ Au démarrage de la scène (donc aussi après une défaite ou une victoire, qui 
 ## Écran d'annonces (issue #102)
 
 Plus aucun texte ne suit le regard. Annonces et état sont affichés sur un **écran fixe** (2 × 0,8 m, fond vert sombre) au **mur sud du bunker**, au-dessus du râtelier à planches, entre les deux fenêtres : face au joueur au départ.
-- **Annonce** (8 s, avec fondu, ambre) : début de niveau (+ zones ouvertes et leur contenu), fin de vague, victoire.
+- **Annonce** (8 s, avec fondu, ambre) : début de niveau, fin de vague (+ zones ouvertes et leur contenu), victoire.
 - **État** (en bas de l'écran) : « Niveau 2/4 · zombies : 3 » ; pendant la pause : « prochaine vague dans 30 s : réparez ! ».
 - Hors du bunker, on n'a que l'alarme : l'écran n'est lisible que du bunker (choix de l'IA, un seul écran).
 

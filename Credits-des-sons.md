@@ -6,7 +6,9 @@ Les sons et polices qui ne sont pas générés par le code (`ProcAudio`) ni cré
 |---|---|---|---|---|
 | « Creepy Whisper Sound Effect 13 » (chuchotement) | Début de chaque vague, avec le titre « VAGUE N » ([Niveaux et vagues](Niveaux-et-vagues)) | [YouTube Shorts](https://youtube.com/shorts/YyluAyugj4s) | SOUND BAG | Usage personnel et non commercial autorisé par l'auteur (description de la vidéo) ; usage commercial interdit sans licence |
 
-Fichier : `Assets/Resources/Audio/Vague_Debut.ogg` (découpé à 4 s, mono, fondu final 0,4 s).
+| « door-open » (porte qui se déverrouille) | Fin de vague, quand des [portes](Portes) s'ouvrent | fourni par l'équipe (`door-open.mp3`) | **à préciser** | **à préciser** |
+
+Fichiers : `Assets/Resources/Audio/Vague_Debut.ogg` (découpé à 4 s, mono, fondu final 0,4 s) ; `Assets/Resources/Audio/Porte_Deverrouillee.mp3` (2 s, tel quel).
 
 ## Polices
 
