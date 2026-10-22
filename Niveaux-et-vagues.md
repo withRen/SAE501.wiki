@@ -57,6 +57,23 @@ Ce sont les points d'apparition autorisés par niveau qui empêchent les zombies
 
 Au démarrage de la scène (donc aussi après une défaite ou une victoire, qui relancent la partie), le `WaveManager` joue `Lancement_Partie.mp3` une fois. Mesuré dans l'éditeur : il dure 5,7 s et se termine pendant le compte à rebours de 15 s. Champ `startClip` / `startVolume` du `WaveManager`. S'il faut le jouer plus tard (par exemple au clic sur un écran « Jouer »), il suffit de déplacer l'appel hors de `Start()`.
 
+## Début de vague : son et « VAGUE N » (journal 127)
+
+À chaque début de vague (niveaux et mode survie), un **chuchotement** se fait entendre et **« VAGUE N »** apparaît en rouge au milieu de la vue, puis disparaît. Tout dure **4 s**, la durée du son.
+
+![Titre de vague](images/titre-vague.png)
+
+| Moment | Son | Texte |
+|---|---|---|
+| 0 à 1 s | Le chuchotement monte | Fondu d'apparition |
+| 1 à 2,5 s | Pleine voix | Bien visible (1,5 s) |
+| 2,5 à 4 s | Le son s'éteint | Fondu de disparition |
+
+- Script `WaveTitle` (créé par `WaveManager`, appelé dans `StartLevel`) : texte collé à la tête à 1,2 m, dessiné par-dessus le décor (jamais caché par un mur), même rendu en version PC. Réglages : `fadeIn`, `hold`, `fadeOut`, `distance`, `color`, `volume`.
+- Son : `Assets/Resources/Audio/Vague_Debut.ogg`, voir [Crédits des sons](Credits-des-sons).
+- L'alarme de début de vague et l'annonce sur l'écran du bunker sont toujours là.
+- Testé dans l'éditeur (capture). **Pas testé au casque** (taille et confort du texte collé à la vue).
+
 ## Écran d'annonces (issue #102)
 
 Plus aucun texte ne suit le regard. Annonces et état sont affichés sur un **écran fixe** (2 × 0,8 m, fond vert sombre) au **mur sud du bunker**, au-dessus du râtelier à planches, entre les deux fenêtres : face au joueur au départ.

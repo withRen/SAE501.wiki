@@ -35,3 +35,4 @@
 **Technique**
 - [Optimisations](Optimisations)
 - [Textures et modèles](Textures-et-modeles)
+- [Crédits des sons](Credits-des-sons)
