@@ -9,7 +9,7 @@
 - Se lance **tout seul** au premier lancement d'une partie (rien à placer dans la scène). Pendant le tutoriel, le `WaveManager` est en pause : pas de compte à rebours, pas de zombie (il vérifie lui-même `Tutorial.Running` depuis le 9 octobre).
 - Chaque étape s'affiche sur un **panneau posé dans la carte** (Canvas uGUI en espace monde, `TutorialBoard`) : à côté de l'objet de l'étape (râtelier de planches, fenêtre, disjoncteur, écrans, cible), tourné vers le joueur, relié à l'objet par un trait, avec une flèche au-dessus de l'objet. Pour les objets de la ceinture, le panneau se place devant le joueur. Le panneau devant les yeux ne sert plus qu'à l'accueil et à la fin. Chaque étape réussie : bip, vibration, « Bien joué ! ».
 - Une fois terminé, il est **mémorisé** (`PlayerPrefs` `sae501.tutorialDone`) : aux parties suivantes, pendant 10 s, « Maintenez A + X pour revoir le tutoriel ».
-- **Passer** : maintenir **A + X pendant 2 s** (éditeur : K ; N = étape suivante).
+- **Passer** : une **croix** en haut à droite de chaque panneau du tutoriel (panneaux posés dans la carte et panneau devant les yeux). On la **vise avec une manette dont la main est vide** (un rayon ambre apparaît seulement quand on vise la croix, la croix passe au rouge, petite vibration) et on appuie sur la **gâchette**. Une main qui tient un objet est ignorée (sa gâchette tire ou allume la lampe). Version PC / éditeur : viser avec le réticule et cliquer (clic gauche ou Espace). Toujours possible : maintenir **A + X pendant 2 s** (éditeur : K ; N = étape suivante). Après la croix, le tutoriel saute aux astuces puis à « PRÊT ? », qu'on peut fermer de la même croix. Zone visée : 10 cm sur les panneaux de la carte (jusqu'à 8 m), 7 cm sur le panneau devant les yeux (`TutorialSkipCross`, journal 121). Testé dans l'éditeur (visée sur la croix / à côté, clic → fin des étapes) ; **pas testé au casque**.
 
 ## Les 10 étapes
 
@@ -40,6 +40,7 @@ Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est re
 | Fichier | Rôle |
 |---|---|
 | `Assets/Scripts/Tutorial.cs` | Tutoriel (étapes, flèche, cible `TutorialTarget`, chargeur de secours) |
+| `Assets/Scripts/TutorialSkipCross.cs` | Croix « passer le tutoriel » : visée main vide + gâchette, réticule + clic en version PC |
 | `Assets/Scripts/TutorialBoard.cs` | Panneau uGUI d'une étape, posé dans la carte |
 
 ## Panneau « ASTUCES » (PR #132, 20 octobre)
