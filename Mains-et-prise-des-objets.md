@@ -14,7 +14,7 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 - **Déplacement du joueur** (9 octobre) : seulement marcher (joystick gauche) et tourner (joystick droit). Escalade et « grab move » (déplacement en serrant le grip dans le vide) sont désactivés. Depuis le 20 octobre, saut (petit) et téléportation (option) sont revenus : voir [Déplacement](Deplacement). Capsule du joueur : rayon 0,2 m, marge 2 cm, marche 0,3 m. `PlayerFallGuard` : un joueur passé sous le sol est ramené à sa dernière position sûre (testé : 1,2 m sous le sol → remis au sol).
 - **Jamais sous le sol** (`ItemSafety`, 9 octobre) : la main passe facilement sous le sol virtuel quand on pose un objet par terre. Au lâcher, un objet qui se trouve sous le sol ou le terrain est remis dessus ; un objet qui tombe de la carte revient à sa dernière position sûre. Testé dans l'éditeur (objet lâché à 40 cm sous le sol : remis sur le sol ; objet tombé à −6 m : remis en place).
 
-> État : testé dans l'éditeur Unity (prise simulée du pistolet et de la lampe : position et orientation dans la main mesurées). **Pas encore testé dans le casque.**
+> État : testé dans l'éditeur Unity (prise simulée du pistolet, de la lampe et de la hache, poing fermé : captures). Premier retour au casque le 22 octobre (armes décalées dans la main), corrigé ensuite ; la correction **n'a pas encore été vérifiée au casque**.
 
 ## Ce qui a changé
 
@@ -29,7 +29,7 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 | Élément | Valeur |
 |---|---|
 | Sphère de détection | rayon **0,15 m**, centrée sur la main (±0,02 ; −0,12 ; 0,03) |
-| Point d'accroche | **au centre du poing fermé** : (±0,015 ; −0,135 ; 0,025) par rapport à la manette (côté droit / gauche). La valeur de My project (−0,07) laissait la crosse flotter au-dessus du poing : notre modèle de main est 10 cm sous la manette |
+| Point d'accroche | **au centre du poing fermé** : (±0,03 ; −0,13 ; 0) par rapport à la manette (côté droit / gauche), mesuré sur le maillage du poing fermé. Avant (22 octobre) : (±0,015 ; −0,135 ; 0,025) ; au casque la crosse sortait sur le côté du poing (côté pouce) et en avant des doigts. La valeur de My project (−0,07) laissait la crosse flotter au-dessus du poing : notre modèle de main est 10 cm sous la manette |
 | Boutons | **grip** = attraper / lâcher (par clic ou en maintenant, au choix), **gâchette** = utiliser (tirer, allumer la lampe) |
 | Rayon Near-Far | désactivé |
 | Rayon de téléportation | gardé (il ne peut rien attraper) |
@@ -42,11 +42,25 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 | Pistolet | **Fixe** | La poignée dans la paume, le canon dans l'axe de la main |
 | Lampe torche | **Fixe** | Le corps dans la paume, le faisceau dans l'axe de la main |
 | Marteau | **Fixe** | Le manche dans la main, la tête vers le haut |
+| Hache, pied-de-biche | **Fixe** | Le manche dans la main, vers le bout, la lame (ou le crochet) vers le haut |
 | Chargeur | **Fixe** | Tenu par son milieu |
 | Planches, piles | **Là où la main les touche** (accroche dynamique) | Pas de saut : on peut prendre une planche par un bout |
 | Clé de la cabane du jardin | Par son centre | Collider grossi (clé de 1,5 cm d'épaisseur) pour l'attraper sans viser au millimètre ; voir [Carte](Carte) |
 
 Mesure dans l'éditeur : une fois saisis, le pistolet et la lampe sont **dans le poing** (la crosse entre les doigts et la paume) et **alignés** avec la manette (0°).
+
+## Correction de la prise (22 octobre, journal 119)
+
+Au casque, le pistolet et la hache étaient **décalés à côté du poing**. Deux causes :
+
+1. Le point d'accroche de la main n'était pas au centre du poing : 1,5 cm trop vers le pouce et 2,5 cm trop en avant. Il a été mesuré sur le maillage du poing fermé et corrigé pour tous les objets (`SetupVRScene.UseDirectInteractor`).
+2. Pour les outils pris dans la carte (hache, pied-de-biche, marteau), la prise était calée sur le **centre du maillage**. Comme le fer de la hache déborde d'un côté, ce centre était à **7,3 cm du manche** (3,1 cm pour le pied-de-biche). La prise suit maintenant le **vrai axe du manche**, mesuré sur une tranche du manche (`RoomBuilder.HandleAxis`).
+
+![Pistolet tenu après correction (côté, arrière, dessus)](images/prise_pistolet.png)
+
+![Hache tenue après correction](images/prise_hache.png)
+
+Vérifié en mode Play avec une main simulée en poing fermé (captures). **Pas testé au casque.**
 
 **Objets lâchés** : tous les objets attrapables ont une détection de collision **continue**. Avant, la lampe torche (petite et fine) lâchée de haut pouvait traverser le sol et tomber sans fin ; vérifié : lampe, pile et chargeur lâchés de 2,6 m restent au sol.
 

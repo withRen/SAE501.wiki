@@ -22,9 +22,10 @@ Toutes les conditions en même temps :
 | Règle | Valeur (`InspectHud`) |
 |---|---|
 | Objet tenu par une main (pas au holster, pas posé) | `BeltItem.InHand` |
-| Distance objet – yeux | ≤ **50 cm** (`maxDistance`) |
-| Objet devant le regard | dans un cône de **40°** (`maxViewAngle`) |
-| Canon ou faisceau pointé vers la **gauche** du regard | à **45°** près (`maxLeftAngle`) |
+| Distance objet – yeux | ≤ **60 cm** (`maxDistance`) |
+| Objet devant le regard | dans un cône de **50°** (`maxViewAngle`) |
+| Canon ou faisceau pointé vers la **gauche** du regard, vu de dessus (on peut le relever ou le baisser jusqu'à ~60°) | à **60°** près (`maxLeftAngle`) |
+| Une fois affiché | seuils élargis de **25 %** (`hysteresis`) et panneau gardé **0,35 s** après la perte du geste (`linger`) : pas de clignotement à la limite |
 | Pas en pause | `PauseMenu.Paused` faux |
 
 Version PC : on ne peut pas tourner un objet de côté à la souris, le panneau est donc visible dès que l'objet est en main.
@@ -46,4 +47,5 @@ Version PC : on ne peut pas tourner un objet de côté à la souris, le panneau 
 ## Historique
 
 - Avant : compteur `12/12` toujours visible sur la culasse quand le pistolet était en main ; barre jaune sur la lampe.
+- Journal 119 (2026-10-22) : au casque « un poil capricieux » → seuils assouplis (60 cm, 50°, 60°), marge une fois affiché et maintien 0,35 s.
 - Journal 118 (2026-10-22) : affichage à l'inspection ; d'abord en faisant rouler l'objet sur son axe (≥ 35°), puis, à la demande, canon / faisceau tourné vers la gauche.
