@@ -33,6 +33,7 @@
 - [Cinématiques](Cinematiques)
 
 **Technique**
+- [Build et installation](Build-et-installation)
 - [Optimisations](Optimisations)
 - [Textures et modèles](Textures-et-modeles)
 - [Crédits des sons et polices](Credits-des-sons)

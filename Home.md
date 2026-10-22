@@ -46,8 +46,9 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 |---|---|
 | [Crédits des sons et polices](Credits-des-sons) | Sources et licences des sons (chuchotement de début de vague) et polices (Nosifer) |
 | [Textures et modèles](Textures-et-modeles) | Sources, auteurs et licences des modèles et textures (clé en fer, lampe torche, bouteilles, piles, Poly Haven) |
+| [Build et installation](Build-et-installation) | Build Quest de release (nom, version, icônes), installation de l'APK des Releases sur le casque |
 | [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling, caméras de surveillance |
 
 *La version PC (clavier et souris) a été retirée le 22 octobre 2026 ; elle est gardée sur la branche `archive/version-pc` pour être reprise plus tard.*
 
-*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 22 octobre 2026 (page Textures et modèles, clé de la cabane ; page Optimisations, brouillard et horizon, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*
+*Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 22 octobre 2026 (page Build et installation, APK 0.9.0 ; page Textures et modèles, clé de la cabane ; page Optimisations, brouillard et horizon, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*
