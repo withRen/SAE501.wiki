@@ -27,7 +27,7 @@ Toutes les conditions en même temps :
 | Canon ou faisceau pointé vers la **gauche** du regard | à **45°** près (`maxLeftAngle`) |
 | Pas en pause | `PauseMenu.Paused` faux |
 
-Version PC : on ne peut pas pencher un objet à la souris, le panneau est donc visible dès que l'objet est en main.
+Version PC : on ne peut pas tourner un objet de côté à la souris, le panneau est donc visible dès que l'objet est en main.
 
 ## Fichiers
 
