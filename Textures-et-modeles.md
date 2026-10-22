@@ -62,7 +62,7 @@ Blender -b -P Tools/blender/prep_torch.py -- small_plastic_torch_1k.gltf Assets/
 
 **Écartés** : le paquet « Electric Torch » de l'Asset Store (il doit être téléchargé depuis le compte Unity du propriétaire) ; Vintage Flashlight, Signal Flashlight et Plastic Torch 6V de Poly Haven (trop gros pour une lampe tenue à une main).
 
-**Testé** : reconstruction, éclairage recuit, captures dans l'éditeur. **Non testé** : au casque (prise en main, sens du faisceau, sens du faisceau). La charge s'affiche à l'[inspection](Inspection-des-objets).
+**Testé** : reconstruction, éclairage recuit, captures dans l'éditeur. **Non testé** : au casque (prise en main, sens du faisceau). La charge s'affiche à l'[inspection](Inspection-des-objets).
 
 ## Bouteilles du décor (bunker, cuisine, stockage)
 
