@@ -43,7 +43,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 
 | Page | Contenu |
 |---|---|
-| [Textures et modèles](Textures-et-modeles) | Sources, auteurs et licences des modèles et textures (clé en fer de la cabane, Poly Haven) |
+| [Textures et modèles](Textures-et-modeles) | Sources, auteurs et licences des modèles et textures (clé en fer, bouteilles, piles, Poly Haven) |
 | [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling, caméras de surveillance |
 
 *Une page est ajoutée ou mise à jour à chaque nouvelle fonctionnalité (règle du projet). Dernière mise à jour : 22 octobre 2026 (page Textures et modèles, clé de la cabane ; page Optimisations, brouillard et horizon, champ de vision en version PC, téléportation et saut, prise par clic ou maintenue, radio de ravitaillement, passer l'attente avec B).*

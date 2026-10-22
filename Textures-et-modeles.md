@@ -35,6 +35,50 @@ Blender -b --factory-startup --python Tools/blender/prep_key.py -- quaternius_ke
 
 **Limites** : la scène ne renvoie aucun reflet d'environnement (choix de l'[Éclairage](Eclairage)). Le métal est donc atténué dans la texture, sinon la clé paraîtrait noire.
 
+## Bouteilles du décor (bunker, cuisine, stockage)
+
+Les 6 bouteilles vertes du fichier de la carte (84 triangles, couchées) ont été remplacées par deux objets en plastique usés.
+
+| | Bidon de javel | Flacon de nettoyant |
+|---|---|---|
+| Nom | « Bleach Bottle » | « Multi Cleaner Bottle » |
+| Auteur | James Ray Cock (Poly Haven) | James Ray Cock (Poly Haven) |
+| Source | [polyhaven.com/a/bleach_bottle](https://polyhaven.com/a/bleach_bottle) | [polyhaven.com/a/multi_cleaner_bottle](https://polyhaven.com/a/multi_cleaner_bottle) |
+| Licence | CC0 1.0 | CC0 1.0 |
+| Poids | 4 052 triangles, 29 cm de haut | 6 792 triangles, 23 cm de haut |
+| Fichiers | `Assets/Decor/Bidon_Javel.fbx`, `Bidon_Javel_*.jpg/png` | `Assets/Decor/Flacon_Nettoyant.fbx`, `Flacon_Nettoyant_*.jpg/png` |
+
+![Établi du bunker : flacon de nettoyant et pile](images/etabli_bidon_pile.png)
+
+**Comment c'est fait**
+
+1. Téléchargement du glTF 1k sur Poly Haven (modèle + couleur, normale, ARM).
+2. `Tools/blender/prep_prop.py` réunit le modèle en un seul maillage, le met debout, place l'origine au centre du fond, garde la taille réelle et les UV d'origine, et exporte le `.fbx`.
+3. La carte ARM devient une image métal (canal bleu) + lissage (vert inversé), comme pour la clé.
+4. À la reconstruction, `RoomBuilder.ReplaceLowPolyBottles` remplace chaque bouteille (matériau `BottleGlass` du fichier) : posée debout au même endroit et sur le même support, en alternant les deux modèles. La place au-dessus a été vérifiée (au moins 59 cm).
+
+```
+Blender -b -P Tools/blender/prep_prop.py -- bleach_bottle_1k.gltf Assets/Decor/Bidon_Javel.fbx
+```
+
+## Piles de la lampe torche
+
+Les piles étaient deux cubes verts. Aucune pile libre de droits en haute définition n'a été trouvée (Poly Haven n'en propose pas) : la pile a été **créée** pour le projet.
+
+| | |
+|---|---|
+| Objet | Pile ronde type D, 34 x 61 mm, pôle + avec téton, chanfreins |
+| Maillage | 560 triangles, fait par code (`RoomBuilder.BatteryMesh`, enregistré dans `Assets/Generated/Pile_D.asset`) |
+| Texture | Étiquette militaire vert olive « BA-30 · pile alcaline 1,5 V · type D », bandes d'acier aux deux bouts, crasse et rayures ; dessinée par `Tools/make_battery_texture.py` (Pillow) |
+| Fichiers | `Assets/Pile/pile_couleur.png`, `Assets/Pile/pile_metal_lissage.png` |
+| Licence | Créée pour le projet (aucune ressource extérieure) |
+
+![Pile BA-30 sur l'établi](images/pile_ba30.png)
+
+Le jeu ne change pas : on prend la pile, on l'approche du port de la lampe ([Mains et prise des objets](Mains-et-prise-des-objets)). Le collider est une capsule de la taille de la pile.
+
+**Testé** : reconstruction de MainScene, éclairage recuit, captures dans l'éditeur. **Non testé** : au casque (lisibilité de l'étiquette de près).
+
 ## Textures et modèles de la carte
 
 La carte ([Carte](Carte)) utilise des textures et des modèles de [Poly Haven](https://polyhaven.com) (CC0), par exemple : `dark_wooden_planks`, `distressed_painted_planks` (aussi la base des [Portes](Portes)), `decrepit_wallpaper`, `grey_plaster`, `worn_plaster_wall`, `old_wood_floor`, `raw_plank_wall`, `metal_plate`, `rock_moss_set_01`, `boulder_01`, `island_tree_02`, `dead_tree_trunk`, `Lantern_01`, `wine_barrel_01`, `wooden_crate_01`, `vintage_oil_lamp`, `wall_clock`. Fichiers dans `Assets/Room/Textures/` ; chaque nom se retrouve sur `https://polyhaven.com/a/<nom>`.
