@@ -35,6 +35,35 @@ Blender -b --factory-startup --python Tools/blender/prep_key.py -- quaternius_ke
 
 **Limites** : la scène ne renvoie aucun reflet d'environnement (choix de l'[Éclairage](Eclairage)). Le métal est donc atténué dans la texture, sinon la clé paraîtrait noire.
 
+## Lampe torche
+
+La lampe de la ceinture était faite de deux cylindres. Elle est remplacée par une vraie lampe usée.
+
+| | |
+|---|---|
+| Nom | « Small Plastic Torch » (lampe en plastique jaune, avec dragonne) |
+| Auteur | Abiyyu Panggalih (Poly Haven) |
+| Source | [polyhaven.com/a/small_plastic_torch](https://polyhaven.com/a/small_plastic_torch) |
+| Licence | CC0 1.0 |
+| Poids | 13 252 triangles à l'origine, **6 000** dans le jeu (allégée pour le Quest) ; textures 1k |
+| Fichiers | `Assets/Lampe/Lampe_Torche.fbx`, `Assets/Lampe/Lampe_Torche_*.jpg/png` |
+
+![Lampe torche allumée au-dessus de l'établi](images/lampe_torche.png)
+
+**Comment c'est fait**
+
+1. `Tools/blender/prep_torch.py` ouvre le glTF 1k, met la longueur sur un axe, verre d'un côté, origine au milieu, et allège le maillage (Decimate) avant l'export `.fbx`. Deux matériaux : le corps (textures Poly Haven) et le verre (`Lampe_Torche_Verre`).
+2. `RoomBuilder.MakeFlashlight` tourne le modèle pour que le verre éclaire vers l'avant (+Z) et que la dragonne pende sous la lampe, puis cale le faisceau (spot) sur le centre du verre, le port de la pile à l'arrière, la jauge de charge sur le dessus du manche et la prise de la main sur le manche, derrière la tête. Le collider entoure le corps sans la dragonne.
+3. Rien ne change pour le jeu : allumer à la gâchette, recharger avec une [pile](#piles-de-la-lampe-torche), ranger à la [ceinture](Ceinture).
+
+```
+Blender -b -P Tools/blender/prep_torch.py -- small_plastic_torch_1k.gltf Assets/Lampe/Lampe_Torche.fbx
+```
+
+**Écartés** : le paquet « Electric Torch » de l'Asset Store (il doit être téléchargé depuis le compte Unity du propriétaire) ; Vintage Flashlight, Signal Flashlight et Plastic Torch 6V de Poly Haven (trop gros pour une lampe tenue à une main).
+
+**Testé** : reconstruction, éclairage recuit, captures dans l'éditeur. **Non testé** : au casque (prise en main, sens du faisceau, lisibilité de la jauge).
+
 ## Bouteilles du décor (bunker, cuisine, stockage)
 
 Les 6 bouteilles vertes du fichier de la carte (84 triangles, couchées) ont été remplacées par deux objets en plastique usés.
