@@ -53,7 +53,7 @@ La lampe de la ceinture était faite de deux cylindres. Elle est remplacée par 
 **Comment c'est fait**
 
 1. `Tools/blender/prep_torch.py` ouvre le glTF 1k, met la longueur sur un axe, verre d'un côté, origine au milieu, et allège le maillage (Decimate) avant l'export `.fbx`. Deux matériaux : le corps (textures Poly Haven) et le verre (`Lampe_Torche_Verre`).
-2. `RoomBuilder.MakeFlashlight` tourne le modèle pour que le verre éclaire vers l'avant (+Z) et que la dragonne pende sous la lampe, puis cale le faisceau (spot) sur le centre du verre, le port de la pile à l'arrière, la jauge de charge sur le dessus du manche et la prise de la main sur le manche, derrière la tête. Le collider entoure le corps sans la dragonne.
+2. `RoomBuilder.MakeFlashlight` tourne le modèle pour que le verre éclaire vers l'avant (+Z) et que la dragonne pende sous la lampe, puis cale le faisceau (spot) sur le centre du verre, le port de la pile à l'arrière, et la prise de la main sur le manche, derrière la tête. Le collider entoure le corps sans la dragonne.
 3. Rien ne change pour le jeu : allumer à la gâchette, recharger avec une [pile](#piles-de-la-lampe-torche), ranger à la [ceinture](Ceinture).
 
 ```
@@ -62,7 +62,7 @@ Blender -b -P Tools/blender/prep_torch.py -- small_plastic_torch_1k.gltf Assets/
 
 **Écartés** : le paquet « Electric Torch » de l'Asset Store (il doit être téléchargé depuis le compte Unity du propriétaire) ; Vintage Flashlight, Signal Flashlight et Plastic Torch 6V de Poly Haven (trop gros pour une lampe tenue à une main).
 
-**Testé** : reconstruction, éclairage recuit, captures dans l'éditeur. **Non testé** : au casque (prise en main, sens du faisceau, lisibilité de la jauge).
+**Testé** : reconstruction, éclairage recuit, captures dans l'éditeur. **Non testé** : au casque (prise en main, sens du faisceau, sens du faisceau). La charge s'affiche à l'[inspection](Inspection-des-objets).
 
 ## Bouteilles du décor (bunker, cuisine, stockage)
 

@@ -8,9 +8,9 @@ Le pistolet du joueur est le **M1911** du pack Asset Store *Modern Guns : Handgu
 
 | Action | Résultat |
 |---|---|
-| Sortir le pistolet du holster de la ceinture et l'attraper | L'arme est en main, le compteur de balles `12/12` apparaît sur la culasse |
+| Sortir le pistolet du holster de la ceinture et l'attraper | L'arme est en main. Pour voir les balles (`12 / 12` + icône), pencher l'arme près du visage ([Inspection des objets](Inspection-des-objets)) |
 | Gâchette | **Un tir** : flash de bouche, bruit, fumée à l'arrière, la glissière recule, une douille est éjectée à droite, la manette vibre |
-| Chargeur vide | La gâchette fait un « clic » et une petite vibration ; la **glissière reste en arrière** ; le compteur clignote en rouge |
+| Chargeur vide | La gâchette fait un « clic » et une petite vibration ; la **glissière reste en arrière** ; le compteur ([à l'inspection](Inspection-des-objets)) clignote en rouge |
 | Amener un chargeur (pris à la ceinture) sous la crosse | Rechargement : l'arme prend 12 balles au plus, la glissière revient en avant. S'il restait des balles dans l'arme, **le chargeur ressort sous la crosse avec le reste** (voir plus bas) |
 
 ## Analyse du pack
@@ -80,7 +80,7 @@ Il attend le bouton souris (`Input.GetButtonDown("Fire1")`), lance l'animation, 
 `GunBuilder` (menu **SAE501 → Build VR Scene**) place le M1911 dans `Pistol` à la place des boîtes grises :
 - la **prise en main** est placée dans le creux de la poignée (`Attach`), le collider du pistolet est une boîte autour du pistolet ;
 - l'**emplacement du chargeur** (`MagWell`, un socket) est sous la crosse ;
-- le **compteur de balles** est sur le dessus de la culasse ;
+- le **compteur de balles** n'est plus sur la culasse : il s'affiche au-dessus de l'arme quand on la penche près du visage ([Inspection des objets](Inspection-des-objets)) ;
 - le **point de fumée** est à l'arrière de la culasse ;
 - le **chargeur** à la ceinture est le chargeur « plein » du pack, centré pour que le socket de la ceinture l'accroche bien.
 

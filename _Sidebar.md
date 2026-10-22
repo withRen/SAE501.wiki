@@ -18,6 +18,7 @@
 - [Planches et clous](Planches-et-clous)
 - [Radio de ravitaillement](Radio-de-ravitaillement)
 - [Ceinture](Ceinture)
+- [Inspection des objets](Inspection-des-objets)
 - [Pistolet](Pistolet)
 - [Armes de mêlée](Armes-de-melee)
 - [Caméras et disjoncteur](Cameras-et-disjoncteur)
