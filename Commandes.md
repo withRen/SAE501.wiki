@@ -1,5 +1,7 @@
 # Commandes (manettes Meta Quest 3)
 
+> Dans le jeu : bouton **COMMANDES** du menu d'accueil et du menu pause (voir plus bas).
+
 ![Schéma des commandes](images/commandes.png)
 
 | Bouton | Manette gauche | Manette droite |
@@ -18,3 +20,32 @@
 - Le schéma ci-dessus date d'avant le retour du saut (20 octobre) : il n'indique pas encore A = sauter.
 
 Commandes relevées dans le code (`VRInput`, `ClickGrab`, `PauseMenu`, `Tutorial`, rig XRI). Schéma généré à partir de ces réglages (fichier `Commandes_Quest3_TheLastEscapor.png`).
+
+## Page COMMANDES dans le jeu
+
+Ce que voit le joueur : un bouton **COMMANDES** dans le [menu d'accueil](Menus) et dans le [menu pause](Menus) ouvre une page avec deux onglets.
+
+- **MANETTES** : les deux manettes Quest 3 dessinées au trait, avec un trait de rappel de chaque bouton utilisé vers son action (gâchette, grip, joystick, A, B, X, menu). En bas : où sont les objets de la ceinture et comment recharger.
+- **CLAVIER + SOURIS** : les touches de la version PC (ZQSD, Espace, C, Échap, B ou Entrée, E, F, R, 1 2 3, N, F1) et les boutons de la souris.
+- L'onglet ouvert d'abord est celui de la version jouée (casque : manettes ; `MainScene_PC` : clavier).
+
+![Page COMMANDES, onglet manettes](images/page_commandes_manettes.png)
+![Page COMMANDES, onglet clavier et souris](images/page_commandes_clavier.png)
+![Page COMMANDES ouverte depuis le menu pause, en jeu](images/pause_commandes.png)
+
+Comment ça marche :
+
+1. La page est construite en code au lancement du menu, comme les autres pages (`AmberMenuControls.cs`, partie de `AmberMenu`).
+2. Les manettes sont deux images (`Assets/Resources/Commandes/manette_gauche.png`, `manette_droite.png`), traits blancs sur fond transparent teintés en ambre. Elles sont produites par `Tools/make_controller_images.py` (Pillow), qui donne aussi la position de chaque bouton sur l'image ; ces positions sont recopiées dans `AmberMenuControls.cs` pour placer les traits.
+3. Les textes sont **relus à chaque ouverture** de la page, d'après les [paramètres](Menus) en cours :
+
+| Réglage | Texte affiché |
+|---|---|
+| Déplacement CONTINU / TÉLÉPORTATION | Joystick gauche : « Se déplacer » / « Avant : se téléporter, côtés : tourner » ; joystick droit : « Avant : se téléporter » en plus |
+| Prise UN CLIC / MAINTENIR | Grip : « Prendre / lâcher : un appui » / « Prendre : maintenir enfoncé » |
+| Rotation PAR À-COUPS / FLUIDE | Joystick droit : « tourner (à-coups) » / « tourner (fluide) » |
+
+Testé : captures des deux onglets et de la page ouverte depuis le menu pause en mode Play (éditeur). **Pas testé au casque** (lisibilité à vérifier), ni en version PC jouée au clavier.
+
+Limite connue : un panneau du [tutoriel](Tutoriel) posé dans la carte peut passer devant le menu pause (déjà le cas avant cette page).
+

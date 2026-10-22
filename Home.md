@@ -8,7 +8,8 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 
 | Page | Contenu |
 |---|---|
-| [Commandes](Commandes) | Schéma des manettes Quest 3, rôle de chaque bouton |
+| [Commandes](Commandes) | Schéma des manettes Quest 3, rôle de chaque bouton, page COMMANDES des menus |
+| [Fondu de début](Fondu-de-debut) | Fondu depuis le noir au lancement de la partie |
 | [Déplacement](Deplacement) | Marche, téléportation (option), saut |
 | [Tutoriel](Tutoriel) | Les 10 étapes d'apprentissage au début de la première partie |
 | [Menus](Menus) | Menu d'accueil, menu pause, paramètres (son, déplacement, prise, confort, champ de vision en version PC, difficulté) |

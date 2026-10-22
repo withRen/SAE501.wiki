@@ -6,7 +6,7 @@ Les trois menus partagent le même style (panneau ambre « BUNKER-OS », gros bo
 
 ## Menu d'accueil (scène `MenuScene`)
 
-- Boutons : **SOLO** (lance la partie), **MULTIJOUEUR** (grisé, « BIENTÔT »), **PARAMÈTRES**, **QUITTER**.
+- Boutons : **SOLO** (lance la partie), **MULTIJOUEUR** (grisé, « BIENTÔT »), **PARAMÈTRES**, **COMMANDES** (voir [Commandes](Commandes)), **QUITTER**.
 - Décor : nuit, pluie et brouillard légers (brouillard 0,006), **musique d'accueil** `Musique_Menu.mp3` **en boucle** tant que la scène est active.
 - Le joueur se tient sur une **plateforme invisible** (son collider reste, on ne tombe pas dans le vide).
 - Panneau élargi (1,52 m) pour lire et sélectionner les paramètres confortablement.
@@ -15,7 +15,7 @@ Les trois menus partagent le même style (panneau ambre « BUNKER-OS », gros bo
 ## Menu pause (en jeu)
 
 - Ouvert / fermé par le **bouton menu ☰ de la manette gauche** (éditeur : Échap).
-- Boutons : **REPRENDRE**, **PARAMÈTRES**, **MENU** (retour au menu d'accueil).
+- Boutons : **REPRENDRE**, **PARAMÈTRES**, **COMMANDES** (schéma des manettes ou du clavier, voir [Commandes](Commandes)), **MENU** (retour au menu d'accueil).
 - Pendant la pause : le temps est arrêté (`Time.timeScale = 0`), tous les sons sont en pause (la musique attend), le pistolet, les armes de mêlée et le marteau ne réagissent plus. Le panneau s'affiche **par-dessus le décor** (fond opaque, rien ne passe à travers).
 
 ## Paramètres (accueil et pause)
@@ -42,6 +42,9 @@ Difficulté : Facile = ×0,75 zombies, intervalles ×1,25, vitesse ×0,85 ; Diff
 | Fichier | Rôle |
 |---|---|
 | `Assets/Scripts/AmberMenu.cs` | Base commune : panneau, boutons, curseurs, choix, page Paramètres |
+| `Assets/Scripts/AmberMenuControls.cs` | Page COMMANDES (voir [Commandes](Commandes)) |
 | `Assets/Scripts/MainMenu.cs` / `PauseMenu.cs` | Menu d'accueil / menu pause |
 | `Assets/Scripts/GameSettings.cs` | Réglages enregistrés et appliqués |
 | `Assets/Editor/MenuBuilder.cs` | Construit la scène du menu |
+
+Début de partie : l'image arrive par un fondu depuis le noir, voir [Fondu de début](Fondu-de-debut).
