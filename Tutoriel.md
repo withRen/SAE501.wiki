@@ -17,12 +17,12 @@
 |---|---|---|
 | 1 | Prendre une planche (grip, un 2e appui la lâche) | une planche est en main |
 | 2 | L'approcher d'une fenêtre et la lâcher : elle se pose toute seule | une nouvelle planche est en place |
-| 3 | Prendre le marteau à la ceinture (à gauche) | marteau en main (ou planche déjà clouée) |
+| 3 | Prendre le marteau posé sur l'établi | marteau en main (ou planche déjà clouée) |
 | 4 | Clouer : chaque clou frappé 3 fois | la planche est clouée |
 | 5 | Barricader les **deux** fenêtres | les 2 fenêtres ont au moins une planche |
 | 6 | Prendre le pistolet à la ceinture (à droite) | pistolet en main |
 | 7 | Tirer 3 fois sur une **cible** posée devant le joueur. Consigne : « RÈGLE : VISEZ LA TÊTE. Un tir dans la tête tue un zombie. » Puis un écran rappelle : tête 1 tir, torse 3 tirs, jambes 5 tirs (vague 1), la tête reste mortelle à toutes les vagues (issue #105) | 3 touches |
-| 8 | Recharger : chargeur à la ceinture (devant), sous la poignée | munitions remontées |
+| 8 | Recharger : chargeur à la ceinture (à gauche), sous la poignée | munitions remontées |
 | 9 | **Allumer les caméras** : attraper le levier du disjoncteur et l'abaisser jusqu'en bas ([levier physique](Cameras-et-disjoncteur)) | `Breaker.On` (étape sautée si déjà allumé) |
 | 10 | Ouvrir une caméra en plein écran, puis la fermer | vue plein écran affichée |
 

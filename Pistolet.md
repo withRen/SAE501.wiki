@@ -119,7 +119,7 @@ Les trois sons sortent de l'arme elle-même. Si un fichier manque, le jeu retomb
 | 2 du bunker (pupitre des caméras, établi) | **toujours** (depuis le 20 octobre ; avant : 1 chance sur 2, donc 1 chance sur 4 de n'en trouver aucun au niveau 1) | pas de `RandomSpawn` |
 | 10 autres | **75 %** en Facile, **50 %** en Normal, **35 %** en Difficile | `RandomSpawn.chance` (0,5) × `GameSettings.MagazineChanceFactor`, `scaledByDifficulty` |
 
-Un chargeur de départ est toujours à la ceinture, et la radio de ravitaillement (PR #131 d'Al Amine) peut en larguer jusqu'à 4 (48 balles).
+Un chargeur de départ est toujours à la [ceinture](Ceinture) (hanche gauche, un chargeur à la fois), et la radio de ravitaillement (PR #131 d'Al Amine) peut en larguer jusqu'à 4 (48 balles).
 
 **Économie de munitions** (Normal) : 24 balles sûres (arme + chargeur de départ) + 24 du bunker + ≈ 60 en moyenne dans la carte (10 × 50 % × 12) + jusqu'à 48 par la radio. Le niveau 1 l'annonce : « Balles rares : la hache et le pied de biche ne s'usent pas » ([Armes de mêlée](Armes-de-melee)).
 

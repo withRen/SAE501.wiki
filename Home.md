@@ -25,6 +25,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Portes](Portes) | Portes sur charnière : tirer pour ouvrir, verrous, barricade, porte forcée |
 | [Planches et clous](Planches-et-clous) | Placement des planches, coups de marteau, clous |
 | [Radio de ravitaillement](Radio-de-ravitaillement) | Bouton rouge au mur : 1 chargeur par vague, livré par le toit |
+| [Ceinture](Ceinture) | Pistolet, lampe et 1 chargeur à la hanche, rayons de rangement ; marteau sur l'établi |
 | [Pistolet](Pistolet) | Tir, sons, rechargement sans perte, chargeurs à ramasser, économie de munitions, suicide |
 | [Armes de mêlée](Armes-de-melee) | Pied-de-biche et hache |
 | [Caméras et disjoncteur](Cameras-et-disjoncteur) | Écrans de surveillance, vision nocturne, disjoncteur |
