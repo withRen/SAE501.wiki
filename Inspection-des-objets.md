@@ -1,10 +1,10 @@
 # Inspection des objets (balles, pile)
 
-Les munitions du pistolet et la charge de la lampe ne s'affichent **que quand le joueur les regarde** : objet en main, penché sur le côté, approché du visage. Le reste du temps, rien ne s'affiche.
+Les munitions du pistolet et la charge de la lampe ne s'affichent **que quand le joueur les regarde** : objet en main, approché du visage et **tourné de côté, canon (ou faisceau) vers la gauche**, comme pour lire le flanc de l'arme. Le reste du temps, rien ne s'affiche.
 
 > État : testé dans l'éditeur Unity (test du geste, capture en mode Play). **Pas testé au casque** : les seuils du geste sont à régler au ressenti.
 
-![Pistolet et lampe penchés près du visage](images/inspection.png)
+![Pistolet et lampe près du visage (capture de test)](images/inspection.png)
 
 ## Ce que voit le joueur
 
@@ -24,7 +24,7 @@ Toutes les conditions en même temps :
 | Objet tenu par une main (pas au holster, pas posé) | `BeltItem.InHand` |
 | Distance objet – yeux | ≤ **50 cm** (`maxDistance`) |
 | Objet devant le regard | dans un cône de **40°** (`maxViewAngle`) |
-| Objet penché sur le côté (rotation autour de son axe avant) | ≥ **35°** (`minTilt`) |
+| Canon ou faisceau pointé vers la **gauche** du regard | à **45°** près (`maxLeftAngle`) |
 | Pas en pause | `PauseMenu.Paused` faux |
 
 Version PC : on ne peut pas pencher un objet à la souris, le panneau est donc visible dès que l'objet est en main.
@@ -40,10 +40,10 @@ Version PC : on ne peut pas pencher un objet à la souris, le panneau est donc v
 
 ## Testé / pas testé
 
-- Testé : le geste sur des positions simulées (droit et près : rien ; penché et près : affiché ; penché mais à 80 cm : rien ; hors du regard : rien). Capture en mode Play : `8 / 12` avec la balle, pile à 3 barres dont la 3e clignote.
-- **Pas testé au casque** : lisibilité à 30-40 cm, confort du geste, seuils. Si le panneau apparaît trop souvent en visant, monter `minTilt` ; s'il est difficile à faire apparaître, baisser `minTilt` ou monter `maxDistance`.
+- Testé : le geste sur des positions simulées (visée vers l'avant : rien ; canon à gauche : affiché, aussi un peu relevé ; canon à droite : rien ; roulé sur son axe : rien ; à 80 cm : rien). Capture en mode Play : `8 / 12` avec la balle, pile à 3 barres dont la 3e clignote.
+- **Pas testé au casque** : lisibilité à 30-40 cm, confort du geste, seuils. S'il apparaît sans le vouloir, baisser `maxLeftAngle` ; s'il est difficile à faire apparaître, monter `maxLeftAngle` ou `maxDistance`.
 
 ## Historique
 
 - Avant : compteur `12/12` toujours visible sur la culasse quand le pistolet était en main ; barre jaune sur la lampe.
-- Journal 118 (2026-10-22) : affichage à l'inspection.
+- Journal 118 (2026-10-22) : affichage à l'inspection ; d'abord en faisant rouler l'objet sur son axe (≥ 35°), puis, à la demande, canon / faisceau tourné vers la gauche.
