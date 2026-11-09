@@ -146,6 +146,23 @@ Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnP
 - Chaque zombie choisit l'ouverture la plus proche **par le chemin réel** à partir de son point de départ.
 - Détail de la carte : [Carte](Carte).
 
+## Escalade des fenêtres (animations Mixamo)
+
+Ce que voit le joueur : le zombie arrive face à la fenêtre (centré sur l'ouverture), pose les mains sur le rebord, se hisse et passe le corps **dans** l'ouverture, bascule et tombe à plat juste derrière le mur, reste un instant au sol, se relève et repart vers le joueur.
+
+- Clips Mixamo ajoutés par Al Amine (PR #146) : *Climbing*, *Falling Flat Impact*, *Zombie Stand Up* (`Assets/Animations/Escalade`), dans les 3 contrôleurs (zombie normal, Cogneur, Coureur ; `ZombieMixamo`).
+- Problème constaté (vidéo du 9 novembre) : ces clips sont faits pour un mur de 2 m (mains à 2,15 m au départ, bassin à 2,8 m à la fin) et la chute commence en l'air (bassin à 1,7 m). Joués sur un rebord de 0,9 m alors que le script soulevait aussi le zombie jusqu'au rebord, les hauteurs s'additionnaient : le zombie passait au-dessus du cadre de la fenêtre (près du plafond, décalé sur le côté), puis tombait de haut. En se relevant, le clip plaçait aussi le bassin 1 m plus loin (saut).
+- Correction (`ZombieWindowClimb`) : le zombie reste au sol au pied du mur, sur une ligne recentrée sur la fenêtre ; après l'Animator (`LateUpdate`), le modèle (`Visual`) est décalé pour que les mains restent sur le rebord pendant les 2/3 du geste et que le bassin suive un trajet qui passe dans l'ouverture ; la chute part du rebord et finit à 0,6 m derrière le mur ; en se relevant, le bassin ne bouge pas à l'horizontale. À la fin, le décalage est reporté sur le zombie (pas de téléportation quand l'agent reprend la main). Seule la 2e partie du clip *Climbing* est jouée (à partir de 45 %, ×1,1 : 1,9 s).
+
+| Valeur | Réglage |
+|---|---|
+| Début du clip Climbing | 45 % (`ZombieMixamo.ClimbStartOffset`) |
+| Vitesse du clip Climbing | ×1,1 (`ClimbClipSpeed`) ; durée `climbTimeAnimated` = 1,9 s |
+| Chute | `dropTimeAnimated` = 0,9 s, au sol à 0,6 m derrière le mur |
+| Se relever | `standUpTime` = 2,6 s (clip ×1,5) |
+
+Testé dans l'éditeur (mode Play, version PC) : 2 fenêtres du bunker × 3 types de zombie. Bassin au plus haut à 1,48–1,53 m pour un rebord à 0,97 m et un haut de fenêtre à 1,99 m (avant : au-dessus du cadre), écart latéral au centre de la fenêtre ≤ 0,36 m, déplacement du bassin quand l'agent reprend la main : 5 cm en 5 images. **Pas testé au casque.**
+
 Test dans l'éditeur (nouvelle carte) : un zombie de l'extérieur marche jusqu'à la fenêtre sud-est, arrache les 3 planches, enjambe la fenêtre et frappe le joueur ; un zombie du couloir droit parcourt les 18 m jusqu'à la porte est.
 
 Test dans l'éditeur (19 octobre 2026, mode Play simulé) : joueur placé à 3 m d'un zombie dans le couloir droit → poursuite puis coups (100 → 40 PV) ; joueur ramené dans le bunker → le zombie le lâche et repart vers la porte est ; zombie bloqué volontairement → mort au bout du délai ; zombie de la cuisine → porte ouest. **Pas testé au casque.**
