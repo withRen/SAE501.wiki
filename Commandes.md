@@ -1,6 +1,7 @@
 # Commandes (manettes Meta Quest 3)
 
 > Dans le jeu : bouton **COMMANDES** du menu d'accueil et du menu pause (voir plus bas).
+> Sans casque (clavier + souris) : voir **[Version PC](Version-PC)** ; la page COMMANDES a un onglet CLAVIER + SOURIS.
 
 ![Schéma des commandes](images/commandes.png)
 
@@ -15,7 +16,7 @@
 
 - Les objets s'attrapent **à portée de main** (pas de rayon) : voir [Mains et prise des objets](Mains-et-prise-des-objets).
 - Écrans de surveillance, disjoncteur, poignées de porte : la main dessus + grip.
-- Dans l'éditeur sans casque : **C** = s'accroupir, **Échap** = menu pause, **espace** = gâchette et saut, **N / K** = étape suivante / passer le tutoriel.
+- Sans casque (éditeur ou build PC), le jeu passe en [Version PC](Version-PC) : ZQSD, souris, E, clic… (menu **SAE501 > Mode de jeu > Casque** pour garder l'ancien clavier de secours de l'éditeur : **C** = s'accroupir, **Échap** = menu pause, **espace** = gâchette et saut, **N / K** = étape suivante / passer le tutoriel).
 - Le schéma ci-dessus date d'avant le retour du saut (20 octobre) : il n'indique pas encore A = sauter.
 
 Commandes relevées dans le code (`VRInput`, `ClickGrab`, `PauseMenu`, `Tutorial`, rig XRI). Schéma généré à partir de ces réglages (fichier `Commandes_Quest3_TheLastEscapor.png`).

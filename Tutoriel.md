@@ -40,9 +40,13 @@ Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est re
 | Fichier | Rôle |
 |---|---|
 | `Assets/Scripts/Tutorial.cs` | Tutoriel (étapes, flèche, cible `TutorialTarget`, chargeur de secours) |
-| `Assets/Scripts/TutorialSkipCross.cs` | Croix « passer le tutoriel » : visée main vide + gâchette (éditeur sans casque : regard + Espace) |
+| `Assets/Scripts/TutorialSkipCross.cs` | Croix « passer le tutoriel » : visée main vide + gâchette (éditeur sans casque : regard + Espace ; [Version PC](Version-PC) : réticule + clic ou E) |
 | `Assets/Scripts/TutorialBoard.cs` | Panneau uGUI d'une étape, posé dans la carte |
 
 ## Panneau « ASTUCES » (PR #132, 20 octobre)
 
 Juste avant « PRÊT ? », un panneau de 8 s (passable comme les autres) explique : maintenir B pour lancer la vague sans attendre la fin de la pause, et, si la radio est dans la scène (`Radio_Ravitaillement`), le bouton rouge de la [Radio de ravitaillement](Radio-de-ravitaillement) (1 chargeur, 1 appel par vague).
+
+## Version PC
+
+En [Version PC](Version-PC), les étapes sont les mêmes, avec des textes aux touches du clavier et de la souris : « visez-la avec le réticule et appuyez sur E » (planche), « visez la planche fantôme… E pour la poser », « visez un clou et cliquez 3 fois », « touche 1 » (pistolet), « clic gauche, clic droit pour viser » (cible), « touche R » (recharger), « maintenez E » (disjoncteur), « E » (écran et fermeture de l'image). Passer le tutoriel : la croix (réticule + clic) ou **K** ; le revoir : **T** au début de la partie.

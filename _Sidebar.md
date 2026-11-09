@@ -8,6 +8,7 @@
 - [Déplacement](Deplacement)
 - [Tutoriel](Tutoriel)
 - [Menus](Menus)
+- [Version PC](Version-PC)
 
 **Le jeu**
 - [Carte](Carte)
