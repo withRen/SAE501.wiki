@@ -135,7 +135,7 @@ Résultat : 224 triangles retirés sur 39 éléments ; copies des maillages dans
 | Élément | Règle | Valeurs |
 |---|---|---|
 | Lianes | Triangles de `Apoc_Vines_And_Moss` à plus de 1 m du sol, sous un trou (carré + 25 cm) : retirés | taches de mousse au sol gardées |
-| Bord cassé | Remplit les coins du carré de 1,2 m ; rayon de l'ouverture = bosses (2, 3, 5 par tour) + dents au hasard | ouverture ~0,7 à 1,3 m ; épaisseur de la dalle (2,697 à 2,797 m) |
+| Bord cassé | Remplit les coins du carré de 1,2 m ; rayon de l'ouverture = bosses (2, 3, 5 par tour) + dents au hasard | ouverture ~0,9 à 1,15 m (rayon de base 95 % du demi-côté, minimum 75 %) ; épaisseur de la dalle (2,697 à 2,797 m) |
 | Caisse de la radio | Le bord reste à au moins 36 cm du point de chute | `CrateClear` |
 | Auréole | Anneau transparent 4 mm sous le plafond, texture de bruit (suie) | opaque près du bord, nulle à 15-45 cm |
 | Gravats | 9 éclats (8 triangles) par trou, posés seulement sur le sol | 4 à 18 cm |
