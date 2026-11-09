@@ -103,3 +103,7 @@ Le joueur ne voit plus de textures qui « clignotent » ou se mélangent sur les
 | `Tools/blender/make_hedge_texture.py`, `Tools/blender/textures/` | Texture répétable de la haie et des sapins |
 | `Assets/Room/` | Carte importée (FBX, matériaux, textures, `map_meta.json`) |
 | `Assets/Editor/RoomImport.cs` / `RoomBuilder.cs` / `NavBuilder.cs` | Import, construction de la scène, NavMesh |
+
+## Objets retirés (9 novembre 2026)
+
+À la demande de Rahim (journal 136) : le tabouret haut près du poêle (`Bunker_Stove_Stool_01`) et la desserte verte sous la fenêtre sud-est (`Bunker_ToolCart`, avec sa marmite `Bunker_Stove_Pot`) sont retirés par `RoomBuilder` (liste des objets supprimés à l'import). NavMesh et éclairage recuits ; le passage des zombies par la fenêtre sud-est n'est plus gêné.
