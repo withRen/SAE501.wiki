@@ -123,3 +123,24 @@ Résultat : 224 triangles retirés sur 39 éléments ; copies des maillages dans
 ## Objets retirés (9 novembre 2026)
 
 À la demande de Rahim (journal 136) : le tabouret haut près du poêle (`Bunker_Stove_Stool_01`) et la desserte verte sous la fenêtre sud-est (`Bunker_ToolCart`, avec sa marmite `Bunker_Stove_Pot`) sont retirés par `RoomBuilder` (liste des objets supprimés à l'import). NavMesh et éclairage recuits ; le passage des zombies par la fenêtre sud-est n'est plus gêné.
+
+## Trous du toit (bord cassé)
+
+![Trou du toit au-dessus de l'établi : bord de béton cassé](images/trou_toit.jpg)
+
+**Ce que voit le joueur** : les deux trous du toit du bunker (au-dessus des lits et de l'établi) ne sont plus des carrés nets. L'ouverture est irrégulière, avec une arête de béton ébréchée, l'enduit tombé autour, une auréole noircie sous le plafond et quelques gravats au sol. Les lianes qui pendaient du trou (prises pour des tiges) sont retirées.
+
+**Comment ça marche** : `Assets/Editor/TrousToit.cs`, appelé par `RoomBuilder` après les collisions (le FBX n'est pas modifié).
+
+| Élément | Règle | Valeurs |
+|---|---|---|
+| Lianes | Triangles de `Apoc_Vines_And_Moss` à plus de 1 m du sol, sous un trou (carré + 25 cm) : retirés | taches de mousse au sol gardées |
+| Bord cassé | Remplit les coins du carré de 1,2 m ; rayon de l'ouverture = bosses (2, 3, 5 par tour) + dents au hasard | ouverture ~0,7 à 1,3 m ; épaisseur de la dalle (2,697 à 2,797 m) |
+| Caisse de la radio | Le bord reste à au moins 36 cm du point de chute | `CrateClear` |
+| Auréole | Anneau transparent 4 mm sous le plafond, texture de bruit (suie) | opaque près du bord, nulle à 15-45 cm |
+| Gravats | 9 éclats (8 triangles) par trou, posés seulement sur le sol | 4 à 18 cm |
+| Poussière | Zone d'émission réduite pour rester dans l'ouverture | 0,75 x 0,75 m |
+
+Coût : ~800 triangles de bord et ~330 d'auréole par trou, 1 matériau opaque (`Beton_Casse`) et 1 transparent (`Aureole_Suie`). **Aucune collision** : NavMesh, zombies du toit et caisse ne changent pas. Fichiers générés : `Assets/Generated/TrousToit`.
+
+**Testé** : captures dans l'éditeur avant/après, jeu de la caisse et lancer de boîte sur sa descente, liens NavMesh et poussière des deux trous présents. **Non testé** : chute réelle d'un zombie ou d'une caisse en mode Play, rendu au casque.
