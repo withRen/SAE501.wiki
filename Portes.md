@@ -19,4 +19,18 @@ Aspect : porte à 4 panneaux en bois peint écaillé, comme les portes du fichie
 - **Barricader** (portes du bunker) : tant qu'une planche est posée sur l'ouverture, la porte ne s'ouvre plus.
 - **Zombies** : une porte fermée découpe le NavMesh ; un zombie qui arrive devant la **frappe** et elle cède au bout de **3 coups**.
 
-Fichiers : `Assets/Textures/Porte/` (texture), `Assets/Scripts/HingedDoor.cs` (porte), `ZoneGate.cs` (verrou par niveau), `WaveManager.cs` (déverrouillage en fin de vague, son), `Opening.cs` (planches de l'ouverture) ; construites par `RoomBuilder.Gate()`.
+Fichiers : `Assets/Textures/Porte/` (texture), `Assets/Shaders/WorldText.shader` (panneaux), `Assets/Scripts/HingedDoor.cs` (porte), `ZoneGate.cs` (verrou par niveau), `WaveManager.cs` (déverrouillage en fin de vague, son), `Opening.cs` (planches de l'ouverture) ; construites par `RoomBuilder.Gate()`.
+
+## Panneaux des portes (9 novembre 2026)
+
+Journal 147. Le panneau rouge « VERROUILLÉ » (zone, contenu, vague d'ouverture) ne se voit plus à travers les murs, et il n'apparaît que quand le joueur s'approche de la porte.
+
+| Règle | Valeur |
+|---|---|
+| Caché par les murs, portes, meubles | oui (test de profondeur normal) |
+| Texte plein jusqu'à | 3,5 m de la caméra |
+| Invisible au-delà de | 5 m (fondu entre les deux) |
+
+Comment : avant, les textes utilisaient le matériau par défaut de la police (`GUI/Text Shader`), dessiné sans test de profondeur dans URP. Ils utilisent maintenant le shader `SAE501/WorldText` (matériau `Assets/Resources/WorldText.mat`) : le fondu est calculé dans le shader, sans script par image ni raycast (le moins coûteux sur Quest 3), en VR comme sur PC. Même matériau pour l'état du générateur et l'affichage de la radio. `WorldTextMaterial.cs` recopie la texture de la police quand Unity la reconstruit. Réglages : `_FadeNear` et `_FadeFar` dans `RoomBuilder.WorldTextMat()`.
+
+**Testé** : captures dans l'éditeur (lisible à 1,6 m, estompé à 4,2 m, invisible à 6 m et derrière la porte). **Non testé** au casque.

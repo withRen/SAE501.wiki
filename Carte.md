@@ -88,6 +88,21 @@ Le joueur ne voit plus de textures qui « clignotent » ou se mélangent sur les
 
 **Non testé** au casque. **Limite** : la détection ne voit que les faces planes exactement superposées ; deux objets qui se traversent franchement doivent être corrigés dans Blender.
 
+## Murs qui entrent les uns dans les autres (9 novembre 2026)
+
+Journal 148. Le joueur ne voit plus de bande tachée qui clignote à côté du disjoncteur du bunker (de chaque côté de la porte vers le couloir droit), ni sous les portes et aux angles des murs.
+
+| Problème | Cause | Correction (automatique à la construction) |
+|---|---|---|
+| Bande de 15 cm qui clignote près des portes du bunker | les murs du couloir droit traversent le mur est du bunker : leur face d'about est dans le plan du papier peint | `MursSuperposes.cs` retire la face recouverte |
+| Seuils, angles des murs, plinthes, lambris, corniches | deux planchers sous la porte, murs d'angle qui se recouvrent | idem |
+
+Règle : pour la **structure fixe** seulement (noms contenant `Wall`, `Floor`, `Ceiling`, `Trim`, `Cornice`, `Wainscot`, `Frame`, `Backsplash`, sauf `_LOD`, `Exterior`, `Apoc_`), un triangle aligné sur les axes **entièrement recouvert** par une face d'un **autre** objet, dans le même plan (à 2 mm près) et tourné du même côté, est retiré. Si deux faces identiques se recouvrent, une seule part. La surface visible ne change pas, seuls les doublons disparaissent. Les objets qu'on peut déplacer ou prendre ne sont jamais touchés (ils laisseraient un trou en bougeant).
+
+Résultat : 224 triangles retirés sur 39 éléments ; copies des maillages dans `Assets/Generated/Recouvrements/` (le FBX n'est pas modifié). Appelé par `RoomBuilder` avant la création des collisions.
+
+**Testé** : captures dans l'éditeur avant/après (mur du disjoncteur), jonctions du couloir, du stockage, de la cuisine et de la porte du couloir sans trou. **Non testé** au casque. **Limites** : restent quelques carrés de 2 à 3 cm aux angles de plinthes et de corniches (recouvrement partiel, même matériau) ; le bureau de commande chevauche le bureau de surveillance (mobilier, non traité).
+
 ## Mettre à jour la carte
 
 1. Garder les **noms** des objets utilisés par le jeu (`Bunker_PlankSlot_*`, `Plank_*`, `CCTV_Screen_0X_*`, `Bunker_PowerBox_East`, `Generator_Switch`…).
@@ -103,6 +118,7 @@ Le joueur ne voit plus de textures qui « clignotent » ou se mélangent sur les
 | `Tools/blender/make_hedge_texture.py`, `Tools/blender/textures/` | Texture répétable de la haie et des sapins |
 | `Assets/Room/` | Carte importée (FBX, matériaux, textures, `map_meta.json`) |
 | `Assets/Editor/RoomImport.cs` / `RoomBuilder.cs` / `NavBuilder.cs` | Import, construction de la scène, NavMesh |
+| `Assets/Editor/MursSuperposes.cs` | Faces de murs superposées retirées (z-fighting) |
 
 ## Objets retirés (9 novembre 2026)
 
