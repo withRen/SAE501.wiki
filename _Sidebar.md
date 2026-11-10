@@ -14,6 +14,7 @@
 - [Carte](Carte)
 - [Niveaux et vagues](Niveaux-et-vagues)
 - [Mode survie](Mode-survie)
+- [Multijoueur](Multijoueur)
 - [Zombies](Zombies)
 - [Portes](Portes)
 - [Planches et clous](Planches-et-clous)
