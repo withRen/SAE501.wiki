@@ -144,3 +144,21 @@ Résultat : 224 triangles retirés sur 39 éléments ; copies des maillages dans
 Coût : ~800 triangles de bord et ~330 d'auréole par trou, 1 matériau opaque (`Beton_Casse`) et 1 transparent (`Aureole_Suie`). **Aucune collision** : NavMesh, zombies du toit et caisse ne changent pas. Fichiers générés : `Assets/Generated/TrousToit`.
 
 **Testé** : captures dans l'éditeur avant/après, jeu de la caisse et lancer de boîte sur sa descente, liens NavMesh et poussière des deux trous présents. **Non testé** : chute réelle d'un zombie ou d'une caisse en mode Play, rendu au casque.
+
+## Portail du jardin (fer forgé vieilli)
+
+![Portail de sortie du jardin](images/portail_fer.jpg)
+
+**Ce que voit le joueur** : le portail de sortie du jardin n'est plus un noir uni. C'est du fer forgé peint en noir, satiné, avec des éclats de peinture rouillés, des coulures de rouille sous les éclats, et de la terre et de la mousse au pied.
+
+**Comment ça marche**
+
+| Étape | Fichier | Détail |
+|---|---|---|
+| Textures | `Tools/textures/generer_portail.py` | Albedo, normal, métal/lissé 1024 à partir de `rust_coarse_01` (Poly Haven, CC0) ; usure qui dépend de la hauteur (plus de rouille sous 55 cm) |
+| UV et matériau | `Assets/Editor/PortailFer.cs` (appelé par `RoomBuilder`) | UV refaites par projection sur les faces : u = 1 m de largeur, v = hauteur du battant (2,9 m) ; matériau `Portail_Fer` (URP/Lit) |
+| Quest | `TexturesUsure` (réglages d'import) | ASTC 6x6, mipmaps, 1024 max |
+
+Coût : même nombre de triangles, un matériau de plus. Le cadenas garde son matériau.
+
+**Testé** : captures dans l'éditeur. **Non testé** au casque. Pour régénérer : `python3 -I Tools/textures/generer_portail.py ~/Downloads/polyhaven_textures_v2 Assets/Room/Textures/Usure` puis **SAE501 → Build VR Scene**.
