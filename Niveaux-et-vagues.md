@@ -21,7 +21,7 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 
 0. **Tutoriel** (première partie seulement) : les vagues attendent qu'il soit fini, voir [Tutoriel](Tutoriel).
 1. **Départ :** le **son de lancement** de la partie (`Assets/Audio/Game/Lancement_Partie.mp3`, 5,8 s, non spatialisé, volume 90 %) joue dès que la scène démarre, par-dessus la musique. Puis 15 s pour se préparer (texte « Préparez-vous… »). Toutes les portes sont verrouillées.
-2. **Vague :** une **alarme** à deux tons retentit (2,4 s, entendue partout, même hors du bunker) et l'annonce s'affiche sur l'**écran du bunker** (niveau, objectif) ; les zombies apparaissent à l'intervalle prévu aux points autorisés, chacun à un point **tiré au sort avec un poids** (voir plus bas, issue #123).
+2. **Vague :** le son de début de vague retentit (voir plus bas ; l'alarme à deux tons a été retirée le 10 novembre) et l'annonce s'affiche sur l'**écran du bunker** (niveau, objectif) ; les zombies apparaissent à l'intervalle prévu aux points autorisés, chacun à un point **tiré au sort avec un poids** (voir plus bas, issue #123).
 3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le joueur **récupère 50 PV** (sans dépasser 100, annonce « +50 PV »). Le quota de régénération de vie du joueur est remis à zéro. **Au même instant, les portes du niveau suivant se déverrouillent** avec un son de porte (voir [Portes de zone](#portes-de-zone)) : le joueur a toute la pause pour aller chercher ce qu'il y a dedans.
 4. **Niveau suivant :** les zombies passent au niveau supérieur.
 5. **Niveau 4 :** pas de fin de vague. L'annonce dit où aller et quoi faire : « Le GÉNÉRATEUR est ouvert : porte ouest, couloir gauche, tout au bout après la cuisine. Abaissez son levier, tenez 5 s. » (issue #107)
@@ -78,7 +78,7 @@ Au démarrage de la scène (donc aussi après une défaite ou une victoire, qui 
 
 - Script `WaveTitle` (créé par `WaveManager`, appelé dans `StartLevel`) : texte collé à la tête à 1,2 m, dessiné par-dessus le décor (jamais caché par un mur). Réglages : `fadeIn`, `hold`, `fadeOut`, `distance`, `color`, `volume`.
 - Son : `Assets/Resources/Audio/Vague_Debut.ogg` ; police : Nosifer (OFL, usage commercial permis), rouge sang avec une ombre noire. Voir [Crédits des sons et polices](Credits-des-sons).
-- L'alarme de début de vague et l'annonce sur l'écran du bunker sont toujours là.
+- L'annonce sur l'écran du bunker est toujours là ; l'alarme de début de vague a été retirée (10 novembre), seul le son de « VAGUE N » reste.
 - Testé dans l'éditeur (capture). **Pas testé au casque** (taille et confort du texte collé à la vue).
 
 ## Écran d'annonces (issue #102)
@@ -86,7 +86,7 @@ Au démarrage de la scène (donc aussi après une défaite ou une victoire, qui 
 Plus aucun texte ne suit le regard. Annonces et état sont affichés sur un **écran fixe** (2 × 0,8 m, fond vert sombre) au **mur sud du bunker**, au-dessus du râtelier à planches, entre les deux fenêtres : face au joueur au départ.
 - **Annonce** (8 s, avec fondu, ambre) : début de niveau, fin de vague (+ zones ouvertes et leur contenu), victoire.
 - **État** (en bas de l'écran) : « Niveau 2/4 · zombies : 3 » ; pendant la pause : « prochaine vague dans 30 s : réparez ! ».
-- Hors du bunker, on n'a que l'alarme : l'écran n'est lisible que du bunker (choix de l'IA, un seul écran).
+- Hors du bunker, on n'a que le son de début de vague : l'écran n'est lisible que du bunker (choix de l'IA, un seul écran).
 
 ![Écran d'annonces au niveau 4](images/ecran_annonces_niveau4.png)
 
@@ -98,7 +98,7 @@ Plus aucun texte ne suit le regard. Annonces et état sont affichés sur un **é
 | `Assets/Scripts/ZoneGate.cs` | Porte verrouillée : blocage, panneau (avec le contenu de la zone), ouverture selon le niveau |
 | `Assets/Scripts/Generator.cs` | Objectif : levier à tenir en bas, jauge, victoire |
 | `Assets/Scripts/Lever.cs` | Levier physique (générateur, disjoncteur) |
-| `Assets/Scripts/ProcAudio.cs` | Alarme de début de vague (`Alarm`) |
+| `Assets/Scripts/ProcAudio.cs` | Alarme à deux tons (`Alarm`), jouée seulement au déblocage du générateur (plus au début des vagues) |
 | `Assets/Scripts/ZombieSpawner.cs` | Fait apparaître un zombie à un point donné, avec le niveau courant |
 | `Assets/Scripts/ZombieLevels.cs` | PV et dégâts des zombies par niveau |
 | `Assets/Editor/RoomBuilder.cs` | `BuildGatesAndGenerator` : crée les portes (avec leur contenu) et le levier du générateur ; `BuildAnnouncementScreen` : l'écran ; `BuildZombieSetup` : ajoute le `WaveManager` |
