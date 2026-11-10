@@ -15,6 +15,7 @@
 - [Niveaux et vagues](Niveaux-et-vagues)
 - [Mode survie](Mode-survie)
 - [Multijoueur](Multijoueur)
+- [Personnages](Personnages)
 - [Zombies](Zombies)
 - [Portes](Portes)
 - [Planches et clous](Planches-et-clous)

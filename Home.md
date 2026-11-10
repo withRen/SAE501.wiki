@@ -22,6 +22,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Carte](Carte) | Carte `Finalefinale` (jardin PolyHaven), plans (dessus, 3/4), zones, ouvertures, NavMesh, mise à jour |
 | [Mode survie](Mode-survie) | Vagues infinies : choix dans le menu SOLO, courbe de difficulté, record |
 | [Multijoueur](Multijoueur) | Coop en réseau local (branche `feature/multijoueur`) : héberger, rejoindre, lobby PRÊT, scores d'équipe et par joueur |
+| [Personnages](Personnages) | Corps des joueurs en multijoueur : 4 tenues, bras et mains qui suivent le joueur, objet tenu, choix dans le lobby |
 | [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, courbe de difficulté, générateur (objectif) |
 | [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |
 | [Portes](Portes) | Portes sur charnière : tirer pour ouvrir, verrous, barricade, porte forcée |
