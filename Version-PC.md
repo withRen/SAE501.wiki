@@ -78,6 +78,8 @@ La page **COMMANDES** des [menus](Menus) a deux onglets : MANETTES et **CLAVIER 
 | Sensibilité de la souris | PARAMÈTRES > SOURIS ET AFFICHAGE (version PC) | ×0,5 · ×0,75 · **×1** · ×1,25 · ×1,5 · ×2 |
 | Souris inversée | idem | **NON** · OUI |
 | Champ de vision (vertical) | idem | 60° · **70°** · 80° · 90° |
+| VSync | idem | NON · **OUI** |
+| Limite FPS | idem (grisée si VSync = OUI) | **SANS** · 60 · 72 · 90 · 144 · 240 |
 | Visée au pistolet | code (`DesktopPlayer`) | champ de vision × 0,8 |
 | Portée d'interaction | `DesktopPlayer.reach` | 2,2 m |
 | Vitesse de marche | celle du rig XRI (`ContinuousMoveProvider`) | 2,5 m/s (moitié accroupi) |
@@ -85,13 +87,24 @@ La page **COMMANDES** des [menus](Menus) a deux onglets : MANETTES et **CLAVIER 
 
 Au casque, la section « CONFORT VR » reste à sa place ; ces réglages n'y apparaissent pas. Téléportation et bords sombres sont ignorés en version PC.
 
+### Images par seconde (VSync et limite FPS)
+
+![VSync et limite FPS dans les paramètres (version PC)](images/pc_vsync_fps.png)
+
+On a gardé ce que Unity propose de base, sans module en plus :
+
+- **VSync = OUI** : `QualitySettings.vSyncCount = 1`. Le jeu suit la fréquence de l'écran (60, 144, 240 Hz…), sans déchirement de l'image. Unity **ignore** alors `Application.targetFrameRate` : la ligne Limite FPS est grisée (on ne peut pas cliquer dessus).
+- **VSync = NON** : `vSyncCount = 0` et `Application.targetFrameRate` = la limite choisie (60, 72, 90, 144 ou 240), ou -1 pour **SANS** limite. 240 et non 244 : 240 Hz est la fréquence réelle des écrans rapides.
+- Les deux réglages sont enregistrés (`PlayerPrefs` `sae501.vsync`, `sae501.fpscap`) et appliqués à chaque scène chargée et dès qu'on clique (`GameSettings.ApplyFrameRate`).
+- **Au casque** (Quest, ou PC avec casque) : rien n'est appliqué et les lignes n'apparaissent pas. C'est le runtime XR (OpenXR / Meta) qui cadence l'image sur l'écran du casque (72 Hz sur le Quest, objectif de la SAÉ) et il ignore VSync et `targetFrameRate`. Un choix 72 / 90 / 120 Hz au casque serait possible avec le SDK Meta, mais il n'a pas été ajouté : au-dessus de 72 Hz, le Quest 3 risque de ne plus tenir la cadence avec la scène actuelle.
+
 ## Fichiers
 
 - `Assets/Scripts/Desktop/DesktopMode.cs` : choix de la version, ajout du joueur PC à chaque scène, `DesktopMode.Text`.
 - `Assets/Scripts/Desktop/DesktopPlayer.cs` : caméra, déplacement, interactions, placement des mains et des objets.
 - `Assets/Scripts/Desktop/DesktopHud.cs` : réticule, aide, munitions, aide F1.
 - `Assets/Editor/DesktopModeMenu.cs` : menus SAE501 > Mode de jeu, Jouer en version PC.
-- Cas « version PC » dans le code partagé (aucun effet au casque) : `Pistol` (tir depuis le centre de l'écran), `VRInput` (clic gauche, B), `Crouch` (Ctrl), `MenuPointer` (souris), `TutorialSkipCross` (réticule + clic), `InteractableOutline` (objet visé), `InspectHud` (touche V), `ClickGrab`, `GameSettings` (souris, champ de vision, pas de téléportation), `AmberMenu` / `AmberMenuControls` (réglages, onglet clavier), `Tutorial`, `TutorialBoard`, `GameOverUI`, `MainMenu`, `PauseMenu` (textes).
+- Cas « version PC » dans le code partagé (aucun effet au casque) : `Pistol` (tir depuis le centre de l'écran), `VRInput` (clic gauche, B), `Crouch` (Ctrl), `MenuPointer` (souris), `TutorialSkipCross` (réticule + clic), `InteractableOutline` (objet visé), `InspectHud` (touche V), `ClickGrab`, `GameSettings` (souris, champ de vision, VSync et limite FPS, pas de téléportation), `AmberMenu` / `AmberMenuControls` (réglages, onglet clavier), `Tutorial`, `TutorialBoard`, `GameOverUI`, `MainMenu`, `PauseMenu` (textes).
 
 ## Ce qui est testé (éditeur, mode Play, sans casque)
 
@@ -111,6 +124,7 @@ Scénario automatique en mode Play, version PC forcée, scène MainScene pendant
 - **Au casque** : rien n'a été essayé au casque après ce changement. Le code VR n'est pas modifié (seulement des cas « si version PC »), mais la détection automatique du casque (Link / Air Link sur PC) n'a pas été vérifiée avec un vrai casque.
 - Une vraie partie complète au clavier (vagues de zombies, mort, victoire) n'a pas été jouée à la main ; les touches ont été simulées par script.
 - Build Windows / macOS : non fait (seul le mode Play de l'éditeur a été testé).
+- VSync et limite FPS (11 novembre 2026) : seule la page a été vérifiée (capture de l'éditeur, hors mode Play). L'effet réel sur le nombre d'images par seconde n'a pas été mesuré dans un build Windows ; dans l'éditeur, la vue Game a son propre réglage VSync.
 
 ## Limites connues
 

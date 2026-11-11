@@ -32,7 +32,7 @@ Les trois menus partagent le même style (panneau ambre « BUNKER-OS », gros bo
 | | **RECENTRER** (bouton en bas à droite, à côté de RETOUR) | — | — |
 | JEU | **Difficulté** | FACILE / NORMAL / DIFFICILE | normal |
 
-En [Version PC](Version-PC), la section CONFORT VR est remplacée par **SOURIS ET AFFICHAGE** : **Sensibilité** (×0,5 à ×2, défaut ×1), **Souris inversée** (NON / OUI), **Champ de vision** (60° à 90°, défaut 70°). Les menus se pilotent à la souris (bouton sous le curseur, clic gauche) et la page COMMANDES s'ouvre sur l'onglet CLAVIER + SOURIS.
+En [Version PC](Version-PC), la section CONFORT VR est remplacée par **SOURIS ET AFFICHAGE** : **Sensibilité** (×0,5 à ×2, défaut ×1), **Souris inversée** (NON / OUI), **Champ de vision** (60° à 90°, défaut 70°), **VSync** (NON / OUI, défaut oui) et **Limite FPS** (SANS / 60 / 72 / 90 / 144 / 240, défaut sans ; grisée quand le VSync est actif, voir [Version PC](Version-PC#images-par-seconde-vsync-et-limite-fps)). Les lignes de la page sont un peu resserrées en version PC pour garder RETOUR en bas. Les menus se pilotent à la souris (bouton sous le curseur, clic gauche) et la page COMMANDES s'ouvre sur l'onglet CLAVIER + SOURIS.
 
 Difficulté : Facile = ×0,75 zombies, intervalles ×1,25, vitesse ×0,85 ; Difficile = ×1,3 zombies, intervalles ×0,8, vitesse ×1,15. Tous les réglages sont **enregistrés** (`PlayerPrefs`, `GameSettings.cs`).
 
