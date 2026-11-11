@@ -127,6 +127,28 @@ Chaque zombie **crie** : un premier cri dans les 0,5 à 2,5 s après son apparit
 - Portée : plein volume à 2 m, silence à 25 m. Volume et portée réglables par le curseur **Zombies** des [paramètres](Menus).
 - Réglages : composant `ZombieVoice` (`variants`, `volume`, `firstCryDelay`, `pauseBetweenCries`, `maxDistance`, `maxVoicesAtOnce`).
 
+## 3 ter. Impact de balle et pas des zombies
+
+> État : testé dans l'éditeur, hors mode Play (compilation, simulation de l'Animator). **Pas testé en partie ni au casque**, sons validés à l'oreille par le groupe.
+
+**Balle dans un zombie.** Chaque balle de pistolet qui touche un zombie joue un **impact de chair enregistré**, tiré parmi **6 variantes** (jamais deux fois la même de suite, hauteur ±6 %). Un tir à la tête ajoute le craquement d'os. La hache et le pied de biche gardent leur son (`flesh_zombie_hit`).
+
+**Pas.** Le pas est joué **quand le pied touche le sol dans l'animation**, et plus sur un minuteur. Avant, un pas partait toutes les 0,62 s (Rôdeur) alors que son animation ne fait que 2 pas en 4 s : on entendait trois pas pour un pas visible.
+
+| Type | Son | Appuis dans le clip (fraction du cycle) | Hauteur |
+|---|---|---|---|
+| Rôdeur | pas traînants (`Sounds/Pas_Zombie`, 5 variantes) | 0,09 et 0,58 | ±6 % |
+| Cogneur | pas lourds (`Sounds/Pas_Lourd`, 5 variantes) | 0,02 et 0,60 (démarche boiteuse) | plus grave (×0,82 à 0,92) |
+| Coureur | pas lourds | 0,36 et 0,86 | plus aigu (×1,08 à 1,2) |
+
+- Comment : `Zombie.GroundSteps` lit la phase de l'état `Walk` de l'Animator et joue un pas quand elle passe par un appui. La vitesse du clip suit la vitesse du zombie, donc la cadence aussi. Les appuis ont été mesurés dans l'éditeur (hauteur et avancée des pieds sur tout le clip).
+- Aussi sur les **marionnettes** du multijoueur (avant, les autres joueurs n'entendaient aucun pas).
+- **4 pas maximum** dans la même fenêtre de 0,15 s pour tous les zombies ; pas ignorés au-delà de la portée (12 à 16 m) ; priorité audio sous les voix et les impacts.
+- Repli : sans Animator (zombie provisoire), l'ancien minuteur ; sans les fichiers son, les pas synthétiques de `ProcAudio`.
+- Mesuré (simulation de l'Animator, 8 s) : Rôdeur à 0,6 m/s, un pas toutes les ~1,85 s ; Cogneur 1,04 s puis 0,75 s ; Coureur à 1,6 m/s, toutes les 0,50 s. Chaque pas tombe quand le bon pied est au plus bas.
+- Sons Freesound **CC0** : voir [Crédits des sons](Credits-des-sons) et `Tools/sons_cc0/zombies/CREDITS.md`.
+- Fichiers : `Zombie.cs` (`GroundSteps`, `PlayGroundStep`, `HitFeedback`), `ZombieVoice.cs` (`PlayBulletHit`), `ZombieHitbox.cs`.
+
 ## 4. Points de départ et NavMesh
 
 Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnPoints`) regroupe les points de départ des chemins NavMesh. Le prefab **`Assets/Prefabs/Zombie.prefab`** contient le zombie complet (NavMeshAgent **rayon 0,2 m** / hauteur 1,8 m, hitbox, animation). Les deux sont reconstruits par **SAE501 → Zombie** et par « Build VR Scene ».
