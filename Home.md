@@ -22,6 +22,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Carte](Carte) | Carte `Finalefinale` (jardin PolyHaven), plans (dessus, 3/4), zones, ouvertures, NavMesh, mise à jour |
 | [Mode survie](Mode-survie) | Vagues infinies : choix dans le menu SOLO, courbe de difficulté, record |
 | [Multijoueur](Multijoueur) | Coop en réseau local (branche `feature/multijoueur`) : héberger, rejoindre, lobby PRÊT, scores d'équipe et par joueur |
+| [Arènes du duel](Arenes-du-duel) | 3 cartes 1v1 au choix de l'hôte, règles de level design, corrections d'Alvéole 17 |
 | [Personnages](Personnages) | Corps des joueurs en multijoueur : 4 tenues, bras et mains qui suivent le joueur, objet tenu, choix dans le lobby |
 | [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, courbe de difficulté, générateur (objectif) |
 | [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |
@@ -49,6 +50,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 |---|---|
 | [Crédits des sons et polices](Credits-des-sons) | Sources et licences des sons (chuchotement de début de vague) et polices (Nosifer) |
 | [Textures et modèles](Textures-et-modeles) | Sources, auteurs et licences des modèles et textures (clé en fer, lampe torche, bouteilles, piles, Poly Haven) |
+| [Historique des versions](Historique-des-versions) | Ce que contient `main` : fusion de tout le travail le 12 novembre 2026 (portage PC, multijoueur, duel, évasion) |
 | [Build et installation](Build-et-installation) | Build Quest de release (nom, version, icônes), installation de l'APK des Releases sur le casque |
 | [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling, caméras de surveillance |
 

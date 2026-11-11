@@ -7,7 +7,7 @@
 ## Ce que voit le joueur
 
 - **Mort** : le joueur s'effondre (voir [Cinématiques](Cinematiques)), puis fondu au noir (1,2 s), « VOUS ÊTES MORT — Le signal n'a pas été envoyé... » en rouge.
-- **Victoire** : le générateur démarre, la salle se rallume, les zombies tombent ; **4 s plus tard**, fondu au noir, vidéo de fin (voir [Cinématiques](Cinematiques)), puis « VOUS AVEZ ÉCHAPPÉ — Le générateur est en marche. » en ambre.
+- **Victoire** (11 novembre, journaux 176-178) : le générateur ouvre le portail du jardin ; le joueur le franchit, les zombies tombent ; 1,2 s plus tard, fondu au noir et vidéo de fin (voir [Cinématiques](Cinematiques)). À la moitié de la vidéo, le bilan apparaît par-dessus : titre « **VICTOIRE** » (sans sur-titre), sous-titre « Vous avez réussi à vous enfuir. ». Panneau élargi à 1,84 m (avant 1,52 m : le titre débordait), encadré du bilan et boutons élargis d'autant.
 - Sous le titre, le bilan :
 
 ```

@@ -2,6 +2,8 @@
 
 Deux moments mis en scène autour de l'écran de [fin de partie](Fin-de-partie) : le joueur **s'effondre** quand il meurt, et une **vidéo de fin** montre sa fuite quand il gagne en mode Évasion.
 
+> Mise à jour du 11 novembre (journal 176) : la fin d'évasion est intégrée à `feature/multijoueur` (VR et PC), déclenchée par le passage du portail du jardin, avec une **bande-son refaite** à partir des sons du jeu et de sons de grille CC0. La chute à la mort (`PlayerDeathFall`) n'a **pas** été reprise sur cette branche.
+>
 > État : testé dans l'éditeur Unity en mode Play (mort et lancement de la vidéo enregistrés image par image). **Pas testé au casque** : confort de la chute, taille et netteté de l'écran, lecture de la vidéo par le Quest. La bande-son n'a pas été écoutée par l'IA qui l'a générée.
 
 ## Ce que voit le joueur
@@ -21,7 +23,7 @@ Le joueur ne peut plus se déplacer, tourner ni s'accroupir pendant la chute.
 
 ![Les trois plans de la cinématique](images/cinematique-fin-plans.jpg)
 
-Après le démarrage du générateur et le fondu au noir, un **grand écran** s'allume dans le noir, face au joueur, et joue une vidéo de 20 s avec son :
+Après le démarrage du générateur, le **portail du jardin** se déverrouille ; quand le joueur le **franchit**, fondu au noir complet, puis un **grand écran** s'allume dans le noir, face au joueur, et joue une vidéo de 20 s avec son :
 
 | Plan | Durée | Ce qu'on voit |
 |---|---|---|
@@ -29,7 +31,7 @@ Après le démarrage du générateur et le fondu au noir, un **grand écran** s'
 | B, depuis le jardin | 6,5 – 14 s | Derrière les zombies qui frappent la grille fermée, le survivant s'éloigne sur la route et disparaît dans la nuit |
 | C, face à la grille | 14 – 20 s | Gros plan : les zombies tapent contre les barreaux, la grille tremble ; fondu au noir |
 
-Puis l'écran « VOUS AVEZ ÉCHAPPÉ » et le bilan. Une **gâchette** passe la vidéo (après 2 s). En mode survie il n'y a pas de victoire, donc pas de vidéo.
+À la **moitié** de la vidéo (10 s, plan des zombies contre la grille), l'écran « VICTOIRE » et le bilan apparaissent **par-dessus** la vidéo, qui continue derrière puis se fige juste avant son fondu au noir (son éteint en fondu). Une **gâchette** (clic ou espace au PC), après 2 s, fait apparaître le bilan tout de suite (journal 177). En mode survie il n'y a pas de victoire, donc pas de vidéo.
 
 ## Confort en VR
 
@@ -68,15 +70,36 @@ La vidéo est rendue hors du jeu, à partir de la vraie carte (`map_final_final.
 
 1. **Unity** : SAE501 → Cinématique → Exporter les poses pour Blender (`CinematicPoseExport`). Pour chaque modèle (survivant, zombie, cogneur) et chaque clip (sprint, course, marche, coups), Unity recale le clip Mixamo sur le squelette du modèle (avatar Humanoid) et écrit, image par image, la position et la rotation de chaque os. Fichiers dans `Tools/blender/cinematique/` (non versionnés, régénérables).
 2. **Blender** : `Blender -b map_final_final.blend --python Tools/blender/cinematique_fin.py -- <dossier>` importe les modèles FBX du jeu avec leurs textures, rejoue les poses os par os (recalage Unity → Blender vérifié à 0,2 cm près), anime la grille (claque, puis tremble à chaque coup), ajoute deux lampadaires sur la route, trois caméras et les fondus, puis enregistre `cinematique_fin.blend`. Rendu : `Blender -b <dossier>/cinematique_fin.blend -a` (EEVEE, 1920 × 1080, 601 images, ~45 min sur le Mac).
-3. **Son** : `python3 Tools/blender/cinematique_son.py <dossier>` génère `son.wav` (vent, pas, claquement, coups aux instants des secousses de la grille, râles, nappe grave).
-4. **Montage** : `ffmpeg -framerate 30 -i images/f_%04d.png -i son.wav -c:v libx264 -pix_fmt yuv420p -crf 20 -c:a aac CinematiqueFin.mp4`, copié dans `Assets/Resources/Cinematique/`.
+3. **Montage de l'image** : `ffmpeg -framerate 30 -i images/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 CinematiqueFin.mp4`.
+4. **Son** (refait le 11 novembre) : `python3 Tools/blender/cinematique_son.py <video_entree.mp4> <video_sortie.mp4>` mixe la bande-son et remplace la piste audio sans réencoder l'image ; copier le résultat dans `Assets/Resources/Cinematique/`.
+
+### Bande-son (journal 176)
+
+L'ancienne bande-son était synthétisée (bruit filtré, sinusoïdes) et sonnait faux, surtout les coups sur la grille. Elle est remplacée par :
+
+| Moment | Son | Origine |
+|---|---|---|
+| Tout le long | Thème du jeu (`Musique_Menu`), très bas au plan A, plus présent au plan C, éteint avec le fondu | jeu |
+| La horde arrive, puis contre la grille | Râles `Zombie_Voix_1` (5 râles) et `_2`, hauteur et place variées, étouffés de loin au plan A | jeu |
+| 3,6 s : la grille claque | « Gate Close and rattle » | Freesound 494823, CC0 |
+| 5,4 - 20 s : les zombies secouent la grille | « Rattling at an iron gate », 8 passages enchaînés, deux couches décalées | Freesound 274766, CC0 |
+| Corps contre la grille | `flesh_zombie_hit`, étouffé, très bas | jeu |
+
+Niveau : -16 LUFS intégrés, crête limitée à -1,5 dB. Voir [Crédits des sons](Credits-des-sons).
+
+### Le portail du jardin (`EscapeGate`)
+
+Ajouté tout seul au chargement d'une scène qui contient `Garden_ExitGate_Left` (aucune reconstruction de la scène). À l'ouverture (`WaveManager.EscapeOpened`) : le cadenas tombe (cliquetis de grille), 0,7 s plus tard les battants pivotent de 95° vers le jardin en 1,6 s et cognent leurs butées (claquement), la lampe au-dessus du portail passe au vert et pulse. Les battants et le cadenas ne doivent pas être « Batching Static » : `PortailFer` retire ce drapeau. En multijoueur, l'hôte ouvre le portail pour tous ; un client qui le franchit prévient l'hôte, qui déclare la victoire.
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
 | `Assets/Scripts/PlayerDeathFall.cs` | Animation de mort |
-| `Assets/Scripts/EscapeVideo.cs` | Lecture de la vidéo de fin |
+| `Assets/Scripts/EscapeVideo.cs` | Lecture de la vidéo de fin (VR et PC : HUD du PC masqué, musique coupée en fondu) |
+| `Assets/Scripts/EscapeGate.cs` | Portail du jardin : ouverture, passage = victoire |
+| `Assets/Scripts/WaveManager.cs` | Phase `Escape` (générateur activé), `PlayerEscaped` (victoire) |
+| `Tools/sons_cc0/` | Sons de grille CC0 et leurs crédits |
 | `Assets/Scripts/GameOverUI.cs` | Enchaîne mort ou vidéo, puis bilan |
 | `Assets/Scripts/ProcAudio.cs` | Battement de cœur |
 | `Assets/Resources/Cinematique/CinematiqueFin.mp4` | La vidéo (20 s, 10 Mo, Git LFS) |

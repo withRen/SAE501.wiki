@@ -15,6 +15,7 @@
 - [Niveaux et vagues](Niveaux-et-vagues)
 - [Mode survie](Mode-survie)
 - [Multijoueur](Multijoueur)
+- [Arènes du duel](Arenes-du-duel)
 - [Personnages](Personnages)
 - [Zombies](Zombies)
 - [Portes](Portes)
@@ -36,6 +37,7 @@
 - [Cinématiques](Cinematiques)
 
 **Technique**
+- [Historique des versions](Historique-des-versions)
 - [Build et installation](Build-et-installation)
 - [Optimisations](Optimisations)
 - [Textures et modèles](Textures-et-modeles)

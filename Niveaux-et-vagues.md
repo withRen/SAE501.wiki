@@ -25,7 +25,8 @@ Les PV et dégâts des zombies viennent de [Zombies](Zombies). La tête reste un
 3. **Fin de vague :** quand tous les zombies du niveau sont apparus **et morts**, une **pause de 35 s** permet de réparer les barricades (voir [Planches et clous](Planches-et-clous)). Le joueur **récupère 50 PV** (sans dépasser 100, annonce « +50 PV »). Le quota de régénération de vie du joueur est remis à zéro. **Au même instant, les portes du niveau suivant se déverrouillent** avec un son de porte (voir [Portes de zone](#portes-de-zone)) : le joueur a toute la pause pour aller chercher ce qu'il y a dedans.
 4. **Niveau suivant :** les zombies passent au niveau supérieur.
 5. **Niveau 4 :** pas de fin de vague. L'annonce dit où aller et quoi faire : « Le GÉNÉRATEUR est ouvert : porte ouest, couloir gauche, tout au bout après la cuisine. Abaissez son levier, tenez 5 s. » (issue #107)
-6. **Victoire :** les zombies restants tombent, « GÉNÉRATEUR ACTIVÉ — Vous avez échappé ! », puis l'écran de fin avec le bilan ([Fin de partie](Fin-de-partie)).
+6. **Évasion (11 novembre) :** le générateur activé **ouvre le portail du jardin** (cadenas qui tombe, battants qui s'ouvrent, lampe verte : voir [Cinématiques](Cinematiques)). Annonce « GÉNÉRATEUR ACTIVÉ — Le PORTAIL DU JARDIN s'ouvre : FUYEZ PAR LÀ ! » ; les renforts continuent et les zombies traquent toujours le joueur.
+7. **Victoire :** quand le joueur **franchit le portail** (tête à 0,9 m au-delà de la grille, côté route), les zombies restants tombent, « VICTOIRE — Vous avez réussi à vous enfuir. », puis la cinématique de fin et l'écran de fin avec le bilan ([Fin de partie](Fin-de-partie)).
 7. **Défaite :** si le joueur meurt, voir [Vignettage de dégâts](Vignettage-de-degats) et [Fin de partie](Fin-de-partie) : mort au niveau 1, la partie recommence ; mort au niveau 2 ou plus, elle **reprend au début du niveau atteint** (issue #121).
 
 ## Portes de zone
@@ -57,7 +58,7 @@ Ce sont les points d'apparition autorisés par niveau qui empêchent les zombies
 - Salle Générateur, au bout du couloir gauche, déverrouillée à la **fin de la vague 3** (le levier, lui, reste bloqué jusqu'au niveau 4).
 - Avant le niveau 4, le panneau affiche « HORS SERVICE ».
 - **Levier physique à ressort** (issue #111, `Lever`) : attraper la boule rouge (grip) et **abaisser la main** : le levier suit. Il faut le **tenir en bas 5 s**. Lâché, il remonte tout seul et la jauge **redescend** (à moitié de la vitesse de montée). Avant le niveau 4, il est bloqué en haut. Le panneau affiche « ABAISSEZ LE LEVIER et tenez-le en bas 5 s », puis « DÉMARRAGE… x % », et la boule passe du rouge à l'orange.
-- À 100 % : le levier reste en bas, la boule devient verte, la lumière de la salle se rallume en chaud, un ronronnement de moteur démarre et la victoire est déclenchée.
+- À 100 % : le levier reste en bas, la boule devient verte, la lumière de la salle se rallume en chaud, un ronronnement de moteur démarre et le portail du jardin s'ouvre (la victoire vient ensuite, au passage du portail).
 - Il faut donc tenir le levier **pendant que les zombies arrivent** : à vous de barricader avant.
 
 ## Son de lancement
