@@ -22,6 +22,21 @@ Le pack ne fournit que les animations attente / marche / course. Un joueur n'a q
 | Pieds | jamais sous le sol : accroupi, les genoux plient |
 | Taille | personnage mis à l'échelle de la taille debout du joueur (85 à 112 %) |
 
+### Arme à feu tenue à la 3e personne (joueur en version PC)
+
+En version PC, l'arme est placée comme une arme « vue FPS », collée à la caméra du joueur. Vu par l'autre joueur, le bras se repliait vers le visage et l'arme flottait. Quand un joueur PC tient une arme à feu (pistolet, AK74, sniper) dans la main droite, `PlayerAvatar.HoldGun` ignore donc ses mains suivies et tient l'arme comme un personnage de jeu de tir vu à la 3e personne :
+
+| Élément | Règle | Réglage (Inspector) |
+|---|---|---|
+| Arme | devant l'épaule droite, canon dans l'axe du regard | `rifleGrip` (-0,04 ; -0,06 ; 0,15 m), `pistolGrip` (-0,16 ; -0,06 ; 0,46 m) |
+| Fusil ou pistolet | fusil si la poignée est à plus de 40 cm de la bouche du canon | — |
+| Main droite | sur la poignée | `rightGripRot` |
+| Main gauche | sur le garde-main (fusil, au plus 60 % du canon) ou autour de la main droite (pistolet) | `leftRifleOffset`, `leftRifleRot`, `leftPistolOffset`, `leftPistolRot` |
+| Buste | se tourne vers la visée, la colonne prend 60 % du tangage du regard (haut / bas, ±70°) | `spineShare`, `aimTurnSpeed` |
+| Chargeur (rechargement) | posé sur la main gauche | — |
+
+Le casque du joueur envoie un drapeau `desktop` avec sa pose (`NetPlayer`) ; au casque VR, le personnage suit toujours les vraies manettes.
+
 Objet tenu : les objets ne sont pas partagés entre les casques. Le casque du joueur envoie le nom de l'objet tenu et sa pose dans la main ; les autres affichent une copie visuelle de l'objet du même nom de leur propre scène.
 
 ## Fichiers
@@ -36,12 +51,13 @@ Objet tenu : les objets ne sont pas partagés entre les casques. Le casque du jo
 
 ## Testé / pas testé
 
-**Testé** : compilation ; poses rendues en image pour les 4 tenues (pistolet tenu à deux mains, accroupi) ; lobby en mode Play dans l'éditeur (boutons, aperçu, tenue sur la ligne du joueur).
+**Testé** : compilation ; tenue à la 3e personne d'un joueur PC rendue en image dans Alvéole 17 (AK74 et pistolet, visée droite, vers le haut, vers le bas) ; poses rendues en image pour les 4 tenues (pistolet tenu à deux mains, accroupi) ; lobby en mode Play dans l'éditeur (boutons, aperçu, tenue sur la ligne du joueur).
 
-**Pas testé** : à 2 joueurs (corps en mouvement, objet tenu dans la main), au casque, coût en images par seconde sur Quest (12 000 à 19 000 triangles par personnage).
+**Pas testé** : tenue à la 3e personne en vraie partie à 2 machines (recul et rechargement non animés sur l'avatar) ; à 2 joueurs (corps en mouvement, objet tenu dans la main), au casque, coût en images par seconde sur Quest (12 000 à 19 000 triangles par personnage).
 
 ## Limites connues
 
+- Marteau, lampe et armes de mêlée d'un joueur PC gardent la tenue « bras vers l'objet vue FPS ».
 - Pas d'animation de saut ni de mort : un joueur à terre devient gris, debout.
 - Les objets animés par os (maillages « skinned ») ne sont pas copiés dans la main.
 - Le pack n'est pas dans le dépôt git pour l'instant (214 Mo) : sans lui, les joueurs gardent l'avatar simple en cubes.
