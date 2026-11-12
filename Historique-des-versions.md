@@ -2,6 +2,17 @@
 
 Cette page explique ce que contient la branche `main` du dépôt, et quand tout le travail y a été rassemblé.
 
+## 12 novembre 2026 (soir) — release v1.0.0
+
+Version finale pour le rendu : [release v1.0.0](https://github.com/withRen/SAE501/releases/tag/v1.0.0), construite depuis `main` (`ba5b1fe`).
+
+- Fusionnés dans `main` : souffle des [armes de mêlée](Armes-de-melee) seulement à l'attaque (#169), retouches de la carte faites à la main par Rahim (caisse et carton du couloir retirés, objets déplacés), version 1.0.0 (code 3).
+- Fichiers de la release : `TheLastEscapor-v1.0.0.apk` (Quest 3) et `TheLastEscapor-v1.0.0-Windows.zip` (version PC), tous deux avec l'icône du jeu (`Assets/Branding`).
+- Rendu Vulkan seul sur Android : voir [Optimisations](Optimisations).
+- `project.yaml` et `AGENTS.md` ne sont plus suivis (fichiers locaux des assistants).
+- Branches poussées sans être fusionnées : `feature/cinematiques`, `feature/musiques-playlist` (anciennes branches restées en local).
+- **Non testé** : l'APK au casque et le `.exe` sur Windows.
+
 ## 12 novembre 2026 — fusion de tout le travail dans `main`
 
 Jusqu'ici, `main` était restée à la version du **22 octobre 2026** (journal 131). Le travail suivant avançait sur deux branches :
