@@ -20,6 +20,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | Page | Contenu |
 |---|---|
 | [Carte](Carte) | Carte `Finalefinale` (jardin PolyHaven), plans (dessus, 3/4), zones, ouvertures, NavMesh, mise à jour |
+| [Raccords du jardin](Raccords-du-jardin) | Écorce des arbres (matériaux inversés), haie hors des piliers du portail, étagère de la cabane hors du mur (#170) |
 | [Mode survie](Mode-survie) | Vagues infinies : choix dans le menu SOLO, courbe de difficulté, record |
 | [Multijoueur](Multijoueur) | Coop en réseau local (branche `feature/multijoueur`) : héberger, rejoindre, lobby PRÊT, scores d'équipe et par joueur |
 | [Kills, mort et spectateur](Kills-mort-et-spectateur) | Retour de kill, écran de mort, chute du personnage, spectateur en coop, nom du joueur (hotfix #155) |

@@ -12,6 +12,7 @@
 
 **Le jeu**
 - [Carte](Carte)
+- [Raccords du jardin](Raccords-du-jardin)
 - [Niveaux et vagues](Niveaux-et-vagues)
 - [Mode survie](Mode-survie)
 - [Multijoueur](Multijoueur)

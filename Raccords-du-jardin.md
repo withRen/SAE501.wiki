@@ -1,0 +1,59 @@
+# Raccords du jardin
+
+Retouches visuelles du jardin demandées par Rahim le 12 novembre 2026 (issue [#170](https://github.com/withRen/SAE501/issues/170), journal des prompts, entrée 227). Trois défauts : l'écorce des arbres trop grande, la haie qui traverse les piliers du portail, et l'étagère de la cabane qui rentre dans le mur à côté de la fenêtre. Voir aussi [Carte](Carte).
+
+Captures prises dans l'éditeur, avec une lampe ajoutée le temps de la photo (la scène est de nuit). À gauche avant, à droite après.
+
+## Ce que voit le joueur
+
+### Écorce des arbres
+
+![Tronc avant / après](images/raccords/arbre_avant_apres.jpg)
+
+L'écorce a maintenant la bonne taille et le bon motif sur tous les arbres du jardin et de la forêt.
+
+**Cause** : la texture n'était pas trop grande, c'était la mauvaise. L'arbre est passé de l'olivier au jacaranda (entrée 175) en remplaçant le fichier FBX sans reconstruire la scène. Dans le nouveau fichier, les sous-maillages sont dans l'ordre feuilles, rameaux, tronc ; les arbres de la scène gardaient l'ordre de l'olivier (feuilles, tronc, rameaux). Le tronc recevait donc la texture des rameaux, prévue pour des brindilles : une seule tuile pour environ 3 m d'écorce.
+
+### Portail du jardin
+
+![Portail vu de la route, avant / après](images/raccords/portail_avant_apres.jpg)
+![Pilier vu du jardin, avant / après](images/raccords/portail_jardin_avant_apres.jpg)
+
+Les piliers en brique sont dégagés : la haie s'arrête contre eux au lieu de les traverser et de déborder dans le passage.
+
+### Cabane : à droite de la fenêtre
+
+![Étagère avant / après](images/raccords/etagere_avant_apres.jpg)
+
+L'étagère est posée contre le lambris au lieu d'entrer dans le mur (le mur coupait son montant).
+
+## Comment ça marche
+
+Script `Assets/Editor/RaccordsJardin.cs`, appelé par `RoomBuilder` juste après [`FeuillageCabane`](Carte) (#167), et disponible dans le menu **SAE501 → Scène → Raccords du jardin (arbres, portail, étagère)** pour la scène ouverte (sans reconstruction). Il ne fait rien s'il n'y a plus rien à corriger : on peut le relancer.
+
+| Étape | Ce qui est fait | Valeurs |
+|---|---|---|
+| Arbres | Tout rendu qui porte les 3 matériaux `island_tree_02_leaves`, `island_tree_02_branches`, `island_tree_02` les reçoit dans l'ordre feuilles, rameaux, tronc (ordre de `Arbre_Quest.fbx`) | 86 rendus (LOD0, LOD1, copies sans cabane) remis en ordre |
+| Portail | Piliers = morceaux de `Garden_Gate_Pillars` de plus de 2 m de haut. Chaque boule de `Garden_HighHedges_Boundary` (morceau de moins de 4,5 m de diagonale) qui touche un pilier et dépasse vers le passage est **déplacée** (pas déformée) pour s'arrêter au milieu du pilier | 6 boules reculées de 0,33 à 0,72 m ; collider de la haie mis à jour |
+| Étagère | Face du mur est trouvée par un rayon sur le collider `Garden_Cabin_Walls` ; l'étagère est ramenée à 4 cm de cette face (3 cm de lambris + 1 cm de jeu). Le buffet voisin recule s'il la chevauche | étagère −11 cm, buffet −12 cm en X ; la lanterne et la clé restent sur le buffet |
+
+Le maillage de la haie est une copie (`Assets/Generated/Raccords/Garden_HighHedges_Boundary.asset`) ; le FBX de la carte n'est pas modifié.
+
+## Fichiers
+
+- `Assets/Editor/RaccordsJardin.cs` (nouveau)
+- `Assets/Editor/RoomBuilder.cs` (appel après `FeuillageCabane`)
+- `Assets/Generated/Raccords/Garden_HighHedges_Boundary.asset`
+- `Assets/Scenes/MainScene.unity` (corrigée sur place, sans reconstruction)
+- `docs/captures/nettoyage_carte/` (captures avant / après)
+
+## Testé / pas testé
+
+- Testé dans l'éditeur : captures avant / après des trois zones, relance du menu sans effet (rien ne bouge une deuxième fois).
+- **Pas testé au casque.**
+- Éclairage **non recuit** : l'étagère et le buffet ont bougé d'une dizaine de centimètres, l'ombre cuite sous eux peut être un peu décalée.
+
+## Limites
+
+- Les autres boules de haie ne sont pas retouchées : seules celles qui touchent les piliers du portail le sont.
+- Le code de reconstruction des arbres (`JardinNature`) donnait déjà le bon ordre ; seul l'état de la scène était faux.
