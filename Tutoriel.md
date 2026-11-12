@@ -7,11 +7,11 @@
 ## Fonctionnement
 
 - Se lance **tout seul** au premier lancement d'une partie (rien à placer dans la scène). Pendant le tutoriel, le `WaveManager` est en pause : pas de compte à rebours, pas de zombie (il vérifie lui-même `Tutorial.Running` depuis le 9 octobre).
-- Chaque étape s'affiche sur un **panneau posé dans la carte** (Canvas uGUI en espace monde, `TutorialBoard`) : à côté de l'objet de l'étape (râtelier de planches, fenêtre, disjoncteur, écrans, cible), tourné vers le joueur, relié à l'objet par un trait, avec une flèche au-dessus de l'objet. Pour les objets de la ceinture, le panneau se place devant le joueur. Le panneau devant les yeux ne sert plus qu'à l'accueil et à la fin. Chaque étape réussie : bip, vibration, « Bien joué ! ».
+- Chaque étape s'affiche sur un **panneau posé dans la carte** (Canvas uGUI en espace monde, `TutorialBoard`) : à côté de l'objet de l'étape (râtelier de planches, fenêtre, cible), tourné vers le joueur, relié à l'objet par un trait, avec une flèche au-dessus de l'objet. Pour les objets de la ceinture, le panneau se place devant le joueur. Le panneau devant les yeux ne sert plus qu'à l'accueil et à la fin. Chaque étape réussie : bip, vibration, « Bien joué ! ».
 - Une fois terminé, il est **mémorisé** (`PlayerPrefs` `sae501.tutorialDone`) : aux parties suivantes, pendant 10 s, « Maintenez A + X pour revoir le tutoriel ».
 - **Passer** : une **croix** en haut à droite de chaque panneau du tutoriel (panneaux posés dans la carte et panneau devant les yeux). On la **vise avec une manette dont la main est vide** (un rayon ambre apparaît seulement quand on vise la croix, la croix passe au rouge, petite vibration) et on appuie sur la **gâchette**. Une main qui tient un objet est ignorée (sa gâchette tire ou allume la lampe). Éditeur sans casque : viser avec le regard et appuyer sur Espace. Toujours possible : maintenir **A + X pendant 2 s** (éditeur : K ; N = étape suivante). Après la croix, le tutoriel saute aux astuces puis à « PRÊT ? », qu'on peut fermer de la même croix. Zone visée : 10 cm sur les panneaux de la carte (jusqu'à 8 m), 7 cm sur le panneau devant les yeux (`TutorialSkipCross`, journal 121). Testé dans l'éditeur (visée sur la croix / à côté, clic → fin des étapes) ; **pas testé au casque**.
 
-## Les 10 étapes
+## Les 8 étapes
 
 | # | Consigne | Réussie quand |
 |---|---|---|
@@ -23,16 +23,16 @@
 | 6 | Prendre le pistolet à la ceinture (à droite) | pistolet en main |
 | 7 | Tirer 3 fois sur une **cible** posée devant le joueur. Consigne : « RÈGLE : VISEZ LA TÊTE. Un tir dans la tête tue un zombie. » Puis un écran rappelle : tête 1 tir, torse 3 tirs, jambes 5 tirs (vague 1), la tête reste mortelle à toutes les vagues (issue #105) | 3 touches |
 | 8 | Recharger : chargeur à la ceinture (à gauche), sous la poignée | munitions remontées |
-| 9 | **Allumer les caméras** : attraper le levier du disjoncteur et l'abaisser jusqu'en bas ([levier physique](Cameras-et-disjoncteur)) | `Breaker.On` (étape sautée si déjà allumé) |
-| 10 | Ouvrir une caméra en plein écran, puis la fermer | vue plein écran affichée |
 
 Un chargeur de secours est remis à la ceinture à la fin, et le pistolet est rechargé.
+
+Les étapes 9 (allumer les caméras au disjoncteur) et 10 (ouvrir une caméra en plein écran) ont été retirées le 12 novembre 2026 avec les [caméras](Cameras-et-disjoncteur).
 
 ## Adaptations faites à l'intégration
 
 - 4 erreurs de compilation corrigées (la PR ne compilait pas, même sur `main`) : `Plank.Placed` → `Plank.InSlot`, `Plank.State.Fixed` supprimé, `IsSelectedBy` (absent d'XRI 3.6), `CommonUsages` ambigu.
 - Textes adaptés à la **prise par clic** (« appuyez une fois sur le grip ») au lieu de « serrez la poignée ».
-- Étape **disjoncteur** ajoutée : sans elle, les écrans restent noirs à l'étape caméras.
+- Étape **disjoncteur** ajoutée (retirée le 12 novembre avec les caméras) : sans elle, les écrans restent noirs à l'étape caméras.
 - 19 octobre : règle « Visez la tête » à l'étape de la cible (avant : seulement « un tir suffit » en 2e ligne) et texte du disjoncteur adapté au levier. Nombres de tirs calculés depuis `ZombieLevels`. Textes vérifiés dans le code, étape **non rejouée** en mode Play (il faut tirer sur la cible).
 
 ## Fichiers

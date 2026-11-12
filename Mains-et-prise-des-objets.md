@@ -7,7 +7,7 @@ Le joueur attrape les objets **avec la main, à portée de main** : il n'y a plu
 - **1 appui sur le grip = prendre, 2e appui = lâcher** : plus besoin de garder le bouton enfoncé (`ClickGrab`, mode bascule d'XRI).
 - **Option « Prise (grip) » des [paramètres](Menus)** (20 octobre, au casque) : **UN CLIC** (ci-dessus, par défaut) ou **MAINTENIR** : on tient l'objet tant que le grip est enfoncé, on le lâche en relâchant (mode « StateChange » d'XRI, `GameSettings.HoldToGrab`). La gâchette ne change pas (tirer, allumer la lampe). Le tutoriel adapte la phrase de l'étape 1. Les boutons et écrans restent relâchés aussitôt dans les deux modes ; leviers et poignées de porte sont tenus comme les objets.
 - Testé en mode Play (manette simulée sur une planche du râtelier) : UN CLIC → tenue après le 1er clic relâché, lâchée au 2e ; MAINTENIR → tenue grip enfoncé, lâchée au relâchement. Pas testé au casque.
-- Boutons et écrans (écrans de surveillance, disjoncteur) sont relâchés aussitôt ; exceptions : l'interrupteur du générateur (tenu tant que la main est dessus) et les poignées de [porte](Portes) (tenues pendant qu'on tire).
+- Les boutons (radio) sont relâchés aussitôt ; exceptions : l'interrupteur du générateur (tenu tant que la main est dessus) et les poignées de [porte](Portes) (tenues pendant qu'on tire).
 - **Règles de prise** (`GrabGuard`, Al Amine, PR withRen/SAE501#86) : un objet ne s'attrape qu'à **20 cm** de la paume au plus ; l'autre main ne peut pas **voler** un objet tenu ; un holster de la ceinture n'aspire plus un objet tenu quand la main passe à côté (on le range en le lâchant près du holster). La « prise ferme » du pistolet de la PR a été retirée : elle remettait la main en mode « garder enfoncé ».
 - Les objets interactifs ont un **contour** : voir [Contour des objets](Contour-des-objets).
 - **Plus de prise de loin ni de 2 objets dans une main** (9 octobre) : le script des Starter Assets `ControllerInputActionManager` réactivait le rayon Near-Far à la fin d'un geste de téléportation (joystick poussé puis relâché). Chaque main avait alors deux interacteurs. Le Near-Far est maintenant **supprimé** de la scène.
@@ -67,7 +67,7 @@ Vérifié en mode Play avec une main simulée en poing fermé (captures). **Pas 
 ## Conséquences pour le jeu
 
 - Les **écrans de surveillance**, l'**interrupteur du générateur** et la **zone de maintien des planches** se sélectionnent maintenant **en les touchant** (il faut s'approcher).
-- Le **plein écran d'une caméra** a été rapproché (50 cm au lieu de 75, même taille apparente) pour pouvoir le toucher et le fermer.
+- (Caméras retirées le 12 novembre 2026.) Le **plein écran d'une caméra** avait été rapproché (50 cm au lieu de 75, même taille apparente) pour pouvoir le toucher et le fermer.
 
 ## Fichiers
 

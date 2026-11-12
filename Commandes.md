@@ -15,7 +15,7 @@
 | **X / Y**, **B** | X, Y : non utilisés en jeu ; B : passer l'attente. Pendant le [Tutoriel](Tutoriel) : **A + X maintenus 2 s** = passer le tutoriel (A fait aussi sauter) | |
 
 - Les objets s'attrapent **à portée de main** (pas de rayon) : voir [Mains et prise des objets](Mains-et-prise-des-objets).
-- Écrans de surveillance, disjoncteur, poignées de porte : la main dessus + grip.
+- Leviers, poignées de porte : la main dessus + grip.
 - Sans casque (éditeur ou build PC), le jeu passe en [Version PC](Version-PC) : ZQSD, souris, E, clic… (menu **SAE501 > Mode de jeu > Casque** pour garder l'ancien clavier de secours de l'éditeur : **C** = s'accroupir, **Échap** = menu pause, **espace** = gâchette et saut, **N / K** = étape suivante / passer le tutoriel).
 - Le schéma ci-dessus date d'avant le retour du saut (20 octobre) : il n'indique pas encore A = sauter.
 

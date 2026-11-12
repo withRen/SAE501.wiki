@@ -12,7 +12,7 @@ La carte vient du fichier Blender de l'équipe, aujourd'hui **`Finalefinale.blen
 
 | Zone | Contenu | Ouverte au niveau |
 |---|---|---|
-| **Bunker** (QG) | Pupitre de surveillance (4 écrans), disjoncteur, établi, lits, poêle, réserve de planches ; 2 portes, 2 fenêtres au sud, **2 trous dans le toit** | 1 |
+| **Bunker** (QG) | Bureau de l'ancien poste de surveillance (sans écrans ni caméras depuis le 12 novembre), établi, lits, poêle, réserve de planches ; 2 portes, 2 fenêtres au sud, **2 trous dans le toit** | 1 |
 | **Couloir ouest** | En L ; donne sur la cuisine et la salle du générateur ; porte condamnée | 2 |
 | **Cuisine** | Placards, cuisinière, planches ; porte arrachée vers le jardin | 2 |
 | **Couloir est** | En L ; mène au stockage | 2 |
@@ -30,7 +30,7 @@ Habillage complet des pièces : planche [set dress](images/set_dress.png).
 | Collisions | Murs, sols, terrain, haies, troncs, route : collision exacte ; meubles : boîte ; feuillage, tapis, papiers, flaques : aucune. **Toit solide** (on ne peut plus sortir de la carte) |
 | Ouvertures | 2 fenêtres sud, 2 portes du bunker, 2 **trous du toit** (les zombies s'y laissent tomber) |
 | Portes | 4 [portes sur charnière](Portes) verrouillées par niveau |
-| Objets | Planches, marteau, pistolet, lampe, piles, [chargeurs](Pistolet) (12 emplacements, 1 chance sur 2), [armes de mêlée](Armes-de-melee), [disjoncteur](Cameras-et-disjoncteur) |
+| Objets | Planches, marteau, pistolet, lampe, piles, [chargeurs](Pistolet) (12 emplacements, 1 chance sur 2), [armes de mêlée](Armes-de-melee) |
 | Ciel | Sphère de ciel d'Alban ; [brouillard](Brouillard) léger bleu nuit |
 | Éclairage | [Éclairage précalculé](Eclairage) |
 | Cuisine | Une seule planche sur la table (le fichier en empile 5 : on garde celle du dessous) ; les 3 planches au sol restent |

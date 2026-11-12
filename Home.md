@@ -33,7 +33,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Ceinture](Ceinture) | Pistolet, lampe et 1 chargeur à la hanche, rayons de rangement ; marteau sur l'établi |
 | [Pistolet](Pistolet) | Tir, sons, rechargement sans perte, chargeurs à ramasser, économie de munitions, suicide |
 | [Armes de mêlée](Armes-de-melee) | Pied-de-biche et hache |
-| [Caméras et disjoncteur](Cameras-et-disjoncteur) | Écrans de surveillance, vision nocturne, disjoncteur |
+| [Caméras et disjoncteur](Cameras-et-disjoncteur) | **Retirés le 12 novembre 2026** ; ce qu'il en reste et l'historique |
 | [Mains et prise des objets](Mains-et-prise-des-objets) | Prise à portée de main, prise par clic, règles de prise |
 | [Contour des objets](Contour-des-objets) | Liseré des objets interactifs |
 | [Éclairage](Eclairage) | Éclairage précalculé, calage sur les rendus Blender |
@@ -52,7 +52,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Textures et modèles](Textures-et-modeles) | Sources, auteurs et licences des modèles et textures (clé en fer, lampe torche, bouteilles, piles, Poly Haven) |
 | [Historique des versions](Historique-des-versions) | Ce que contient `main` : fusion de tout le travail le 12 novembre 2026 (portage PC, multijoueur, duel, évasion) |
 | [Build et installation](Build-et-installation) | Build Quest de release (nom, version, icônes), installation de l'APK des Releases sur le casque |
-| [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling, caméras de surveillance |
+| [Optimisations](Optimisations) | Rendu au casque (single pass, fovéal, pipeline Quest), lumière précalculée, LOD, textures et mipmaps, culling |
 
 *La première version PC (clavier et souris) a été retirée le 22 octobre 2026 (branche `archive/version-pc`) ; elle est remplacée par un portage complet le 9 novembre 2026 : voir [Version PC](Version-PC). Le casque reste le mode par défaut.*
 

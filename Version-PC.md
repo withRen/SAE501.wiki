@@ -21,7 +21,7 @@
 | ![Planche visée sur la fenêtre](images/pc_planche_fenetre.jpg) | ![Coup de marteau](images/pc_clouer.jpg) |
 | Planche en main, fenêtre visée : elle se cale, « E Poser la planche » | Coup de marteau sur un clou (étape du tutoriel réussie) |
 | ![Levier du disjoncteur](images/pc_levier.jpg) | ![Page COMMANDES, clavier](images/pc_page_commandes_clavier.jpg) |
-| E maintenu : la main tient la boule du levier et l'abaisse | Page COMMANDES, onglet CLAVIER + SOURIS |
+| E maintenu : la main tient la boule du levier et l'abaisse (disjoncteur retiré le 12 novembre 2026 ; même geste pour le générateur) | Page COMMANDES, onglet CLAVIER + SOURIS |
 
 ![Paramètres en version PC](images/pc_parametres.jpg)
 
@@ -33,8 +33,8 @@
 | **Souris** | Regarder, viser (réticule) |
 | **Espace** | Sauter (petit saut du rig, comme le bouton A) |
 | **Ctrl** (ou C) | S'accroupir (tant que la touche est enfoncée) |
-| **E** | Interagir avec ce que vise le réticule : prendre un objet, poser la planche sur la fenêtre visée, ouvrir / fermer une porte, appuyer sur un bouton (radio), regarder une caméra (et refermer l'image) |
-| **E maintenu** | Levier (disjoncteur, générateur) : la main abaisse le levier tant que E est tenu ; lâcher E lâche le levier |
+| **E** | Interagir avec ce que vise le réticule : prendre un objet, poser la planche sur la fenêtre visée, ouvrir / fermer une porte, appuyer sur un bouton (radio) |
+| **E maintenu** | Levier (générateur) : la main abaisse le levier tant que E est tenu ; lâcher E lâche le levier |
 | **Clic gauche** | Tirer (pistolet), frapper (marteau, pied-de-biche, hache), recharger la lampe (pile en main) ; croix du tutoriel |
 | **Clic droit** (maintenu) | Viser au pistolet : l'arme vient au centre, le champ de vision se resserre un peu |
 | **R** | Recharger : la main gauche prend le chargeur à la ceinture et l'insère sous la crosse |
@@ -67,7 +67,7 @@ La page **COMMANDES** des [menus](Menus) a deux onglets : MANETTES et **CLAVIER 
    - **Levier** : E maintenu → la main pousse la boule le long de son arc vers l'autre butée (160°/s). **Porte** : E → la main tire la poignée autour de la charnière jusqu'à 92 % de l'ouverture (ou referme) ; une planche posée la bloque toujours.
    - **Recharger** (R) : la lampe de la main gauche retourne à la ceinture, la main gauche prend le chargeur (ceinture, sinon un chargeur posé à portée) et le monte sous la crosse ; c'est le puits du pistolet (`MagWell`) qui l'insère, avec les mêmes règles (balles restantes rendues).
    - **Poche** (version PC seulement) : le marteau et l'arme de mêlée n'ont pas de holster ; rangés (2e pression, molette, prise d'un autre objet), ils sont cachés et suivent le joueur.
-3. **Affichage** (`DesktopHud`, uGUI en surimpression) : réticule, aide, munitions, messages courts, aide F1. Caché en pause, à la fin de la partie et pendant l'image plein écran des caméras.
+3. **Affichage** (`DesktopHud`, uGUI en surimpression) : réticule, aide, munitions, messages courts, aide F1. Caché en pause et à la fin de la partie.
 4. **Menus** (`MenuPointer`) : en version PC, pas de rayons ; le bouton sous le curseur s'allume, clic gauche pour valider (aucun clic pris en compte pendant la 1re demi-seconde d'un menu).
 5. **Textes** : le [Tutoriel](Tutoriel), les panneaux d'étapes, l'écran de fin (« Clic : rejouer »), l'aide des menus utilisent les touches PC (`DesktopMode.Text(texteVR, textePC)`).
 
@@ -115,7 +115,7 @@ Scénario automatique en mode Play, version PC forcée, scène MainScene pendant
 - lampe dans la main gauche (3) et allumée (F) avec le pistolet dans la droite ; rangement des deux à la ceinture ;
 - marteau pris sur l'établi (E), rangé en poche en prenant une planche, ressorti avec 2 ;
 - planche prise sur le râtelier (E), posée sur une fenêtre visée (E) : état « posée » ;
-- disjoncteur : E maintenu → levier en bas, caméras allumées ; écran de surveillance ouvert puis refermé avec E ; radio : aide « Appeler un ravitaillement » ;
+- disjoncteur (retiré depuis, avec les caméras) : E maintenu → levier en bas ; radio : aide « Appeler un ravitaillement » ;
 - porte de zone déverrouillée : E → ouverte à 93° ;
 - menu d'accueil : caméra fixe, souris libre ; pages COMMANDES (onglet clavier) et PARAMÈTRES (souris, champ de vision).
 

@@ -25,7 +25,7 @@
 - [Inspection des objets](Inspection-des-objets)
 - [Pistolet](Pistolet)
 - [Armes de mêlée](Armes-de-melee)
-- [Caméras et disjoncteur](Cameras-et-disjoncteur)
+- [Caméras et disjoncteur (retirés)](Cameras-et-disjoncteur)
 - [Mains et prise des objets](Mains-et-prise-des-objets)
 - [Contour des objets](Contour-des-objets)
 - [Éclairage](Eclairage)

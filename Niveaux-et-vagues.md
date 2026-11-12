@@ -98,7 +98,7 @@ Plus aucun texte ne suit le regard. Annonces et état sont affichés sur un **é
 | `Assets/Scripts/WaveManager.cs` | Enchaîne les niveaux, fait apparaître les zombies, pauses, victoire, textes sur l'écran fixe, alarme |
 | `Assets/Scripts/ZoneGate.cs` | Porte verrouillée : blocage, panneau (avec le contenu de la zone), ouverture selon le niveau |
 | `Assets/Scripts/Generator.cs` | Objectif : levier à tenir en bas, jauge, victoire |
-| `Assets/Scripts/Lever.cs` | Levier physique (générateur, disjoncteur) |
+| `Assets/Scripts/Lever.cs` | Levier physique (générateur) |
 | `Assets/Scripts/ProcAudio.cs` | Alarme à deux tons (`Alarm`), jouée seulement au déblocage du générateur (plus au début des vagues) |
 | `Assets/Scripts/ZombieSpawner.cs` | Fait apparaître un zombie à un point donné, avec le niveau courant |
 | `Assets/Scripts/ZombieLevels.cs` | PV et dégâts des zombies par niveau |
@@ -119,7 +119,7 @@ Le nombre de zombies, les durées et les points d'apparition sont des **proposit
 
 ## Limites connues
 
-- Une 5e caméra couvre l'extérieur sud depuis le 19 octobre (voir [Caméras et disjoncteur](Cameras-et-disjoncteur)) ; toujours pas de caméra sur la salle du générateur.
+- Les caméras de surveillance ont été retirées le 12 novembre 2026 (voir [Caméras et disjoncteur](Cameras-et-disjoncteur)).
 - Le texte de l'écran (TextMesh) est vu de 4,5 m : lisible en capture, à vérifier au casque.
 - Le joueur peut avancer dans les couloirs pendant qu'une vague est en cours ; rien ne l'en empêche une fois la porte ouverte.
 - Pas de sauvegarde entre deux sessions : la reprise au niveau atteint ne vaut que juste après la mort (elle n'est pas gardée si on quitte le jeu).

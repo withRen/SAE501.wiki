@@ -99,19 +99,20 @@ Distance de bascule : le seuil de 10 % correspond à environ 8 m pour un meuble 
 | Type | État |
 |---|---|
 | Culling par le champ de vision (*frustum culling*) | Automatique dans Unity : un objet hors de l'image n'est pas envoyé au GPU |
-| Distance (plan lointain) | 60 m pour le joueur, 25 m pour les caméras de surveillance |
+| Distance (plan lointain) | 60 m pour le joueur |
 | LOD | Les objets minuscules à l'écran ne sont plus dessinés (sous 1,2 %) |
 | Faces arrière | Matériaux opaques de la carte : l'arrière des faces n'est pas dessiné (sauf vitres et effets transparents, et vêtements des zombies en une seule épaisseur) |
-| Caméras de surveillance | Aucun rendu si aucun écran du pupitre n'est visible et que la vue plein écran est fermée, ou si le disjoncteur est coupé |
 | **Occlusion culling** (objets cachés derrière un mur) | **Pas en place** : essayé en octobre (journal 027) puis retiré, il éteignait les lumières de lune placées dehors |
 
-### Caméras de surveillance (`CctvRoundRobin.cs`)
+### Caméras de surveillance (retirées le 12 novembre 2026)
+
+Plus aucune caméra n'est rendue en plus de celle du joueur. Historique :
 Les 4 caméras ne se rendent plus toutes seules. Le script en rend **une seule par image, à tour de rôle** (chaque écran est rafraîchi environ 18 fois par seconde à 72 Hz), et seulement si quelqu'un regarde. Elles n'ont pas d'ombres, pas de post-traitement, et s'arrêtent à 25 m. Mesuré dans l'éditeur : 60 rendus sur 60 images vue ouverte, 0 vue fermée.
 
 ## 6. Appels de dessin
 
 - **SRP Batcher** : les données des matériaux restent sur le GPU, chaque objet coûte moins cher à envoyer.
-- **Regroupement statique** : les objets fixes de la carte sont marqués *Batching Static* et fusionnés au lancement. Exception : les objets de la carte devenus interactifs (écrans, disjoncteur) en sont retirés, sinon leur contour entourait toute la carte (`RoomBuilder.UnbatchInteractables`).
+- **Regroupement statique** : les objets fixes de la carte sont marqués *Batching Static* et fusionnés au lancement. Exception : les objets de la carte devenus interactifs (leviers, portes) en sont retirés, sinon leur contour entourait toute la carte (`RoomBuilder.UnbatchInteractables`).
 
 ## 7. Zombies et code
 
