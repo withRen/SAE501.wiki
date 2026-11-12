@@ -23,6 +23,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Mode survie](Mode-survie) | Vagues infinies : choix dans le menu SOLO, courbe de difficulté, record |
 | [Multijoueur](Multijoueur) | Coop en réseau local (branche `feature/multijoueur`) : héberger, rejoindre, lobby PRÊT, scores d'équipe et par joueur |
 | [Arènes du duel](Arenes-du-duel) | 3 cartes 1v1 au choix de l'hôte, règles de level design, corrections d'Alvéole 17 |
+| [Lunette du sniper](Lunette-du-sniper) | Lunette grossissante de l'AWM du duel : image × 5 dans la lentille au casque quand l'œil est près de l'oculaire, zoom plein écran au clic droit au PC |
 | [Personnages](Personnages) | Corps des joueurs en multijoueur : 4 tenues, bras et mains qui suivent le joueur, objet tenu, choix dans le lobby |
 | [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, courbe de difficulté, générateur (objectif) |
 | [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |

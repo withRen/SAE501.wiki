@@ -16,6 +16,7 @@
 - [Mode survie](Mode-survie)
 - [Multijoueur](Multijoueur)
 - [Arènes du duel](Arenes-du-duel)
+- [Lunette du sniper](Lunette-du-sniper)
 - [Personnages](Personnages)
 - [Zombies](Zombies)
 - [Portes](Portes)
