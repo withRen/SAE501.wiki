@@ -29,6 +29,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Niveaux et vagues](Niveaux-et-vagues) | 4 niveaux, zones débloquées, courbe de difficulté, générateur (objectif) |
 | [Zombies](Zombies) | Comportement, **types (Cogneur, Coureur)**, hitbox, niveaux, voix, points de départ |
 | [Portes](Portes) | Portes sur charnière : tirer pour ouvrir, verrous, barricade, porte forcée |
+| [Clé du générateur](Cle-du-generateur) | Porte de la salle du générateur verrouillée sans la clé de la cabane, message, coop |
 | [Planches et clous](Planches-et-clous) | Placement des planches, coups de marteau, clous |
 | [Radio de ravitaillement](Radio-de-ravitaillement) | Bouton rouge au mur : 1 chargeur par vague, livré par le toit |
 | [Inspection des objets](Inspection-des-objets) | Balles et charge de la lampe affichées en tournant l'objet de côté (canon vers la gauche) près du visage |

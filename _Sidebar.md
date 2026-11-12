@@ -21,6 +21,7 @@
 - [Personnages](Personnages)
 - [Zombies](Zombies)
 - [Portes](Portes)
+- [Clé du générateur](Cle-du-generateur)
 - [Planches et clous](Planches-et-clous)
 - [Radio de ravitaillement](Radio-de-ravitaillement)
 - [Ceinture](Ceinture)

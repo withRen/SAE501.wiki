@@ -34,3 +34,5 @@ Journal 147. Le panneau rouge « VERROUILLÉ » (zone, contenu, vague d'ouvertur
 Comment : avant, les textes utilisaient le matériau par défaut de la police (`GUI/Text Shader`), dessiné sans test de profondeur dans URP. Ils utilisent maintenant le shader `SAE501/WorldText` (matériau `Assets/Resources/WorldText.mat`) : le fondu est calculé dans le shader, sans script par image ni raycast (le moins coûteux sur Quest 3), en VR comme sur PC. Même matériau pour l'état du générateur et l'affichage de la radio. `WorldTextMaterial.cs` recopie la texture de la police quand Unity la reconstruit. Réglages : `_FadeNear` et `_FadeFar` dans `RoomBuilder.WorldTextMat()`.
 
 **Testé** : captures dans l'éditeur (lisible à 1,6 m, estompé à 4,2 m, invisible à 6 m et derrière la porte). **Non testé** au casque.
+
+> La porte de la salle du générateur a aussi une serrure : voir [Clé du générateur](Cle-du-generateur).
