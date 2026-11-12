@@ -12,6 +12,7 @@ Mode coopératif ajouté le 10 novembre 2026 sur la branche `feature/multijoueur
 4. **À terre** : un joueur tombé voit « TU ES MORT », son personnage s'effondre (gris), puis il regarde un coéquipier vivant (spectateur) et réapparaît vie pleine à la fin de la vague. La partie continue tant qu'un joueur est debout. Détails : [Kills, mort et spectateur](Kills-mort-et-spectateur).
 5. **Fin** : quand tous les joueurs sont à terre en même temps, tout le monde voit le bilan « L'ÉQUIPE EST TOMBÉE » : score d'équipe, vague atteinte, temps, puis une ligne par joueur. **QUITTER LA PARTIE** ramène au menu. Si l'hôte quitte, la partie s'arrête pour tous.
 6. **Fin d'un duel** (hotfix #157) : chaque joueur ferme la session réseau puis revient au menu. Avant, la session restait ouverte en arrière-plan et le HÉBERGER suivant affichait « Impossible d'ouvrir le port 7777 ». HÉBERGER ou REJOINDRE pendant qu'une session est encore ouverte la ferme et réessaie tout seul (3 s au plus). Testé dans l'éditeur, pas au casque.
+7. **Numéros des joueurs** (hotfix #158) : chaque joueur prend le premier numéro libre parmi les joueurs présents (Joueur 1, Joueur 2…), la liste est remise à zéro à chaque session. En duel, le côté d'apparition et le score suivent le rang du joueur (1er côté Ouest, 2e côté Est) : jamais les deux du même côté. Testé dans l'éditeur, pas à deux casques.
 
 ## Scores
 
