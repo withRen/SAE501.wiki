@@ -16,3 +16,14 @@ Le **pied-de-biche** et la **hache** frappent les zombies quand on les balance.
 - Arme en main pendant la pause : aucun effet.
 
 Fichiers : `Assets/Scripts/MeleeWeapon.cs` ; armes créées par `RoomBuilder.BuildMelee`.
+
+## Souffle seulement à l'attaque (journal 223, issue #169)
+
+Avant, la vitesse de l'arme était mesurée dans le monde : marcher, se téléporter, tourner (rotation par crans, souris) faisait siffler la hache ou le pied de biche, et pouvait même compter comme un coup. Maintenant :
+
+| Plateforme | Ce qui déclenche le souffle et le coup |
+|---|---|
+| Casque | La vitesse du **geste** par rapport au rig (position de l'extrémité recalculée depuis la manette, dans le repère du XR Origin) : la marche, la rotation et la téléportation ne comptent plus |
+| PC | Seulement pendant l'**animation de frappe** (clic gauche) |
+
+Les sons d'impact sur un zombie ne changent pas. En coop, les autres joueurs ne voient qu'une copie visuelle de l'arme : pas de son de leur côté. Testé dans l'éditeur (PC) : marche + rotation 5 s → 0 souffle ; 5 coups → 5 souffles. **Pas testé au casque.**
