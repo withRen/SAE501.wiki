@@ -51,3 +51,12 @@ Une radio fixée au mur du bunker permet de commander **un chargeur plein** une 
 ## Limites connues
 
 - Recouvre l'équilibrage des munitions (issue #124) : la radio ajoute jusqu'à 48 balles par partie, à compter dans l'économie de munitions décrite sur la page [Pistolet](Pistolet).
+
+## Bouton : gâchette, toucher, main occupée (hotfix #164)
+
+Au casque, le bouton ne réagissait qu'au grip d'une main vide (sur PC, le clic le sélectionne directement : le bug ne se voyait pas).
+- Il se déclenche maintenant aussi à la **gâchette** et au **simple toucher** de la main.
+- Une main qui **tient une arme** et touche le bouton appuie dessus **sans lâcher l'arme** : son grip est ignoré tant qu'elle reste à moins de 3 cm du bouton.
+- Retour : le bouton s'enfonce, un son, une vibration de la main ; petit bip si la radio a déjà été utilisée pendant la vague ; un appui ne compte qu'une fois (anti-rebond de 0,6 s).
+- Testé dans l'éditeur (clic, appuis répétés, main avec le pistolet sur le bouton) ; pas au casque.
+
