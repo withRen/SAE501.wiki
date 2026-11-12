@@ -26,6 +26,8 @@ Le **solo** ne change pas (écran de fin). En **duel 1v1**, pas de spectateur : 
 
 ## Nom des joueurs
 
+En **duel 1v1**, l'étiquette au-dessus de l'adversaire est masquée (hotfix #159) ; le nom reste dans le fil des éliminations et sur les écrans de kill et de mort. En coop, l'étiquette reste.
+
 Le nom affiché (lobby, étiquette au-dessus de l'avatar, éliminations, spectateur) vient, dans l'ordre :
 
 1. du **compte Meta** (Meta Platform SDK : `Core.AsyncInitialize`, `Entitlements.IsUserEntitledToApplication`, `Users.GetLoggedInUser`) ;
