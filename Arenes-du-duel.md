@@ -41,3 +41,17 @@ Reste : un joueur peut se percher sur la rampe d'une passerelle (sans nouvel ang
 - **Non testé** : partie réseau réelle sur Quai 9, au casque (72 fps, lisibilité de nuit).
 
 Le sniper du duel a une lunette grossissante : voir [Lunette du sniper](Lunette-du-sniper).
+
+## Manches et HUD des scores (hotfix #160)
+
+| État | Durée | Tir | Affichage |
+|---|---|---|---|
+| Gel | 1 s à l'arrivée + 3 s (3-2-1) | non | « PRÉPAREZ-VOUS », 3, 2, 1, « COMBATTEZ ! » |
+| Manche active | jusqu'à la première mort | oui | chrono de la manche |
+| Fin de manche | 4 s | non | « MANCHE GAGNÉE » (bleu) / « MANCHE PERDUE » (rouge) |
+| Fin de match | 7 s puis retour au menu | non | « VICTOIRE » / « DÉFAITE » |
+
+- Un seul point par manche : la première mort en manche active ; les suivantes sont ignorées. Un coup arrivé hors manche active est refusé par la victime ; un joueur mort ne tire plus.
+- HUD (`NetDuelHud`) en haut de la vue, façon CS:GO : nom, score, pastilles des manches gagnées (toi en bleu, l'adversaire en rouge), « MANCHE n », chrono, « PREMIER À k ». Au casque il suit la tête avec un léger retard, sur PC il est fixe. Il remplace l'ancien tableau suspendu au centre de l'arène.
+- Testé dans l'éditeur (hôte + adversaire simulé), pas à deux casques.
+
