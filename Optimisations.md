@@ -23,6 +23,7 @@ Le Quest 3 calcule l'image seul, deux fois (un œil chacun), au moins **72 fois 
 | Caméras de surveillance | Rendues seulement si on les regarde, une par image | `CctvRoundRobin.cs` |
 | Zombies | Animation sur GPU, nombre en vie limité par niveau | `ProjectSettings`, `WaveManager.cs` |
 | Code | Pas d'allocation ni de recherche coûteuse à chaque image | plusieurs scripts (journal 027) |
+| API graphique | Vulkan seul sur Android, OpenGL ES 3 retiré : build 25 min → ~4 min | `ProjectSettings`, profil « Meta Quest » (journal 196) |
 
 ## 1. Rendu « rapide » au casque
 
@@ -50,6 +51,19 @@ L'œil ne voit net qu'au centre des lentilles. Au lancement, un petit script sta
 
 ### Pas de post-traitement
 Sur la caméra du joueur, le post-traitement et le tramage sont coupés (`SetupVRScene.cs`). Le tramage faisait aussi grésiller l'image dans une scène aussi sombre.
+
+### Vulkan seul (OpenGL ES 3 retiré, 12 novembre 2026)
+Le Quest 3 fait tourner le jeu en **Vulkan**. Unity compilait pourtant chaque shader deux fois : une version Vulkan et une version OpenGL ES 3 qui ne sert jamais sur le casque.
+
+| | Avant | Après |
+|---|---|---|
+| Graphics APIs (Android) | Vulkan + OpenGLES3 (`150000000b000000i`) | **Vulkan seul** (`15000000i`) |
+| Temps de build APK | ~25 min (dont 20,5 min de compilation des shaders URP Lit / Simple Lit, GLES3 ≈ 70 % du temps CPU des shaders) | **~4 min** une fois les shaders compilés |
+| Compilation des shaders | deux API à chaque build | une seule API, compilée **une fois** puis gardée dans le cache (`Library`) |
+
+- Réglé dans les Player Settings globaux **et** dans le profil de build `Assets/Settings/Build Profiles/Meta Quest.asset` (le profil actif a ses propres Player Settings).
+- Pour garder ce gain : ne pas supprimer le dossier `Library` (il contient le cache des shaders), sinon le premier build refait toute la compilation.
+- Effet au casque : aucun changement attendu (le Quest utilisait déjà Vulkan).
 
 ## 2. Lumière précalculée
 
@@ -131,7 +145,7 @@ Les 4 caméras ne se rendent plus toutes seules. Le script en rend **une seule p
 
 ## Fichiers concernés
 
-`Assets/Scripts/QuestFoveation.cs`, `Assets/Scripts/CctvRoundRobin.cs`, `Assets/Scripts/ZombieEyes.cs`, `Assets/Editor/LodBuilder.cs`, `Assets/Editor/LightBaker.cs`, `Assets/Editor/RoomImport.cs`, `Assets/Editor/RoomBuilder.cs`, `Assets/Editor/SetupVRScene.cs`, `Assets/Settings/Quest_RPAsset.asset`, `ProjectSettings/QualitySettings.asset`, `Tools/blender/export_map.py`.
+`Assets/Scripts/QuestFoveation.cs`, `Assets/Scripts/CctvRoundRobin.cs`, `Assets/Scripts/ZombieEyes.cs`, `Assets/Editor/LodBuilder.cs`, `Assets/Editor/LightBaker.cs`, `Assets/Editor/RoomImport.cs`, `Assets/Editor/RoomBuilder.cs`, `Assets/Editor/SetupVRScene.cs`, `Assets/Settings/Quest_RPAsset.asset`, `Assets/Settings/Build Profiles/Meta Quest.asset`, `ProjectSettings/ProjectSettings.asset`, `ProjectSettings/QualitySettings.asset`, `Tools/blender/export_map.py`.
 
 ## Testé / pas testé
 
