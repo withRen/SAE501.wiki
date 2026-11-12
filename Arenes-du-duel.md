@@ -39,3 +39,5 @@ Reste : un joueur peut se percher sur la rampe d'une passerelle (sans nouvel ang
 ## Testé / non testé
 - Testé (éditeur) : compilation, simulation des escaliers et des escalades, captures.
 - **Non testé** : partie réseau réelle sur Quai 9, au casque (72 fps, lisibilité de nuit).
+
+Le sniper du duel a une lunette grossissante : voir [Lunette du sniper](Lunette-du-sniper).

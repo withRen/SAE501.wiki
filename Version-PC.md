@@ -36,7 +36,7 @@
 | **E** | Interagir avec ce que vise le réticule : prendre un objet, poser la planche sur la fenêtre visée, ouvrir / fermer une porte, appuyer sur un bouton (radio) |
 | **E maintenu** | Levier (générateur) : la main abaisse le levier tant que E est tenu ; lâcher E lâche le levier |
 | **Clic gauche** | Tirer (pistolet), frapper (marteau, pied-de-biche, hache), recharger la lampe (pile en main) ; croix du tutoriel |
-| **Clic droit** (maintenu) | Viser au pistolet : l'arme vient au centre, le champ de vision se resserre un peu |
+| **Clic droit** (maintenu) | Viser au pistolet : l'arme vient au centre, le champ de vision se resserre un peu. Avec le sniper du duel : lunette plein écran, zoom × 5, souris plus lente ([Lunette du sniper](Lunette-du-sniper)) |
 | **R** | Recharger : la main gauche prend le chargeur à la ceinture et l'insère sous la crosse |
 | **1 / 2 / 3 / 4** | Pistolet / marteau / lampe (main gauche) / arme de mêlée ; une 2e pression range l'objet |
 | **Molette** | Objet suivant / précédent (pistolet, marteau, arme de mêlée, mains vides) |
