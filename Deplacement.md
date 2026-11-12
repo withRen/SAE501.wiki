@@ -16,6 +16,7 @@
 
 - **Option** des paramètres (accueil et pause), section CONFORT VR, ligne **Déplacement : CONTINU / TÉLÉPORTATION**. Désactivée par défaut, gardée d'une partie à l'autre (`GameSettings.Teleport`).
 - Avec l'option : le joystick gauche vise la téléportation (`ControllerInputActionManager.smoothMotionEnabled` à faux) et le fournisseur de téléportation XRI du rig est allumé. Depuis le hotfix #155 (`GameSettings.StickRoles`), le joystick gauche ne tourne plus et le droit ne téléporte plus : gauche = se déplacer, droit = tourner.
+- **Saut** (`JumpGuard`, hotfix #156) : au casque comme sur PC, un seul saut ; le suivant n'est possible qu'après 0,15 s au sol sans interruption. Avant, au casque, A en rafale enchaînait les sauts en l'air (la détection du sol clignote contre un mur ou une caisse). Testé dans l'éditeur (PC), pas au casque.
 - Arènes du duel : NavMesh cuit par `Editor/ArenaNavMesh.cs` (menu SAE501 → Arènes 1v1 → NavMesh de téléportation). Tout le sol est joignable ; les passerelles d'Alvéole 17 ne le sont pas (escaliers trop raides pour l'agent du NavMesh).
 - **Où on peut arriver** (`NavTeleportArea`) : une seule zone de téléportation couvre le sol de la carte. Le point visé est accepté seulement si :
   1. il est sur le NavMesh (sol plat ; pas sur une table, un établi, une caisse) ;
