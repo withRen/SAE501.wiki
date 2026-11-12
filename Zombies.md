@@ -170,7 +170,7 @@ Le prefab **`Assets/Prefabs/ZombieSpawnPoints.prefab`** (composant `ZombieSpawnP
 
 ## Escalade des fenêtres (animations Mixamo)
 
-Ce que voit le joueur : le zombie arrive face à la fenêtre (centré sur l'ouverture), pose les mains sur le rebord, se hisse et passe le corps **dans** l'ouverture, bascule et tombe à plat juste derrière le mur, reste un instant au sol, se relève et repart vers le joueur.
+Ce que voit le joueur : le zombie arrive face à la fenêtre (centré sur l'ouverture), pose les mains sur le rebord, se hisse et passe le corps **dans** l'ouverture, puis le plus souvent redescend en marchant ; une fois sur quatre il bascule et tombe à plat juste derrière le mur, reste un instant au sol, se relève et repart vers le joueur.
 
 - Clips Mixamo ajoutés par Al Amine (PR #146) : *Climbing*, *Falling Flat Impact*, *Zombie Stand Up* (`Assets/Animations/Escalade`), dans les 3 contrôleurs (zombie normal, Cogneur, Coureur ; `ZombieMixamo`).
 - Problème constaté (vidéo du 9 novembre) : ces clips sont faits pour un mur de 2 m (mains à 2,15 m au départ, bassin à 2,8 m à la fin) et la chute commence en l'air (bassin à 1,7 m). Joués sur un rebord de 0,9 m alors que le script soulevait aussi le zombie jusqu'au rebord, les hauteurs s'additionnaient : le zombie passait au-dessus du cadre de la fenêtre (près du plafond, décalé sur le côté), puis tombait de haut. En se relevant, le clip plaçait aussi le bassin 1 m plus loin (saut).
@@ -182,6 +182,17 @@ Ce que voit le joueur : le zombie arrive face à la fenêtre (centré sur l'ouve
 | Vitesse du clip Climbing | ×1,1 (`ClimbClipSpeed`) ; durée `climbTimeAnimated` = 1,9 s |
 | Chute | `dropTimeAnimated` = 0,9 s, au sol à 0,6 m derrière le mur |
 | Se relever | `standUpTime` = 2,6 s (clip ×1,5) |
+
+### Chute aléatoire (12/11/2026, issue #166, journal 219)
+
+La chute à plat n'est plus systématique : elle faisait perdre ~3,5 s à chaque fenêtre. Elle est **tirée au sort** (`ZombieWindowClimb.fallChance`, **25 %**). Sinon, une fois le bassin au-dessus du rebord, le zombie repasse en fondu sur la marche et **redescend côté bunker en ~0,7 s** (`stepDownTime`, phase `Fit.Step`), puis repart vers le joueur.
+
+| Passage | Durée mesurée (éditeur, approche comprise) |
+|---|---|
+| Enjambe (75 %) | 2,7 à 4,9 s |
+| Tombe à plat puis se relève (25 %) | 7,6 à 8,5 s |
+
+En multijoueur, l'escalade ne tourne que chez l'hôte (les zombies des autres casques suivent ses positions) : le tirage est fait une seule fois. **Pas testé au casque.** La descente est un petit saut animé avec la marche (pas de clip d'enjambement dédié).
 
 Testé dans l'éditeur (mode Play, version PC) : 2 fenêtres du bunker × 3 types de zombie. Bassin au plus haut à 1,48–1,53 m pour un rebord à 0,97 m et un haut de fenêtre à 1,99 m (avant : au-dessus du cadre), écart latéral au centre de la fenêtre ≤ 0,36 m, déplacement du bassin quand l'agent reprend la main : 5 cm en 5 images. **Pas testé au casque.**
 
