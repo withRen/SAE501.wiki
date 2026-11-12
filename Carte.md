@@ -162,3 +162,7 @@ Coût : ~800 triangles de bord et ~330 d'auréole par trou, 1 matériau opaque (
 Coût : même nombre de triangles, un matériau de plus. Le cadenas garde son matériau.
 
 **Testé** : captures dans l'éditeur. **Non testé** au casque. Pour régénérer : `python3 -I Tools/textures/generer_portail.py ~/Downloads/polyhaven_textures_v2 Assets/Room/Textures/Usure` puis **SAE501 → Build VR Scene**.
+
+## Feuillage hors de la cabane du jardin (journal 220, issue #167)
+
+Deux arbres (`Garden_RealTree_07`, `Garden_RealTree_08`, avec leurs LOD1) et un bout de la haie (`Garden_HighHedges_Boundary`) entraient dans la cabane : de l'intérieur, les feuilles traversaient le mur, le cadre de la fenêtre et l'étagère. `Assets/Editor/FeuillageCabane.cs` retire les triangles de végétation dans le volume de la cabane (+ 5 cm), sur des copies des maillages (`Assets/Generated/Feuillage`) ; appelé par `RoomBuilder` après les LOD et par le menu **SAE501 → Scène → Feuillage hors de la cabane**. Vérifié par captures avant / après dans l'éditeur ; pas testé au casque.

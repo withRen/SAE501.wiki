@@ -36,3 +36,7 @@ Comment : avant, les textes utilisaient le matériau par défaut de la police (`
 **Testé** : captures dans l'éditeur (lisible à 1,6 m, estompé à 4,2 m, invisible à 6 m et derrière la porte). **Non testé** au casque.
 
 > La porte de la salle du générateur a aussi une serrure : voir [Clé du générateur](Cle-du-generateur).
+
+## Version PC : l'arme reste en main (journal 221, issue #168)
+
+Avant, **E** sur une porte libérait la main droite pour tirer la poignée : le pistolet partait à la ceinture et la clé tombait. Maintenant la poignée est tirée par la **main libre** (droite, sinon gauche) ; si les deux mains sont prises (lampe + pistolet, lampe + clé), la porte **s'ouvre ou se ferme seule** (`HingedDoor.DriveTo`), sans rien lâcher. Porte barricadée ou verrouillée : rien ne se passe. Testé dans l'éditeur (deux mains prises : porte ouverte à 92°, clé et lampe gardées) ; pas testé : l'ouverture tirée par la main gauche en jeu réel.

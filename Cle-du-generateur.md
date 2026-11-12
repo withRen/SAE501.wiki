@@ -28,6 +28,10 @@
 | Durée du message | 3 s (anti-rebond 0,4 s) |
 | Son refusé / accepté | `ProcAudio.Clack` (×2) / `Resources/Audio/Porte_Deverrouillee` |
 
+## Tenue de la clé (journal 221, issue #168)
+
+La clé est tenue **par l'anneau** (point de prise `Prise_Cle`, 4,5 cm du centre), tige vers l'avant, à la verticale comme dans une serrure, au casque comme sur PC (pose PC dédiée en bas à droite de l'écran). Sur PC, ouvrir la porte avec la clé en main ne la fait plus tomber : voir [Portes](Portes).
+
 ## Multijoueur (coop)
 
 - Chaque casque a sa propre clé et ses propres portes (comme avant). Le joueur qui déverrouille prévient l'hôte (`NetGame.KeyDoorRpc`) ; l'hôte passe la NetworkVariable `GeneratorDoorUnlocked` à vrai et **la porte est déverrouillée sur tous les casques**.
