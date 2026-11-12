@@ -88,3 +88,12 @@ En solo, rien ne change : aucun de ces scripts n'agit tant qu'aucune partie rés
 - Pas de pause en multijoueur : le menu s'ouvre mais le temps continue.
 - Pas de tutoriel en multijoueur. Mode Évasion non disponible à plusieurs.
 - Charge de l'hôte (IA de 14 zombies + rendu) : pas mesurée au Quest.
+
+## Victoire en coop Évasion (hotfix #161)
+
+- Le générateur ouvre le portail du jardin. Chaque joueur qui le franchit est noté « sorti » par l'hôte : les zombies ne le visent plus, il voit « TU ES SORTI · ATTENDS TON ÉQUIPE ».
+- **Victoire quand tous les joueurs vivants sont sortis.** Un joueur mort (spectateur ; pas de réapparition pendant l'évasion) ou déconnecté n'est plus attendu ; si le dernier joueur resté dedans meurt, ceux qui sont sortis gagnent. Si tout le monde meurt : défaite d'équipe.
+- Tout le monde voit le compteur « PORTAIL : x/y joueurs sortis ». La victoire (cinématique et bilan) s'affiche chez tous en même temps.
+- Solo : inchangé (victoire dès qu'on passe le portail).
+- Testé : la règle par simulation, le chemin hôte et le solo dans l'éditeur ; pas à deux casques.
+
