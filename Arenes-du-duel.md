@@ -55,3 +55,9 @@ Le sniper du duel a une lunette grossissante : voir [Lunette du sniper](Lunette-
 - HUD (`NetDuelHud`) en haut de la vue, façon CS:GO : nom, score, pastilles des manches gagnées (toi en bleu, l'adversaire en rouge), « MANCHE n », chrono, « PREMIER À k ». Au casque il suit la tête avec un léger retard, sur PC il est fixe. Il remplace l'ancien tableau suspendu au centre de l'arène.
 - Testé dans l'éditeur (hôte + adversaire simulé), pas à deux casques.
 
+## Forfait, limite de joueurs, régénération (hotfix #163)
+
+- Si l'adversaire quitte la partie (menu, casque éteint, Wi-Fi), celui qui reste gagne par forfait (« VICTOIRE · ADVERSAIRE PARTI »), puis retour au menu. Si c'est l'hôte qui part, le client revient au menu avec « L'adversaire (hôte) a quitté le duel ».
+- Le duel ne peut pas être lancé avec plus de 2 joueurs dans le lobby (même forcé) : message rouge, bouton « forcer » masqué.
+- Pas de régénération de vie en duel.
+

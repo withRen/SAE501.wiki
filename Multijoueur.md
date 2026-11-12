@@ -97,3 +97,11 @@ En solo, rien ne change : aucun de ces scripts n'agit tant qu'aucune partie rés
 - Solo : inchangé (victoire dès qu'on passe le portail).
 - Testé : la règle par simulation, le chemin hôte et le solo dans l'éditeur ; pas à deux casques.
 
+## Corrections de l'audit (hotfix #163)
+
+- **Pas de tir ami en coop** : un tir sur un coéquipier ne fait rien (les coups entre joueurs ne comptent qu'en duel).
+- **Joueur mort** (coop et duel) : il lâche ce qu'il tient (le pistolet retourne à son holster s'il est libre) et ses mains ne font plus rien (mêlée, levier, planches, ramassage, tir) jusqu'à sa réapparition.
+- **Pendant l'évasion**, le joueur mort lit « Tes coéquipiers doivent passer le portail » (il n'y a plus de fin de vague).
+- **Lobby** : le délai de 12 s ne renvoie plus au menu un casque qui charge la partie (seulement si la connexion n'a jamais abouti).
+- Testé dans l'éditeur, pas à deux casques. Rapport complet : `docs/analyses/Audit_multijoueur_2026-11-12.md`.
+
