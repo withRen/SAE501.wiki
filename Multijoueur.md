@@ -11,6 +11,7 @@ Mode coopératif ajouté le 10 novembre 2026 sur la branche `feature/multijoueur
 3. **En partie** : chaque joueur voit les autres sous forme d'avatar simple (tête, visière, mains, étiquette « J2 ») de sa couleur (J1 ambre, J2 bleu, J3 vert, J4 rose). Les zombies attaquent le joueur vivant le plus proche. Les barricades sont partagées : une planche posée, clouée, retirée ou arrachée l'est chez tout le monde.
 4. **À terre** : un joueur tombé voit « TU ES MORT », son personnage s'effondre (gris), puis il regarde un coéquipier vivant (spectateur) et réapparaît vie pleine à la fin de la vague. La partie continue tant qu'un joueur est debout. Détails : [Kills, mort et spectateur](Kills-mort-et-spectateur).
 5. **Fin** : quand tous les joueurs sont à terre en même temps, tout le monde voit le bilan « L'ÉQUIPE EST TOMBÉE » : score d'équipe, vague atteinte, temps, puis une ligne par joueur. **QUITTER LA PARTIE** ramène au menu. Si l'hôte quitte, la partie s'arrête pour tous.
+6. **Fin d'un duel** (hotfix #157) : chaque joueur ferme la session réseau puis revient au menu. Avant, la session restait ouverte en arrière-plan et le HÉBERGER suivant affichait « Impossible d'ouvrir le port 7777 ». HÉBERGER ou REJOINDRE pendant qu'une session est encore ouverte la ferme et réessaie tout seul (3 s au plus). Testé dans l'éditeur, pas au casque.
 
 ## Scores
 
