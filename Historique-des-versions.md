@@ -2,6 +2,16 @@
 
 Cette page explique ce que contient la branche `main` du dépôt, et quand tout le travail y a été rassemblé.
 
+## 12 novembre 2026 (nuit) — release v1.0.1 : ajustements de la map
+
+[Release v1.0.1](https://github.com/withRen/SAE501/releases/tag/v1.0.1), construite depuis `main` (`3946bfe`, fusion de la branche `fix/map-collisions`). **Uniquement des ajustements de la carte**, aucune nouvelle mécanique.
+
+- Placements et collisions retouchés à la main par Rahim dans `MainScene`, NavMesh recuit.
+- [Raccords du jardin](Raccords-du-jardin) : écorce des arbres, haie du portail et de la cabane, étagère, tonneaux, fenêtre et porte de la cabane, façade de la cuisine, évier.
+- [Vieux PC](Vieux-PC) de décor sur le bureau du poste de surveillance.
+- Version 1.0.1 (code 4). Fichiers : `TheLastEscapor-v1.0.1.apk` et `TheLastEscapor-v1.0.1-Windows.zip`.
+- **Non testé** : l'APK au casque et le `.exe` sur Windows.
+
 ## 12 novembre 2026 (soir) — release v1.0.0
 
 Version finale pour le rendu : [release v1.0.0](https://github.com/withRen/SAE501/releases/tag/v1.0.0), construite depuis `main` (`ba5b1fe`).
