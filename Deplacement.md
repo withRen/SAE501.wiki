@@ -8,14 +8,15 @@
 |---|---|
 | Marcher | joystick gauche (déplacement continu, par défaut) |
 | Se téléporter | option **Déplacement : TÉLÉPORTATION** dans les [paramètres](Menus) : joystick vers l'avant = viser le sol (arc), relâcher = s'y rendre |
-| Tourner | joystick droit (fluide ou par à-coups) |
+| Tourner | joystick droit (fluide ou par à-coups) : **il ne sert qu'à ça** (plus de téléportation à droite depuis le hotfix #155) |
 | Sauter | bouton **A** (manette droite) |
 | S'accroupir | joystick gauche enfoncé |
 
 ## Téléportation
 
 - **Option** des paramètres (accueil et pause), section CONFORT VR, ligne **Déplacement : CONTINU / TÉLÉPORTATION**. Désactivée par défaut, gardée d'une partie à l'autre (`GameSettings.Teleport`).
-- Avec l'option : la manette gauche passe comme la droite en « viser + tourner » (`ControllerInputActionManager.smoothMotionEnabled` à faux), et le fournisseur de téléportation XRI du rig est allumé.
+- Avec l'option : le joystick gauche vise la téléportation (`ControllerInputActionManager.smoothMotionEnabled` à faux) et le fournisseur de téléportation XRI du rig est allumé. Depuis le hotfix #155 (`GameSettings.StickRoles`), le joystick gauche ne tourne plus et le droit ne téléporte plus : gauche = se déplacer, droit = tourner.
+- Arènes du duel : NavMesh cuit par `Editor/ArenaNavMesh.cs` (menu SAE501 → Arènes 1v1 → NavMesh de téléportation). Tout le sol est joignable ; les passerelles d'Alvéole 17 ne le sont pas (escaliers trop raides pour l'agent du NavMesh).
 - **Où on peut arriver** (`NavTeleportArea`) : une seule zone de téléportation couvre le sol de la carte. Le point visé est accepté seulement si :
   1. il est sur le NavMesh (sol plat ; pas sur une table, un établi, une caisse) ;
   2. on pourrait y aller à pied par un chemin court : au plus **1,5 fois la distance + 1 m**.

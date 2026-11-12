@@ -9,7 +9,7 @@ Mode coopératif ajouté le 10 novembre 2026 sur la branche `feature/multijoueur
    - **REJOINDRE** : la liste des parties trouvées sur le Wi-Fi apparaît en 1 à 2 s (« PARTIE DE Quest 3 · 1/4 »). On vise une partie et on valide.
 2. **LOBBY** : la liste des joueurs (Joueur 1 = l'hôte, Joueur 2…). Chacun appuie sur **PRÊT**. Quand tout le monde est prêt (2 joueurs au moins), un compte à rebours de 5 s démarre, puis tout le monde arrive dans le bunker. Repasser en PAS PRÊT, ou un départ, annule le compte à rebours.
 3. **En partie** : chaque joueur voit les autres sous forme d'avatar simple (tête, visière, mains, étiquette « J2 ») de sa couleur (J1 ambre, J2 bleu, J3 vert, J4 rose). Les zombies attaquent le joueur vivant le plus proche. Les barricades sont partagées : une planche posée, clouée, retirée ou arrachée l'est chez tout le monde.
-4. **À terre** : un joueur tombé voit « VOUS ÊTES À TERRE » et son avatar devient gris. Il se relève à la pause suivante, avec les PV du soin de pause (25 au minimum). La partie continue tant qu'un joueur est debout.
+4. **À terre** : un joueur tombé voit « TU ES MORT », son personnage s'effondre (gris), puis il regarde un coéquipier vivant (spectateur) et réapparaît vie pleine à la fin de la vague. La partie continue tant qu'un joueur est debout. Détails : [Kills, mort et spectateur](Kills-mort-et-spectateur).
 5. **Fin** : quand tous les joueurs sont à terre en même temps, tout le monde voit le bilan « L'ÉQUIPE EST TOMBÉE » : score d'équipe, vague atteinte, temps, puis une ligne par joueur. **QUITTER LA PARTIE** ramène au menu. Si l'hôte quitte, la partie s'arrête pour tous.
 
 ## Scores

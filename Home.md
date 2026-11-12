@@ -22,6 +22,7 @@ Les documents de planning, la carte et la liste des assets sont dans le dépôt 
 | [Carte](Carte) | Carte `Finalefinale` (jardin PolyHaven), plans (dessus, 3/4), zones, ouvertures, NavMesh, mise à jour |
 | [Mode survie](Mode-survie) | Vagues infinies : choix dans le menu SOLO, courbe de difficulté, record |
 | [Multijoueur](Multijoueur) | Coop en réseau local (branche `feature/multijoueur`) : héberger, rejoindre, lobby PRÊT, scores d'équipe et par joueur |
+| [Kills, mort et spectateur](Kills-mort-et-spectateur) | Retour de kill, écran de mort, chute du personnage, spectateur en coop, nom du joueur (hotfix #155) |
 | [Arènes du duel](Arenes-du-duel) | 3 cartes 1v1 au choix de l'hôte, règles de level design, corrections d'Alvéole 17 |
 | [Lunette du sniper](Lunette-du-sniper) | Lunette grossissante de l'AWM du duel : image × 5 dans la lentille au casque quand l'œil est près de l'oculaire, zoom plein écran au clic droit au PC |
 | [Personnages](Personnages) | Corps des joueurs en multijoueur : 4 tenues, bras et mains qui suivent le joueur, objet tenu, choix dans le lobby |

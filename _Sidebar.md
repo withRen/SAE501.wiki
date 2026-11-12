@@ -15,6 +15,7 @@
 - [Niveaux et vagues](Niveaux-et-vagues)
 - [Mode survie](Mode-survie)
 - [Multijoueur](Multijoueur)
+- [Kills, mort et spectateur](Kills-mort-et-spectateur)
 - [Arènes du duel](Arenes-du-duel)
 - [Lunette du sniper](Lunette-du-sniper)
 - [Personnages](Personnages)
